@@ -508,21 +508,15 @@ cards.forEach(card => {
   const price = '$' + card.dataset.price;
   const page = card.getAttribute('href');
 
-  const data = [
-    'GOLDEN WAX HONEY',
-    'Product ID: ' + id,
-    'Name: ' + name,
-    'Origin: ' + origin,
-    'Price: ' + price,
-    'Page: ' + page
-  ].join('\n');
+  const BASE_URL = 'https://zyadmagdy11.github.io/Golden-Wax-Honey/';
+  const data = BASE_URL + page;
 
   const qrHolder = document.createElement('div');
   qrHolder.className = 'qr';
   const canvasWrap = document.createElement('div');
   const label = document.createElement('span');
   label.className = 'qr-label';
-  label.textContent = id + ' · Scan Sheet';
+  label.textContent = id + ' · Scan to Open';
   qrHolder.appendChild(canvasWrap);
   qrHolder.appendChild(label);
   card.appendChild(qrHolder);
