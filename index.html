@@ -480,11 +480,8 @@ main{max-width:1200px;margin:0 auto;padding:12px 20px 72px;}
   100 Single-Origin Varieties · Traceable QR Product Sheets · © <span id="year"></span>
 </footer>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script>
 document.getElementById('year').textContent = new Date().getFullYear();
-
-const BASE_URL = 'https://goldenwaxhoney.github.io/Golden-Wax-Honey/';
 
 const grid = document.getElementById('grid');
 const cards = Array.from(grid.querySelectorAll('.card'));
@@ -502,30 +499,26 @@ origins.forEach(o => {
   originFilter.appendChild(opt);
 });
 
-// 2. Generate a QR code inside every catalog card (direct folder URL)
+// 2. Use saved static QR images from qrcodes_metal/
 cards.forEach(card => {
-  const id = card.dataset.id;
-  const page = card.getAttribute('href'); // e.g. honey-001/honey-001.html
-  const data = BASE_URL + page;
+  const id = card.dataset.id;             // HB-001
+  const num = id.split('-')[1];           // 001
 
   const qrHolder = document.createElement('div');
   qrHolder.className = 'qr';
-  const canvasWrap = document.createElement('div');
+
+  const img = document.createElement('img');
+  img.src = `qrcodes_metal/qr-${num}.png`;
+  img.alt = `QR Code ${id}`;
+  img.loading = 'lazy';
+
   const label = document.createElement('span');
   label.className = 'qr-label';
   label.textContent = id + ' · Scan to Open';
-  qrHolder.appendChild(canvasWrap);
+
+  qrHolder.appendChild(img);
   qrHolder.appendChild(label);
   card.appendChild(qrHolder);
-
-  new QRCode(canvasWrap, {
-    text: data,
-    width: 112,
-    height: 112,
-    colorDark: '#1f1a14',
-    colorLight: '#ffffff',
-    correctLevel: QRCode.CorrectLevel.M
-  });
 });
 
 // 3. Search, filter, and sort
