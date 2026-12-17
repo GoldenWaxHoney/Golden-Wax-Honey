@@ -50,7 +50,7 @@ a{color:inherit;text-decoration:none;}
   gap:16px;
 }
 .brand{display:flex;align-items:center;gap:10px;}
-.brand img{width:40px;height:40px;object-fit:contain;}
+.brand img{width:40px;height:40px;object-fit:contain;border-radius:6px;}
 .brand strong{
   font-family:'Cairo',sans-serif;
   font-size:1.05rem;
@@ -74,6 +74,7 @@ a{color:inherit;text-decoration:none;}
   transition:.2s;
 }
 .back-link:hover{background:var(--gold-soft);}
+
 main{max-width:960px;margin:0 auto;padding:36px 20px 64px;}
 .breadcrumb{
   font-size:.82rem;
@@ -119,6 +120,18 @@ h1{
   line-height:1.1;
   margin:6px 0 18px;
 }
+
+/* Optional product photo: drop photo.jpg inside honey-XXX/ */
+.honey-photo{
+  width:100%;
+  max-height:340px;
+  object-fit:cover;
+  border-radius:14px;
+  margin:10px 0 18px;
+  border:1px solid var(--line);
+  display:block;
+}
+
 .spec-grid{
   display:grid;
   grid-template-columns:repeat(2,1fr);
@@ -350,6 +363,8 @@ h1{
   font-size:.85rem;
 }
 
+/* Columns Right-to-Left:
+   العدد | تاريخ الفحص | عدد الإطارات | الحالة وتوقيع النحال */
 .schedule-table col.col-count{width:10%;}
 .schedule-table col.col-date{width:22%;}
 .schedule-table col.col-frames{width:22%;}
@@ -445,14 +460,14 @@ h1{
 
 <header class="navbar">
   <div class="nav-inner">
-    <a class="brand" href="index.html">
-      <img src="Logo.jpg" alt="Golden Wax Honey">
+    <a class="brand" href="../index.html">
+      <img src="../Logo.jpg" alt="Golden Wax Honey">
       <div>
         <strong>عسل الشمع الذهبي</strong>
         <span>GOLDEN WAX HONEY</span>
       </div>
     </a>
-    <a class="back-link" href="index.html">← All Honeys</a>
+    <a class="back-link" href="../index.html">← All Honeys</a>
   </div>
 </header>
 
@@ -467,6 +482,9 @@ h1{
     </div>
 
     <h1 id="field-name">{{NAME}}</h1>
+
+    <!-- Drop a photo.jpg inside honey-XXX/ to show it here automatically -->
+    <img src="photo.jpg" alt="{{NAME}}" class="honey-photo" onerror="this.style.display='none'">
 
     <div class="spec-grid">
       <div class="spec-box">
@@ -494,13 +512,15 @@ h1{
 
     <p class="description" id="field-description">{{DESCRIPTION}}</p>
 
-    
+    <div class="qr-note">
+      📱 This jar’s scannable QR data sheet is printed on the <a href="../index.html" style="text-decoration:underline;font-weight:600;">main catalogue page</a>.
+    </div>
   </article>
 
   <!-- SCHEDULE HEADER / ARROW SWITCH -->
   <div class="schedule-header">
     <div class="schedule-header-top">
-      <h2>سجل فحص الخلية </h2>
+      <h2>سجل فحص الخلية — <span class="hive-num">001</span> (3 صفحات)</h2>
       <button class="schedule-print-btn" onclick="window.print()">طباعة الصفحات الثلاث</button>
     </div>
     <div class="slider-controls">
@@ -666,11 +686,11 @@ h1{
     nextBtn.disabled = current === total - 1;
   }
 
-  // Because RTL: right arrow → next, left arrow → previous
+  // RTL: right arrow → next, left arrow → previous
   nextBtn.addEventListener('click', () => goTo(current + 1));
   prevBtn.addEventListener('click', () => goTo(current - 1));
 
-  // Swipe on mobile
+  // Mobile swipe support
   let startX = null;
   const viewport = document.querySelector('.slider-viewport');
   viewport.addEventListener('touchstart', e => {
