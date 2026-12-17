@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Golden Wax Honey | عسل الشمع الذهبي — 100 Single-Origin Honeys</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700&family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --gold:#b8922e;
+  --gold-dark:#8f6f1d;
+  --gold-soft:#f3e6c3;
+  --ivory:#fbf8f0;
+  --surface:#ffffff;
+  --ink:#1f1a14;
+  --muted:#6e6252;
+  --line:#e7dcc0;
+  --shadow:0 12px 32px rgba(31,26,20,.07);
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0;
+  font-family:'Inter',system-ui,-apple-system,sans-serif;
+  background:
+    radial-gradient(circle at 10% 0%, rgba(184,146,46,.08), transparent 35%),
+    var(--ivory);
+  color:var(--ink);
+  line-height:1.55;
+}
+a{color:inherit;text-decoration:none;}
+
+/* NAVBAR */
+.navbar{
+  position:sticky;
+  top:0;
+  z-index:100;
+  background:rgba(251,248,240,.92);
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--line);
+}
+.nav-inner{
+  max-width:1200px;
+  margin:0 auto;
+  padding:12px 20px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:16px;
+}
+.brand{
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+.brand img{
+  width:48px;
+  height:48px;
+  object-fit:contain;
+  border-radius:8px;
+}
+.brand-text strong{
+  display:block;
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.25rem;
+  letter-spacing:.04em;
+  color:var(--ink);
+  line-height:1.1;
+}
+.brand-text span{
+  display:block;
+  font-family:'Cairo',sans-serif;
+  font-size:.78rem;
+  color:var(--gold-dark);
+  font-weight:700;
+}
+.nav-actions{
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+.btn-outline{
+  border:1px solid var(--gold);
+  color:var(--gold-dark);
+  padding:8px 14px;
+  border-radius:999px;
+  font-size:.82rem;
+  font-weight:600;
+  background:transparent;
+  cursor:pointer;
+  transition:.2s;
+}
+.btn-outline:hover{background:var(--gold-soft);}
+.btn-gold{
+  background:var(--gold);
+  color:#fff;
+  padding:9px 16px;
+  border-radius:999px;
+  font-size:.82rem;
+  font-weight:600;
+  border:none;
+  cursor:pointer;
+  transition:.2s;
+}
+.btn-gold:hover{background:var(--gold-dark);}
+
+/* HERO */
+.hero{
+  max-width:1200px;
+  margin:0 auto;
+  padding:56px 20px 32px;
+  display:grid;
+  grid-template-columns:1.2fr .8fr;
+  gap:36px;
+  align-items:center;
+}
+@media(max-width:860px){.hero{grid-template-columns:1fr;text-align:center;}}
+.hero-eyebrow{
+  display:inline-block;
+  font-size:.75rem;
+  font-weight:700;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  color:var(--gold-dark);
+  background:var(--gold-soft);
+  padding:5px 12px;
+  border-radius:999px;
+  margin-bottom:14px;
+}
+.hero h1{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(2.3rem,4.5vw,3.6rem);
+  line-height:1.08;
+  margin:0 0 10px;
+  color:var(--ink);
+}
+.hero .arabic-title{
+  font-family:'Cairo',sans-serif;
+  font-size:1.35rem;
+  color:var(--gold-dark);
+  font-weight:700;
+  margin:0 0 16px;
+}
+.hero p{
+  color:var(--muted);
+  max-width:540px;
+  margin:0 0 24px;
+  font-size:1rem;
+}
+@media(max-width:860px){.hero p{margin-left:auto;margin-right:auto;}}
+.hero-stats{
+  display:flex;
+  gap:28px;
+  flex-wrap:wrap;
+  margin-top:28px;
+  padding-top:22px;
+  border-top:1px solid var(--line);
+}
+@media(max-width:860px){.hero-stats{justify-content:center;}}
+.stat strong{
+  display:block;
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.5rem;
+  color:var(--gold-dark);
+}
+.stat span{font-size:.8rem;color:var(--muted);}
+.hero-logo-card{
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:24px;
+  padding:32px;
+  box-shadow:var(--shadow);
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  text-align:center;
+}
+.hero-logo-card img{
+  width:min(280px,85%);
+  height:auto;
+  display:block;
+}
+
+/* TOOLBAR */
+main{max-width:1200px;margin:0 auto;padding:12px 20px 72px;}
+.toolbar{
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:16px;
+  padding:14px 16px;
+  box-shadow:0 4px 16px rgba(31,26,20,.04);
+  display:grid;
+  grid-template-columns:1.5fr 1fr 1fr auto;
+  gap:12px;
+  align-items:center;
+  margin-bottom:24px;
+}
+@media(max-width:780px){.toolbar{grid-template-columns:1fr;}}
+.toolbar input,
+.toolbar select{
+  width:100%;
+  padding:10px 12px;
+  border:1px solid var(--line);
+  border-radius:10px;
+  background:var(--ivory);
+  color:var(--ink);
+  font-size:.9rem;
+  outline:none;
+}
+.toolbar input:focus,
+.toolbar select:focus{border-color:var(--gold);}
+.result-count{
+  font-size:.82rem;
+  color:var(--muted);
+  white-space:nowrap;
+}
+
+/* GRID & CARDS */
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(230px,1fr));
+  gap:18px;
+}
+.card{
+  display:flex;
+  flex-direction:column;
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:16px;
+  padding:16px;
+  transition:transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+}
+.card:hover{
+  transform:translateY(-4px);
+  border-color:var(--gold);
+  box-shadow:var(--shadow);
+}
+.card-top{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:8px;
+}
+.id{
+  font-size:.72rem;
+  letter-spacing:.1em;
+  color:var(--gold-dark);
+  font-weight:700;
+  background:var(--gold-soft);
+  padding:2px 8px;
+  border-radius:999px;
+}
+.card h3{
+  margin:10px 0 4px;
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.25rem;
+  line-height:1.2;
+}
+.card .origin{
+  margin:0;
+  font-size:.85rem;
+  color:var(--muted);
+}
+.card .price{
+  margin-top:auto;
+  padding-top:12px;
+  font-weight:700;
+  color:var(--gold-dark);
+  font-size:1rem;
+}
+.card .qr{
+  margin-top:12px;
+  padding-top:12px;
+  border-top:1px dashed var(--line);
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:6px;
+}
+.card .qr canvas,
+.card .qr img{
+  border:1px solid var(--line);
+  padding:4px;
+  background:#fff;
+  border-radius:6px;
+  width:112px !important;
+  height:112px !important;
+}
+.qr-label{
+  font-size:.68rem;
+  color:var(--muted);
+  letter-spacing:.05em;
+  text-transform:uppercase;
+}
+
+/* FOOTER */
+.site-footer{
+  border-top:1px solid var(--line);
+  background:var(--surface);
+  padding:32px 20px;
+  text-align:center;
+  color:var(--muted);
+  font-size:.85rem;
+}
+.site-footer strong{color:var(--ink);}
+
+/* PRINT MODE FOR QR LABELS */
+@media print{
+  .navbar,.hero,.toolbar,.site-footer,.card .price{display:none !important;}
+  body{background:#fff;}
+  main{padding:0;max-width:none;}
+  .grid{grid-template-columns:repeat(4,1fr);gap:12px;}
+  .card{break-inside:avoid;border:1px solid #999;box-shadow:none;padding:10px;}
+  .card .qr canvas,.card .qr img{width:130px !important;height:130px !important;}
+}
+</style>
+</head>
+<body>
+
+<header class="navbar">
+  <div class="nav-inner">
+    <a class="brand" href="index.html">
+      <img src="Logo.jpg" alt="Golden Wax Honey Logo">
+      <div class="brand-text">
+        <strong>GOLDEN WAX HONEY</strong>
+        <span>عسل الشمع الذهبي</span>
+      </div>
+    </a>
+    <div class="nav-actions">
+      <button class="btn-outline" onclick="window.print()">Print QR Labels</button>
+      <a class="btn-gold" href="#catalogue">Explore 100 Honeys</a>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <div>
+    <span class="hero-eyebrow">Single-Origin · Traceable QR · Raw</span>
+    <h1>Nature’s Gold,<br>From Hive to Hexagon.</h1>
+    <p class="arabic-title">عسل الشمع الذهبي — مائة نوع من العسل الطبيعي الفاخر</p>
+    <p>
+      Explore our curated collection of 100 single-origin honey varieties.
+      Every jar is paired with a scannable QR data sheet containing its botanical source,
+      origin, flavor profile, and batch specifications.
+    </p>
+    <div class="hero-stats">
+      <div class="stat"><strong>100</strong><span>Honey Varieties</span></div>
+      <div class="stat"><strong>100%</strong><span>Raw & Unfiltered</span></div>
+      <div class="stat"><strong>QR</strong><span>Traceable Data Sheet</span></div>
+    </div>
+  </div>
+  <div class="hero-logo-card">
+    <img src="Logo.jpg" alt="عسل الشمع الذهبي — Golden Wax Honey">
+  </div>
+</section>
+
+<main id="catalogue">
+  <div class="toolbar">
+    <input type="search" id="searchInput" placeholder="Search by name, origin, or ID (e.g. Manuka, Greece, HB-025)...">
+    <select id="originFilter">
+      <option value="">All Origins</option>
+    </select>
+    <select id="sortSelect">
+      <option value="id">Sort: Product ID</option>
+      <option value="price-asc">Price: Low to High</option>
+      <option value="price-desc">Price: High to Low</option>
+      <option value="name">Name: A → Z</option>
+    </select>
+    <span class="result-count" id="resultCount">Showing 100 of 100</span>
+  </div>
+
+  <div class="grid" id="grid">
+    <a class="card" href="honey-001.html" data-id="HB-001" data-name="Acacia Honey" data-origin="Romania" data-price="14.50"><div class="card-top"><span class="id">HB-001</span></div><h3>Acacia Honey</h3><p class="origin">Romania</p><span class="price">$14.50</span></a>
+    <a class="card" href="honey-002.html" data-id="HB-002" data-name="Alfalfa Honey" data-origin="USA" data-price="11.00"><div class="card-top"><span class="id">HB-002</span></div><h3>Alfalfa Honey</h3><p class="origin">USA</p><span class="price">$11.00</span></a>
+    <a class="card" href="honey-003.html" data-id="HB-003" data-name="Almond Honey" data-origin="Spain" data-price="15.00"><div class="card-top"><span class="id">HB-003</span></div><h3>Almond Honey</h3><p class="origin">Spain</p><span class="price">$15.00</span></a>
+    <a class="card" href="honey-004.html" data-id="HB-004" data-name="Apple Blossom Honey" data-origin="France" data-price="13.00"><div class="card-top"><span class="id">HB-004</span></div><h3>Apple Blossom Honey</h3><p class="origin">France</p><span class="price">$13.00</span></a>
+    <a class="card" href="honey-005.html" data-id="HB-005" data-name="Avocado Honey" data-origin="Mexico" data-price="16.00"><div class="card-top"><span class="id">HB-005</span></div><h3>Avocado Honey</h3><p class="origin">Mexico</p><span class="price">$16.00</span></a>
+    <a class="card" href="honey-006.html" data-id="HB-006" data-name="Basswood Honey" data-origin="Germany" data-price="13.50"><div class="card-top"><span class="id">HB-006</span></div><h3>Basswood Honey</h3><p class="origin">Germany</p><span class="price">$13.50</span></a>
+    <a class="card" href="honey-007.html" data-id="HB-007" data-name="Blackberry Honey" data-origin="United Kingdom" data-price="12.50"><div class="card-top"><span class="id">HB-007</span></div><h3>Blackberry Honey</h3><p class="origin">United Kingdom</p><span class="price">$12.50</span></a>
+    <a class="card" href="honey-008.html" data-id="HB-008" data-name="Blueberry Honey" data-origin="Canada" data-price="14.00"><div class="card-top"><span class="id">HB-008</span></div><h3>Blueberry Honey</h3><p class="origin">Canada</p><span class="price">$14.00</span></a>
+    <a class="card" href="honey-009.html" data-id="HB-009" data-name="Buckwheat Honey" data-origin="Russia" data-price="12.00"><div class="card-top"><span class="id">HB-009</span></div><h3>Buckwheat Honey</h3><p class="origin">Russia</p><span class="price">$12.00</span></a>
+    <a class="card" href="honey-010.html" data-id="HB-010" data-name="Carob Honey" data-origin="Italy" data-price="15.50"><div class="card-top"><span class="id">HB-010</span></div><h3>Carob Honey</h3><p class="origin">Italy</p><span class="price">$15.50</span></a>
+    <a class="card" href="honey-011.html" data-id="HB-011" data-name="Chestnut Honey" data-origin="Portugal" data-price="16.50"><div class="card-top"><span class="id">HB-011</span></div><h3>Chestnut Honey</h3><p class="origin">Portugal</p><span class="price">$16.50</span></a>
+    <a class="card" href="honey-012.html" data-id="HB-012" data-name="Clover Honey" data-origin="New Zealand" data-price="10.50"><div class="card-top"><span class="id">HB-012</span></div><h3>Clover Honey</h3><p class="origin">New Zealand</p><span class="price">$10.50</span></a>
+    <a class="card" href="honey-013.html" data-id="HB-013" data-name="Coffee Blossom Honey" data-origin="Ethiopia" data-price="17.00"><div class="card-top"><span class="id">HB-013</span></div><h3>Coffee Blossom Honey</h3><p class="origin">Ethiopia</p><span class="price">$17.00</span></a>
+    <a class="card" href="honey-014.html" data-id="HB-014" data-name="Dandelion Honey" data-origin="Poland" data-price="11.50"><div class="card-top"><span class="id">HB-014</span></div><h3>Dandelion Honey</h3><p class="origin">Poland</p><span class="price">$11.50</span></a>
+    <a class="card" href="honey-015.html" data-id="HB-015" data-name="Eucalyptus Honey" data-origin="Australia" data-price="13.00"><div class="card-top"><span class="id">HB-015</span></div><h3>Eucalyptus Honey</h3><p class="origin">Australia</p><span class="price">$13.00</span></a>
+    <a class="card" href="honey-016.html" data-id="HB-016" data-name="Fireweed Honey" data-origin="Alaska" data-price="18.00"><div class="card-top"><span class="id">HB-016</span></div><h3>Fireweed Honey</h3><p class="origin">Alaska</p><span class="price">$18.00</span></a>
+    <a class="card" href="honey-017.html" data-id="HB-017" data-name="Goldenrod Honey" data-origin="USA" data-price="12.00"><div class="card-top"><span class="id">HB-017</span></div><h3>Goldenrod Honey</h3><p class="origin">USA</p><span class="price">$12.00</span></a>
+    <a class="card" href="honey-018.html" data-id="HB-018" data-name="Heather Honey" data-origin="Scotland" data-price="19.00"><div class="card-top"><span class="id">HB-018</span></div><h3>Heather Honey</h3><p class="origin">Scotland</p><span class="price">$19.00</span></a>
+    <a class="card" href="honey-019.html" data-id="HB-019" data-name="Huckleberry Honey" data-origin="USA" data-price="16.00"><div class="card-top"><span class="id">HB-019</span></div><h3>Huckleberry Honey</h3><p class="origin">USA</p><span class="price">$16.00</span></a>
+    <a class="card" href="honey-020.html" data-id="HB-020" data-name="Jarrah Honey" data-origin="Australia" data-price="24.00"><div class="card-top"><span class="id">HB-020</span></div><h3>Jarrah Honey</h3><p class="origin">Australia</p><span class="price">$24.00</span></a>
+    <a class="card" href="honey-021.html" data-id="HB-021" data-name="Lavender Honey" data-origin="France" data-price="15.00"><div class="card-top"><span class="id">HB-021</span></div><h3>Lavender Honey</h3><p class="origin">France</p><span class="price">$15.00</span></a>
+    <a class="card" href="honey-022.html" data-id="HB-022" data-name="Leatherwood Honey" data-origin="Tasmania" data-price="20.00"><div class="card-top"><span class="id">HB-022</span></div><h3>Leatherwood Honey</h3><p class="origin">Tasmania</p><span class="price">$20.00</span></a>
+    <a class="card" href="honey-023.html" data-id="HB-023" data-name="Linden Blossom Honey" data-origin="Hungary" data-price="13.00"><div class="card-top"><span class="id">HB-023</span></div><h3>Linden Blossom Honey</h3><p class="origin">Hungary</p><span class="price">$13.00</span></a>
+    <a class="card" href="honey-024.html" data-id="HB-024" data-name="Macadamia Honey" data-origin="Hawaii" data-price="17.50"><div class="card-top"><span class="id">HB-024</span></div><h3>Macadamia Honey</h3><p class="origin">Hawaii</p><span class="price">$17.50</span></a>
+    <a class="card" href="honey-025.html" data-id="HB-025" data-name="Manuka Honey" data-origin="New Zealand" data-price="39.00"><div class="card-top"><span class="id">HB-025</span></div><h3>Manuka Honey</h3><p class="origin">New Zealand</p><span class="price">$39.00</span></a>
+    <a class="card" href="honey-026.html" data-id="HB-026" data-name="Mesquite Honey" data-origin="USA" data-price="13.50"><div class="card-top"><span class="id">HB-026</span></div><h3>Mesquite Honey</h3><p class="origin">USA</p><span class="price">$13.50</span></a>
+    <a class="card" href="honey-027.html" data-id="HB-027" data-name="Mint Honey" data-origin="Morocco" data-price="12.50"><div class="card-top"><span class="id">HB-027</span></div><h3>Mint Honey</h3><p class="origin">Morocco</p><span class="price">$12.50</span></a>
+    <a class="card" href="honey-028.html" data-id="HB-028" data-name="Orange Blossom Honey" data-origin="Spain" data-price="13.00"><div class="card-top"><span class="id">HB-028</span></div><h3>Orange Blossom Honey</h3><p class="origin">Spain</p><span class="price">$13.00</span></a>
+    <a class="card" href="honey-029.html" data-id="HB-029" data-name="Oregano Honey" data-origin="Greece" data-price="15.00"><div class="card-top"><span class="id">HB-029</span></div><h3>Oregano Honey</h3><p class="origin">Greece</p><span class="price">$15.00</span></a>
+    <a class="card" href="honey-030.html" data-id="HB-030" data-name="Pine Honey" data-origin="Turkey" data-price="16.00"><div class="card-top"><span class="id">HB-030</span></div><h3>Pine Honey</h3><p class="origin">Turkey</p><span class="price">$16.00</span></a>
+    <a class="card" href="honey-031.html" data-id="HB-031" data-name="Raspberry Honey" data-origin="USA" data-price="14.50"><div class="card-top"><span class="id">HB-031</span></div><h3>Raspberry Honey</h3><p class="origin">USA</p><span class="price">$14.50</span></a>
+    <a class="card" href="honey-032.html" data-id="HB-032" data-name="Rosemary Honey" data-origin="Italy" data-price="14.00"><div class="card-top"><span class="id">HB-032</span></div><h3>Rosemary Honey</h3><p class="origin">Italy</p><span class="price">$14.00</span></a>
+    <a class="card" href="honey-033.html" data-id="HB-033" data-name="Sage Honey" data-origin="USA" data-price="12.50"><div class="card-top"><span class="id">HB-033</span></div><h3>Sage Honey</h3><p class="origin">USA</p><span class="price">$12.50</span></a>
+    <a class="card" href="honey-034.html" data-id="HB-034" data-name="Safflower Honey" data-origin="India" data-price="11.00"><div class="card-top"><span class="id">HB-034</span></div><h3>Safflower Honey</h3><p class="origin">India</p><span class="price">$11.00</span></a>
+    <a class="card" href="honey-035.html" data-id="HB-035" data-name="Sourwood Honey" data-origin="USA" data-price="22.00"><div class="card-top"><span class="id">HB-035</span></div><h3>Sourwood Honey</h3><p class="origin">USA</p><span class="price">$22.00</span></a>
+    <a class="card" href="honey-036.html" data-id="HB-036" data-name="Star Thistle Honey" data-origin="USA" data-price="13.00"><div class="card-top"><span class="id">HB-036</span></div><h3>Star Thistle Honey</h3><p class="origin">USA</p><span class="price">$13.00</span></a>
+    <a class="card" href="honey-037.html" data-id="HB-037" data-name="Sunflower Honey" data-origin="Ukraine" data-price="10.00"><div class="card-top"><span class="id">HB-037</span></div><h3>Sunflower Honey</h3><p class="origin">Ukraine</p><span class="price">$10.00</span></a>
+    <a class="card" href="honey-038.html" data-id="HB-038" data-name="Tupelo Honey" data-origin="USA" data-price="23.00"><div class="card-top"><span class="id">HB-038</span></div><h3>Tupelo Honey</h3><p class="origin">USA</p><span class="price">$23.00</span></a>
+    <a class="card" href="honey-039.html" data-id="HB-039" data-name="Thyme Honey" data-origin="Greece" data-price="15.50"><div class="card-top"><span class="id">HB-039</span></div><h3>Thyme Honey</h3><p class="origin">Greece</p><span class="price">$15.50</span></a>
+    <a class="card" href="honey-040.html" data-id="HB-040" data-name="Wildflower Honey" data-origin="Mixed" data-price="11.50"><div class="card-top"><span class="id">HB-040</span></div><h3>Wildflower Honey</h3><p class="origin">Mixed</p><span class="price">$11.50</span></a>
+    <a class="card" href="honey-041.html" data-id="HB-041" data-name="Sagebrush Honey" data-origin="USA" data-price="13.00"><div class="card-top"><span class="id">HB-041</span></div><h3>Sagebrush Honey</h3><p class="origin">USA</p><span class="price">$13.00</span></a>
+    <a class="card" href="honey-042.html" data-id="HB-042" data-name="Saguaro Blossom Honey" data-origin="USA" data-price="21.00"><div class="card-top"><span class="id">HB-042</span></div><h3>Saguaro Blossom Honey</h3><p class="origin">USA</p><span class="price">$21.00</span></a>
+    <a class="card" href="honey-043.html" data-id="HB-043" data-name="Saw Palmetto Honey" data-origin="USA" data-price="16.00"><div class="card-top"><span class="id">HB-043</span></div><h3>Saw Palmetto Honey</h3><p class="origin">USA</p><span class="price">$16.00</span></a>
+    <a class="card" href="honey-044.html" data-id="HB-044" data-name="Snowberry Honey" data-origin="USA" data-price="14.00"><div class="card-top"><span class="id">HB-044</span></div><h3>Snowberry Honey</h3><p class="origin">USA</p><span class="price">$14.00</span></a>
+    <a class="card" href="honey-045.html" data-id="HB-045" data-name="Spruce Honey" data-origin="Finland" data-price="18.00"><div class="card-top"><span class="id">HB-045</span></div><h3>Spruce Honey</h3><p class="origin">Finland</p><span class="price">$18.00</span></a>
+    <a class="card" href="honey-046.html" data-id="HB-046" data-name="Sweet Clover Honey" data-origin="Canada" data-price="12.00"><div class="card-top"><span class="id">HB-046</span></div><h3>Sweet Clover Honey</h3><p class="origin">Canada</p><span class="price">$12.00</span></a>
+    <a class="card" href="honey-047.html" data-id="HB-047" data-name="Tallow Tree Honey" data-origin="USA" data-price="12.50"><div class="card-top"><span class="id">HB-047</span></div><h3>Tallow Tree Honey</h3><p class="origin">USA</p><span class="price">$12.50</span></a>
+    <a class="card" href="honey-048.html" data-id="HB-048" data-name="Tamarisk Honey" data-origin="Jordan" data-price="17.00"><div class="card-top"><span class="id">HB-048</span></div><h3>Tamarisk Honey</h3><p class="origin">Jordan</p><span class="price">$17.00</span></a>
+    <a class="card" href="honey-049.html" data-id="HB-049" data-name="Tasmanian Gum Honey" data-origin="Australia" data-price="19.00"><div class="card-top"><span class="id">HB-049</span></div><h3>Tasmanian Gum Honey</h3><p class="origin">Australia</p><span class="price">$19.00</span></a>
+    <a class="card" href="honey-050.html" data-id="HB-050" data-name="Vetch Honey" data-origin="USA" data-price="11.50"><div class="card-top"><span class="id">HB-050</span></div><h3>Vetch Honey</h3><p class="origin">USA</p><span class="price">$11.50</span></a>
+    <a class="card" href="honey-051.html" data-id="HB-051" data-name="White Sage Honey" data-origin="USA" data-price="20.00"><div class="card-top"><span class="id">HB-051</span></div><h3>White Sage Honey</h3><p class="origin">USA</p><span class="price">$20.00</span></a>
+    <a class="card" href="honey-052.html" data-id="HB-052" data-name="Wild Cherry Honey" data-origin="Japan" data-price="22.00"><div class="card-top"><span class="id">HB-052</span></div><h3>Wild Cherry Honey</h3><p class="origin">Japan</p><span class="price">$22.00</span></a>
+    <a class="card" href="honey-053.html" data-id="HB-053" data-name="Yarrow Honey" data-origin="Switzerland" data-price="15.00"><div class="card-top"><span class="id">HB-053</span></div><h3>Yarrow Honey</h3><p class="origin">Switzerland</p><span class="price">$15.00</span></a>
+    <a class="card" href="honey-054.html" data-id="HB-054" data-name="Sidr Honey" data-origin="Yemen" data-price="45.00"><div class="card-top"><span class="id">HB-054</span></div><h3>Sidr Honey</h3><p class="origin">Yemen</p><span class="price">$45.00</span></a>
+    <a class="card" href="honey-055.html" data-id="HB-055" data-name="Neem Honey" data-origin="India" data-price="12.00"><div class="card-top"><span class="id">HB-055</span></div><h3>Neem Honey</h3><p class="origin">India</p><span class="price">$12.00</span></a>
+    <a class="card" href="honey-056.html" data-id="HB-056" data-name="Jamun Honey" data-origin="India" data-price="13.00"><div class="card-top"><span class="id">HB-056</span></div><h3>Jamun Honey</h3><p class="origin">India</p><span class="price">$13.00</span></a>
+    <a class="card" href="honey-057.html" data-id="HB-057" data-name="Lychee Honey" data-origin="China" data-price="14.00"><div class="card-top"><span class="id">HB-057</span></div><h3>Lychee Honey</h3><p class="origin">China</p><span class="price">$14.00</span></a>
+    <a class="card" href="honey-058.html" data-id="HB-058" data-name="Mango Honey" data-origin="India" data-price="13.50"><div class="card-top"><span class="id">HB-058</span></div><h3>Mango Honey</h3><p class="origin">India</p><span class="price">$13.50</span></a>
+    <a class="card" href="honey-059.html" data-id="HB-059" data-name="Pineapple Honey" data-origin="Costa Rica" data-price="15.00"><div class="card-top"><span class="id">HB-059</span></div><h3>Pineapple Honey</h3><p class="origin">Costa Rica</p><span class="price">$15.00</span></a>
+    <a class="card" href="honey-060.html" data-id="HB-060" data-name="Banana Honey" data-origin="Brazil" data-price="12.00"><div class="card-top"><span class="id">HB-060</span></div><h3>Banana Honey</h3><p class="origin">Brazil</p><span class="price">$12.00</span></a>
+    <a class="card" href="honey-061.html" data-id="HB-061" data-name="Coconut Honey" data-origin="Philippines" data-price="13.00"><div class="card-top"><span class="id">HB-061</span></div><h3>Coconut Honey</h3><p class="origin">Philippines</p><span class="price">$13.00</span></a>
+    <a class="card" href="honey-062.html" data-id="HB-062" data-name="Meadowfoam Honey" data-origin="USA" data-price="18.00"><div class="card-top"><span class="id">HB-062</span></div><h3>Meadowfoam Honey</h3><p class="origin">USA</p><span class="price">$18.00</span></a>
+    <a class="card" href="honey-063.html" data-id="HB-063" data-name="Mustard Honey" data-origin="India" data-price="10.50"><div class="card-top"><span class="id">HB-063</span></div><h3>Mustard Honey</h3><p class="origin">India</p><span class="price">$10.50</span></a>
+    <a class="card" href="honey-064.html" data-id="HB-064" data-name="Rapeseed Honey" data-origin="Germany" data-price="9.50"><div class="card-top"><span class="id">HB-064</span></div><h3>Rapeseed Honey</h3><p class="origin">Germany</p><span class="price">$9.50</span></a>
+    <a class="card" href="honey-065.html" data-id="HB-065" data-name="Cotton Honey" data-origin="Egypt" data-price="11.00"><div class="card-top"><span class="id">HB-065</span></div><h3>Cotton Honey</h3><p class="origin">Egypt</p><span class="price">$11.00</span></a>
+    <a class="card" href="honey-066.html" data-id="HB-066" data-name="Citrus Honey" data-origin="Morocco" data-price="12.50"><div class="card-top"><span class="id">HB-066</span></div><h3>Citrus Honey</h3><p class="origin">Morocco</p><span class="price">$12.50</span></a>
+    <a class="card" href="honey-067.html" data-id="HB-067" data-name="Lavender Honey" data-origin="Spain" data-price="14.00"><div class="card-top"><span class="id">HB-067</span></div><h3>Lavender Honey</h3><p class="origin">Spain</p><span class="price">$14.00</span></a>
+    <a class="card" href="honey-068.html" data-id="HB-068" data-name="Thyme Honey" data-origin="Morocco" data-price="13.50"><div class="card-top"><span class="id">HB-068</span></div><h3>Thyme Honey</h3><p class="origin">Morocco</p><span class="price">$13.50</span></a>
+    <a class="card" href="honey-069.html" data-id="HB-069" data-name="Chestnut Honey" data-origin="Italy" data-price="17.00"><div class="card-top"><span class="id">HB-069</span></div><h3>Chestnut Honey</h3><p class="origin">Italy</p><span class="price">$17.00</span></a>
+    <a class="card" href="honey-070.html" data-id="HB-070" data-name="Heather Honey" data-origin="Norway" data-price="18.50"><div class="card-top"><span class="id">HB-070</span></div><h3>Heather Honey</h3><p class="origin">Norway</p><span class="price">$18.50</span></a>
+    <a class="card" href="honey-071.html" data-id="HB-071" data-name="Fir Honey" data-origin="Switzerland" data-price="20.00"><div class="card-top"><span class="id">HB-071</span></div><h3>Fir Honey</h3><p class="origin">Switzerland</p><span class="price">$20.00</span></a>
+    <a class="card" href="honey-072.html" data-id="HB-072" data-name="Acacia Honey" data-origin="Slovakia" data-price="13.50"><div class="card-top"><span class="id">HB-072</span></div><h3>Acacia Honey</h3><p class="origin">Slovakia</p><span class="price">$13.50</span></a>
+    <a class="card" href="honey-073.html" data-id="HB-073" data-name="Linden Honey" data-origin="Czechia" data-price="12.50"><div class="card-top"><span class="id">HB-073</span></div><h3>Linden Honey</h3><p class="origin">Czechia</p><span class="price">$12.50</span></a>
+    <a class="card" href="honey-074.html" data-id="HB-074" data-name="Sunflower Honey" data-origin="Romania" data-price="10.00"><div class="card-top"><span class="id">HB-074</span></div><h3>Sunflower Honey</h3><p class="origin">Romania</p><span class="price">$10.00</span></a>
+    <a class="card" href="honey-075.html" data-id="HB-075" data-name="Sunflower Honey" data-origin="Bulgaria" data-price="9.50"><div class="card-top"><span class="id">HB-075</span></div><h3>Sunflower Honey</h3><p class="origin">Bulgaria</p><span class="price">$9.50</span></a>
+    <a class="card" href="honey-076.html" data-id="HB-076" data-name="Clover Honey" data-origin="Poland" data-price="10.00"><div class="card-top"><span class="id">HB-076</span></div><h3>Clover Honey</h3><p class="origin">Poland</p><span class="price">$10.00</span></a>
+    <a class="card" href="honey-077.html" data-id="HB-077" data-name="Dandelion Honey" data-origin="Austria" data-price="12.00"><div class="card-top"><span class="id">HB-077</span></div><h3>Dandelion Honey</h3><p class="origin">Austria</p><span class="price">$12.00</span></a>
+    <a class="card" href="honey-078.html" data-id="HB-078" data-name="Raspberry Honey" data-origin="Serbia" data-price="14.00"><div class="card-top"><span class="id">HB-078</span></div><h3>Raspberry Honey</h3><p class="origin">Serbia</p><span class="price">$14.00</span></a>
+    <a class="card" href="honey-079.html" data-id="HB-079" data-name="Blackberry Honey" data-origin="Bulgaria" data-price="12.50"><div class="card-top"><span class="id">HB-079</span></div><h3>Blackberry Honey</h3><p class="origin">Bulgaria</p><span class="price">$12.50</span></a>
+    <a class="card" href="honey-080.html" data-id="HB-080" data-name="Basil Honey" data-origin="Italy" data-price="16.00"><div class="card-top"><span class="id">HB-080</span></div><h3>Basil Honey</h3><p class="origin">Italy</p><span class="price">$16.00</span></a>
+    <a class="card" href="honey-081.html" data-id="HB-081" data-name="Lemon Blossom Honey" data-origin="Italy" data-price="14.50"><div class="card-top"><span class="id">HB-081</span></div><h3>Lemon Blossom Honey</h3><p class="origin">Italy</p><span class="price">$14.50</span></a>
+    <a class="card" href="honey-082.html" data-id="HB-082" data-name="Orange Blossom Honey" data-origin="Italy" data-price="13.50"><div class="card-top"><span class="id">HB-082</span></div><h3>Orange Blossom Honey</h3><p class="origin">Italy</p><span class="price">$13.50</span></a>
+    <a class="card" href="honey-083.html" data-id="HB-083" data-name="Chestnut Honey" data-origin="Greece" data-price="16.00"><div class="card-top"><span class="id">HB-083</span></div><h3>Chestnut Honey</h3><p class="origin">Greece</p><span class="price">$16.00</span></a>
+    <a class="card" href="honey-084.html" data-id="HB-084" data-name="Pine Honey" data-origin="Greece" data-price="15.00"><div class="card-top"><span class="id">HB-084</span></div><h3>Pine Honey</h3><p class="origin">Greece</p><span class="price">$15.00</span></a>
+    <a class="card" href="honey-085.html" data-id="HB-085" data-name="Thyme Honey" data-origin="Spain" data-price="14.00"><div class="card-top"><span class="id">HB-085</span></div><h3>Thyme Honey</h3><p class="origin">Spain</p><span class="price">$14.00</span></a>
+    <a class="card" href="honey-086.html" data-id="HB-086" data-name="Rosemary Honey" data-origin="Spain" data-price="13.50"><div class="card-top"><span class="id">HB-086</span></div><h3>Rosemary Honey</h3><p class="origin">Spain</p><span class="price">$13.50</span></a>
+    <a class="card" href="honey-087.html" data-id="HB-087" data-name="Eucalyptus Honey" data-origin="Spain" data-price="12.00"><div class="card-top"><span class="id">HB-087</span></div><h3>Eucalyptus Honey</h3><p class="origin">Spain</p><span class="price">$12.00</span></a>
+    <a class="card" href="honey-088.html" data-id="HB-088" data-name="Avocado Honey" data-origin="Chile" data-price="16.50"><div class="card-top"><span class="id">HB-088</span></div><h3>Avocado Honey</h3><p class="origin">Chile</p><span class="price">$16.50</span></a>
+    <a class="card" href="honey-089.html" data-id="HB-089" data-name="Ulmo Honey" data-origin="Chile" data-price="24.00"><div class="card-top"><span class="id">HB-089</span></div><h3>Ulmo Honey</h3><p class="origin">Chile</p><span class="price">$24.00</span></a>
+    <a class="card" href="honey-090.html" data-id="HB-090" data-name="Gallberry Honey" data-origin="USA" data-price="15.00"><div class="card-top"><span class="id">HB-090</span></div><h3>Gallberry Honey</h3><p class="origin">USA</p><span class="price">$15.00</span></a>
+    <a class="card" href="honey-091.html" data-id="HB-091" data-name="Orange Blossom Honey" data-origin="USA" data-price="12.50"><div class="card-top"><span class="id">HB-091</span></div><h3>Orange Blossom Honey</h3><p class="origin">USA</p><span class="price">$12.50</span></a>
+    <a class="card" href="honey-092.html" data-id="HB-092" data-name="Buckwheat Honey" data-origin="USA" data-price="13.00"><div class="card-top"><span class="id">HB-092</span></div><h3>Buckwheat Honey</h3><p class="origin">USA</p><span class="price">$13.00</span></a>
+    <a class="card" href="honey-093.html" data-id="HB-093" data-name="Clover Honey" data-origin="USA" data-price="10.00"><div class="card-top"><span class="id">HB-093</span></div><h3>Clover Honey</h3><p class="origin">USA</p><span class="price">$10.00</span></a>
+    <a class="card" href="honey-094.html" data-id="HB-094" data-name="Wildflower Honey" data-origin="USA" data-price="11.00"><div class="card-top"><span class="id">HB-094</span></div><h3>Wildflower Honey</h3><p class="origin">USA</p><span class="price">$11.00</span></a>
+    <a class="card" href="honey-095.html" data-id="HB-095" data-name="Rewarewa Honey" data-origin="New Zealand" data-price="19.00"><div class="card-top"><span class="id">HB-095</span></div><h3>Rewarewa Honey</h3><p class="origin">New Zealand</p><span class="price">$19.00</span></a>
+    <a class="card" href="honey-096.html" data-id="HB-096" data-name="Kamahi Honey" data-origin="New Zealand" data-price="18.00"><div class="card-top"><span class="id">HB-096</span></div><h3>Kamahi Honey</h3><p class="origin">New Zealand</p><span class="price">$18.00</span></a>
+    <a class="card" href="honey-097.html" data-id="HB-097" data-name="Tawari Honey" data-origin="New Zealand" data-price="22.00"><div class="card-top"><span class="id">HB-097</span></div><h3>Tawari Honey</h3><p class="origin">New Zealand</p><span class="price">$22.00</span></a>
+    <a class="card" href="honey-098.html" data-id="HB-098" data-name="Blackbutt Honey" data-origin="Australia" data-price="17.00"><div class="card-top"><span class="id">HB-098</span></div><h3>Blackbutt Honey</h3><p class="origin">Australia</p><span class="price">$17.00</span></a>
+    <a class="card" href="honey-099.html" data-id="HB-099" data-name="Stringybark Honey" data-origin="Australia" data-price="16.50"><div class="card-top"><span class="id">HB-099</span></div><h3>Stringybark Honey</h3><p class="origin">Australia</p><span class="price">$16.50</span></a>
+    <a class="card" href="honey-100.html" data-id="HB-100" data-name="Red Gum Honey" data-origin="Australia" data-price="18.00"><div class="card-top"><span class="id">HB-100</span></div><h3>Red Gum Honey</h3><p class="origin">Australia</p><span class="price">$18.00</span></a>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <strong>GOLDEN WAX HONEY · عسل الشمع الذهبي</strong><br>
+  100 Single-Origin Varieties · Traceable QR Product Sheets · © <span id="year"></span>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+document.getElementById('year').textContent = new Date().getFullYear();
+
+const grid = document.getElementById('grid');
+const cards = Array.from(grid.querySelectorAll('.card'));
+const searchInput = document.getElementById('searchInput');
+const originFilter = document.getElementById('originFilter');
+const sortSelect = document.getElementById('sortSelect');
+const resultCount = document.getElementById('resultCount');
+
+// 1. Populate origin filter
+const origins = [...new Set(cards.map(c => c.dataset.origin))].sort();
+origins.forEach(o => {
+  const opt = document.createElement('option');
+  opt.value = o;
+  opt.textContent = o;
+  originFilter.appendChild(opt);
+});
+
+// 2. Generate a QR code inside every catalog card
+cards.forEach(card => {
+  const id = card.dataset.id;
+  const name = card.dataset.name;
+  const origin = card.dataset.origin;
+  const price = '$' + card.dataset.price;
+  const page = card.getAttribute('href');
+
+  const data = [
+    'GOLDEN WAX HONEY',
+    'Product ID: ' + id,
+    'Name: ' + name,
+    'Origin: ' + origin,
+    'Price: ' + price,
+    'Page: ' + page
+  ].join('\n');
+
+  const qrHolder = document.createElement('div');
+  qrHolder.className = 'qr';
+  const canvasWrap = document.createElement('div');
+  const label = document.createElement('span');
+  label.className = 'qr-label';
+  label.textContent = id + ' · Scan Sheet';
+  qrHolder.appendChild(canvasWrap);
+  qrHolder.appendChild(label);
+  card.appendChild(qrHolder);
+
+  new QRCode(canvasWrap, {
+    text: data,
+    width: 112,
+    height: 112,
+    colorDark: '#1f1a14',
+    colorLight: '#ffffff',
+    correctLevel: QRCode.CorrectLevel.M
+  });
+});
+
+// 3. Search, filter, and sort
+function applyFilters() {
+  const q = searchInput.value.trim().toLowerCase();
+  const origin = originFilter.value;
+  const sort = sortSelect.value;
+
+  let visible = cards.filter(card => {
+    const matchQ = !q ||
+      card.dataset.name.toLowerCase().includes(q) ||
+      card.dataset.origin.toLowerCase().includes(q) ||
+      card.dataset.id.toLowerCase().includes(q);
+    const matchOrigin = !origin || card.dataset.origin === origin;
+    return matchQ && matchOrigin;
+  });
+
+  visible.sort((a, b) => {
+    if (sort === 'price-asc') return parseFloat(a.dataset.price) - parseFloat(b.dataset.price);
+    if (sort === 'price-desc') return parseFloat(b.dataset.price) - parseFloat(a.dataset.price);
+    if (sort === 'name') return a.dataset.name.localeCompare(b.dataset.name);
+    return a.dataset.id.localeCompare(b.dataset.id);
+  });
+
+  grid.innerHTML = '';
+  visible.forEach(c => grid.appendChild(c));
+  cards.forEach(c => c.style.display = 'none');
+  visible.forEach(c => c.style.display = 'flex');
+  resultCount.textContent = `Showing ${visible.length} of ${cards.length}`;
+}
+
+searchInput.addEventListener('input', applyFilters);
+originFilter.addEventListener('change', applyFilters);
+sortSelect.addEventListener('change', applyFilters);
+</script>
+</body>
+</html>
