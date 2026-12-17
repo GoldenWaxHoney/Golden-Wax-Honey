@@ -175,26 +175,37 @@ h1{
   color:var(--gold-dark);
 }
 
-/* ===== ARABIC HIVE INSPECTION SCHEDULE (3 PAGES) ===== */
-.schedule-controls{
+/* ===== SCHEDULE CONTROLS (TABS / SWITCH) ===== */
+.schedule-header{
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:18px;
+  padding:14px 18px;
+  box-shadow:0 4px 16px rgba(31,26,20,.04);
+  margin-bottom:18px;
   display:flex;
-  justify-content:space-between;
-  align-items:center;
-  flex-wrap:wrap;
-  gap:10px;
-  margin-bottom:16px;
+  flex-direction:column;
+  gap:12px;
   direction:rtl;
   font-family:'Cairo',sans-serif;
 }
-.schedule-controls h2{
+.schedule-header-top{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:10px;
+}
+.schedule-header-top h2{
   margin:0;
-  font-size:1.15rem;
+  font-size:1.05rem;
+  font-weight:700;
   color:var(--ink);
 }
 .schedule-print-btn{
   border:1px solid var(--gold);
-  color:var(--gold-dark);
-  background:var(--surface);
+  color:#fff;
+  background:var(--gold);
   padding:8px 16px;
   border-radius:999px;
   font-family:'Cairo',sans-serif;
@@ -203,31 +214,109 @@ h1{
   cursor:pointer;
   transition:.2s;
 }
-.schedule-print-btn:hover{background:var(--gold-soft);}
+.schedule-print-btn:hover{background:var(--gold-dark);border-color:var(--gold-dark);}
 
+.slider-controls{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  flex-wrap:wrap;
+}
+.page-tabs{
+  display:flex;
+  gap:8px;
+  flex-wrap:wrap;
+}
+.page-tab{
+  border:1px solid var(--line);
+  background:var(--ivory);
+  color:var(--muted);
+  padding:7px 16px;
+  border-radius:999px;
+  font-family:'Cairo',sans-serif;
+  font-size:.86rem;
+  font-weight:700;
+  cursor:pointer;
+  transition:.2s;
+}
+.page-tab:hover{
+  border-color:var(--gold);
+  color:var(--gold-dark);
+}
+.page-tab.active{
+  background:var(--gold);
+  border-color:var(--gold);
+  color:#fff;
+  box-shadow:0 4px 12px rgba(184,146,46,.25);
+}
+.slider-arrows{
+  display:flex;
+  gap:8px;
+  align-items:center;
+}
+.arrow-btn{
+  border:1px solid var(--line);
+  background:var(--surface);
+  color:var(--ink);
+  padding:7px 14px;
+  border-radius:10px;
+  font-family:'Cairo',sans-serif;
+  font-size:.82rem;
+  font-weight:700;
+  cursor:pointer;
+  transition:.2s;
+}
+.arrow-btn:hover:not(:disabled){
+  border-color:var(--gold);
+  color:var(--gold-dark);
+  background:var(--gold-soft);
+}
+.arrow-btn:disabled{
+  opacity:.35;
+  cursor:not-allowed;
+}
+
+/* ===== SLIDER VIEWPORT ===== */
+.slider-viewport{
+  overflow:hidden;
+  border-radius:22px;
+}
+.slider-track{
+  display:flex;
+  direction:ltr; /* predictable slide math; pages themselves are rtl */
+  transition:transform .35s cubic-bezier(.22,.61,.36,1);
+  will-change:transform;
+}
+
+/* ===== SINGLE A4-LIKE SCHEDULE PAGE ===== */
 .schedule-page{
+  flex:0 0 100%;
+  width:100%;
+  min-height:265mm; /* feels like a full A4 sheet on screen */
   background:var(--surface);
   border:1px solid var(--line);
   border-radius:22px;
-  padding:34px 30px;
+  padding:14mm 14mm 12mm;
   box-shadow:var(--shadow);
   direction:rtl;
   font-family:'Cairo',sans-serif;
-  margin-bottom:26px;
+  display:flex;
+  flex-direction:column;
 }
 .schedule-title{
   text-align:center;
-  font-size:1.65rem;
+  font-size:1.75rem;
   font-weight:700;
-  margin:0 0 18px;
+  margin:0 0 16px;
   color:var(--ink);
 }
 .schedule-meta{
   display:grid;
   grid-template-columns:1fr 1fr;
   gap:10px 26px;
-  margin-bottom:18px;
-  font-size:.92rem;
+  margin-bottom:16px;
+  font-size:.95rem;
   color:var(--ink);
 }
 @media(max-width:640px){.schedule-meta{grid-template-columns:1fr;}}
@@ -249,11 +338,21 @@ h1{
   transform:translateY(-3px);
 }
 
+.schedule-table-wrap{
+  flex:1 1 auto;
+  display:flex;
+  min-height:195mm; /* ensures tall blank body on screen */
+}
 .schedule-table{
   width:100%;
+  height:100%;
   border-collapse:collapse;
   table-layout:fixed;
   border:1.5px solid #333;
+  direction:rtl;
+}
+.schedule-table thead{
+  height:46px;
 }
 .schedule-table th{
   border:1px solid #333;
@@ -261,25 +360,24 @@ h1{
   text-align:center;
   vertical-align:middle;
   font-weight:700;
-  font-size:.9rem;
+  font-size:.95rem;
   background:#faf7ef;
-  height:44px;
+}
+.schedule-table tbody{
+  height:calc(100% - 46px);
+}
+.schedule-table tbody tr{
+  height:100%;
 }
 .schedule-table td.body-cell{
-  border-left:1px solid #333;
-  border-right:1px solid #333;
-  border-bottom:1px solid #333;
-  height:430px; /* matches tall blank column layout in image */
+  border:1px solid #333;
+  height:100%;
   vertical-align:top;
   padding:8px;
   font-size:.85rem;
 }
-/* Columns Right-to-Left:
-   1: العدد (narrow right)
-   2: تاريخ الفحص
-   3: عدد الإطارات
-   4: الحالة وتوقيع النحال (wide left)
-*/
+
+/* Columns Right-to-Left */
 .schedule-table col.col-count{width:10%;}
 .schedule-table col.col-date{width:22%;}
 .schedule-table col.col-frames{width:22%;}
@@ -287,10 +385,11 @@ h1{
 
 .schedule-page-num{
   text-align:center;
-  margin-top:14px;
-  font-size:.92rem;
+  margin-top:12px;
+  font-size:.95rem;
   font-weight:600;
   color:var(--muted);
+  flex-shrink:0;
 }
 
 .site-footer{
@@ -302,26 +401,70 @@ h1{
   margin-top:48px;
 }
 
-/* PRINT ONLY SCHEDULE — 3 SEPARATE A4 PAGES */
+/* ===== PRINT EXACT A4 — ALL 3 PAGES ===== */
+@page{
+  size: A4 portrait;
+  margin: 0;
+}
+
 @media print{
-  .navbar,.product-card,.site-footer,.schedule-controls,.breadcrumb{display:none !important;}
-  body{background:#fff;}
-  main{padding:0;max-width:none;margin:0;}
+  html, body{
+    margin:0 !important;
+    padding:0 !important;
+    background:#fff !important;
+    -webkit-print-color-adjust:exact;
+    print-color-adjust:exact;
+  }
+  .navbar,
+  .product-card,
+  .site-footer,
+  .schedule-header,
+  .breadcrumb{
+    display:none !important;
+  }
+  main{
+    margin:0 !important;
+    padding:0 !important;
+    max-width:none !important;
+  }
+  .slider-viewport{
+    overflow:visible !important;
+    border-radius:0 !important;
+  }
+  .slider-track{
+    display:block !important;
+    transform:none !important;
+    width:auto !important;
+    transition:none !important;
+  }
   .schedule-page{
-    border:none;
-    box-shadow:none;
-    border-radius:0;
-    padding:10mm 8mm;
-    margin:0;
+    display:flex !important;
+    flex:0 0 auto !important;
+    width:210mm !important;
+    height:297mm !important;
+    min-height:297mm !important;
+    max-height:297mm !important;
+    border:none !important;
+    box-shadow:none !important;
+    border-radius:0 !important;
+    margin:0 !important;
+    padding:14mm 14mm 12mm 14mm !important;
     page-break-after:always;
     break-after:page;
+    page-break-inside:avoid;
+    break-inside:avoid;
   }
-  .schedule-page:last-of-type{
+  .schedule-page:last-child{
     page-break-after:auto;
     break-after:auto;
   }
-  .schedule-table td.body-cell{
-    height:150mm;
+  .schedule-table-wrap{
+    flex:1 1 auto !important;
+    min-height:0 !important;
+  }
+  .schedule-table{
+    width:100% !important;
+    height:100% !important;
   }
 }
 </style>
@@ -384,124 +527,210 @@ h1{
     </div>
   </article>
 
-  <!-- ARABIC HIVE INSPECTION SCHEDULE: 3 PAGES -->
-  <div class="schedule-controls">
-    <h2>سجل فحص الخلية — HB-045 (3 صفحات)</h2>
-    <button class="schedule-print-btn" onclick="window.print()">طباعة الصفحات الثلاث</button>
+  <!-- SCHEDULE HEADER / SLIDER SWITCH -->
+  <div class="schedule-header">
+    <div class="schedule-header-top">
+      <h2>سجل فحص الخلية </h2>
+      <button class="schedule-print-btn" onclick="window.print()">طباعة الصفحات الثلاث</button>
+    </div>
+    <div class="slider-controls">
+      <div class="page-tabs" role="tablist" aria-label="صفحات السجل">
+        <button class="page-tab active" data-page="0" role="tab" aria-selected="true">صفحة 1</button>
+        <button class="page-tab" data-page="1" role="tab" aria-selected="false">صفحة 2</button>
+        <button class="page-tab" data-page="2" role="tab" aria-selected="false">صفحة 3</button>
+      </div>
+      <div class="slider-arrows">
+        <button class="arrow-btn" id="prevBtn" disabled>السابق</button>
+        <button class="arrow-btn" id="nextBtn">التالي</button>
+      </div>
+    </div>
   </div>
 
-  <!-- PAGE 1 -->
-  <section class="schedule-page">
-    <h2 class="schedule-title">خلية رقم HB-045</h2>
-    <div class="schedule-meta">
-      <div><span class="label">الموقع الحالي:</span><span class="dots"></span></div>
-      <div><span class="label">آخر موقع تم النقل منه:</span><span class="dots"></span></div>
-      <div><span class="label">تاريخ تلقيح الملكة:</span><span class="dots"></span></div>
-      <div><span class="label">لون الملكة:</span><span class="dots"></span></div>
-    </div>
-    <table class="schedule-table">
-      <colgroup>
-        <col class="col-count">
-        <col class="col-date">
-        <col class="col-frames">
-        <col class="col-status">
-      </colgroup>
-      <thead>
-        <tr>
-          <th>العدد</th>
-          <th>تاريخ الفحص</th>
-          <th>عدد الإطارات</th>
-          <th>الحالة وتوقيع النحال</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td class="body-cell"></td>
-          <td class="body-cell"></td>
-          <td class="body-cell"></td>
-          <td class="body-cell"></td>
-        </tr>
-      </tbody>
-    </table>
-    <div class="schedule-page-num">صفحة رقم 1</div>
-  </section>
+  <!-- SLIDER VIEWPORT -->
+  <div class="slider-viewport">
+    <div class="slider-track" id="sliderTrack">
 
-  <!-- PAGE 2 -->
-  <section class="schedule-page">
-    <h2 class="schedule-title">خلية رقم HB-045</h2>
-    <div class="schedule-meta">
-      <div><span class="label">الموقع الحالي:</span><span class="dots"></span></div>
-      <div><span class="label">آخر موقع تم النقل منه:</span><span class="dots"></span></div>
-      <div><span class="label">تاريخ تلقيح الملكة:</span><span class="dots"></span></div>
-      <div><span class="label">لون الملكة:</span><span class="dots"></span></div>
-    </div>
-    <table class="schedule-table">
-      <colgroup>
-        <col class="col-count">
-        <col class="col-date">
-        <col class="col-frames">
-        <col class="col-status">
-      </colgroup>
-      <thead>
-        <tr>
-          <th>العدد</th>
-          <th>تاريخ الفحص</th>
-          <th>عدد الإطارات</th>
-          <th>الحالة وتوقيع النحال</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td class="body-cell"></td>
-          <td class="body-cell"></td>
-          <td class="body-cell"></td>
-          <td class="body-cell"></td>
-        </tr>
-      </tbody>
-    </table>
-    <div class="schedule-page-num">صفحة رقم 2</div>
-  </section>
+      <!-- PAGE 1 -->
+      <section class="schedule-page">
+        <h2 class="schedule-title">خلية رقم <span class="hive-num">001</span></h2>
+        <div class="schedule-meta">
+          <div><span class="label">الموقع الحالي:</span><span class="dots"></span></div>
+          <div><span class="label">آخر موقع تم النقل منه:</span><span class="dots"></span></div>
+          <div><span class="label">تاريخ تلقيح الملكة:</span><span class="dots"></span></div>
+          <div><span class="label">لون الملكة:</span><span class="dots"></span></div>
+        </div>
+        <div class="schedule-table-wrap">
+          <table class="schedule-table">
+            <colgroup>
+              <col class="col-count">
+              <col class="col-date">
+              <col class="col-frames">
+              <col class="col-status">
+            </colgroup>
+            <thead>
+              <tr>
+                <th>العدد</th>
+                <th>تاريخ الفحص</th>
+                <th>عدد الإطارات</th>
+                <th>الحالة وتوقيع النحال</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="body-cell"></td>
+                <td class="body-cell"></td>
+                <td class="body-cell"></td>
+                <td class="body-cell"></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="schedule-page-num">صفحة رقم 1</div>
+      </section>
 
-  <!-- PAGE 3 -->
-  <section class="schedule-page">
-    <h2 class="schedule-title">خلية رقم HB-045</h2>
-    <div class="schedule-meta">
-      <div><span class="label">الموقع الحالي:</span><span class="dots"></span></div>
-      <div><span class="label">آخر موقع تم النقل منه:</span><span class="dots"></span></div>
-      <div><span class="label">تاريخ تلقيح الملكة:</span><span class="dots"></span></div>
-      <div><span class="label">لون الملكة:</span><span class="dots"></span></div>
+      <!-- PAGE 2 -->
+      <section class="schedule-page">
+        <h2 class="schedule-title">خلية رقم <span class="hive-num">001</span></h2>
+        <div class="schedule-meta">
+          <div><span class="label">الموقع الحالي:</span><span class="dots"></span></div>
+          <div><span class="label">آخر موقع تم النقل منه:</span><span class="dots"></span></div>
+          <div><span class="label">تاريخ تلقيح الملكة:</span><span class="dots"></span></div>
+          <div><span class="label">لون الملكة:</span><span class="dots"></span></div>
+        </div>
+        <div class="schedule-table-wrap">
+          <table class="schedule-table">
+            <colgroup>
+              <col class="col-count">
+              <col class="col-date">
+              <col class="col-frames">
+              <col class="col-status">
+            </colgroup>
+            <thead>
+              <tr>
+                <th>العدد</th>
+                <th>تاريخ الفحص</th>
+                <th>عدد الإطارات</th>
+                <th>الحالة وتوقيع النحال</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="body-cell"></td>
+                <td class="body-cell"></td>
+                <td class="body-cell"></td>
+                <td class="body-cell"></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="schedule-page-num">صفحة رقم 2</div>
+      </section>
+
+      <!-- PAGE 3 -->
+      <section class="schedule-page">
+        <h2 class="schedule-title">خلية رقم <span class="hive-num">001</span></h2>
+        <div class="schedule-meta">
+          <div><span class="label">الموقع الحالي:</span><span class="dots"></span></div>
+          <div><span class="label">آخر موقع تم النقل منه:</span><span class="dots"></span></div>
+          <div><span class="label">تاريخ تلقيح الملكة:</span><span class="dots"></span></div>
+          <div><span class="label">لون الملكة:</span><span class="dots"></span></div>
+        </div>
+        <div class="schedule-table-wrap">
+          <table class="schedule-table">
+            <colgroup>
+              <col class="col-count">
+              <col class="col-date">
+              <col class="col-frames">
+              <col class="col-status">
+            </colgroup>
+            <thead>
+              <tr>
+                <th>العدد</th>
+                <th>تاريخ الفحص</th>
+                <th>عدد الإطارات</th>
+                <th>الحالة وتوقيع النحال</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="body-cell"></td>
+                <td class="body-cell"></td>
+                <td class="body-cell"></td>
+                <td class="body-cell"></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="schedule-page-num">صفحة رقم 3</div>
+      </section>
+
     </div>
-    <table class="schedule-table">
-      <colgroup>
-        <col class="col-count">
-        <col class="col-date">
-        <col class="col-frames">
-        <col class="col-status">
-      </colgroup>
-      <thead>
-        <tr>
-          <th>العدد</th>
-          <th>تاريخ الفحص</th>
-          <th>عدد الإطارات</th>
-          <th>الحالة وتوقيع النحال</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td class="body-cell"></td>
-          <td class="body-cell"></td>
-          <td class="body-cell"></td>
-          <td class="body-cell"></td>
-        </tr>
-      </tbody>
-    </table>
-    <div class="schedule-page-num">صفحة رقم 3</div>
-  </section>
+  </div>
 </main>
 
 <footer class="site-footer">
   GOLDEN WAX HONEY · عسل الشمع الذهبي — Spruce Honey (HB-045)
 </footer>
+
+<script>
+// 1. Convert HB-001 → 001
+(function () {
+  const idEl = document.getElementById('field-id');
+  if (!idEl) return;
+  const m = idEl.textContent.match(/(\d+)/);
+  if (m) {
+    document.querySelectorAll('.hive-num').forEach(el => {
+      el.textContent = m[1];
+    });
+  }
+})();
+
+// 2. Slider + cascading tabs logic
+(function () {
+  const track = document.getElementById('sliderTrack');
+  const tabs = Array.from(document.querySelectorAll('.page-tab'));
+  const prevBtn = document.getElementById('prevBtn');
+  const nextBtn = document.getElementById('nextBtn');
+  const total = tabs.length;
+  let current = 0;
+
+  function goTo(index) {
+    current = Math.max(0, Math.min(total - 1, index));
+    track.style.transform = `translateX(-${current * 100}%)`;
+    tabs.forEach((tab, i) => {
+      const active = i === current;
+      tab.classList.toggle('active', active);
+      tab.setAttribute('aria-selected', active ? 'true' : 'false');
+    });
+    prevBtn.disabled = current === 0;
+    nextBtn.disabled = current === total - 1;
+  }
+
+  tabs.forEach(tab => {
+    tab.addEventListener('click', () => goTo(Number(tab.dataset.page)));
+  });
+  prevBtn.addEventListener('click', () => goTo(current - 1));
+  nextBtn.addEventListener('click', () => goTo(current + 1));
+
+  // Optional swipe support on mobile
+  let startX = null;
+  const viewport = document.querySelector('.slider-viewport');
+  viewport.addEventListener('touchstart', e => {
+    startX = e.touches[0].clientX;
+  }, {passive: true});
+  viewport.addEventListener('touchend', e => {
+    if (startX === null) return;
+    const dx = e.changedTouches[0].clientX - startX;
+    if (Math.abs(dx) > 45) {
+      if (dx < 0) goTo(current + 1);
+      else goTo(current - 1);
+    }
+    startX = null;
+  }, {passive: true});
+
+  goTo(0);
+})();
+</script>
 
 </body>
 </html>
