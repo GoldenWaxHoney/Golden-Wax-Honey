@@ -5,7 +5,7 @@ for i in range(1, 101):
     num = f"{i:03d}"
     src = f"honey-{num}.html"
     folder = f"honey-{num}"
-    dest = os.path.join(folder, "index.html")
+    dest = os.path.join(folder, f"honey-{num}.html")
 
     os.makedirs(folder, exist_ok=True)
 
@@ -14,27 +14,25 @@ for i in range(1, 101):
         is_redirect = 'http-equiv="refresh"' in content
 
         if not is_redirect:
-            # Move the real honey page into its folder
             shutil.move(src, dest)
         elif not os.path.exists(dest):
-            # Safety fallback if folder page is missing
             shutil.copy(src, dest)
 
-    # Always keep/overwrite the root redirect so metal QR codes never break
+    # Root redirect so metal QR codes keep working
     redirect = f"""<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta http-equiv="refresh" content="0; url=honey-{num}/index.html">
-  <link rel="canonical" href="honey-{num}/index.html">
+  <meta http-equiv="refresh" content="0; url=honey-{num}/honey-{num}.html">
+  <link rel="canonical" href="honey-{num}/honey-{num}.html">
   <title>Redirecting...</title>
 </head>
 <body>
-  <p>Redirecting to <a href="honey-{num}/index.html">Honey {num}</a>...</p>
+  <p>Redirecting to <a href="honey-{num}/honey-{num}.html">Honey {num}</a>...</p>
 </body>
 </html>"""
 
     with open(src, "w", encoding="utf-8") as f:
         f.write(redirect)
 
-print("Done: moved 100 honey pages into folders and created root redirects.")
+print("Done: moved 100 honey pages into honey-XXX/honey-XXX.html with root redirects.")
