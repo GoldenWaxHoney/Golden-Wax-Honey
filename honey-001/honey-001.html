@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Acacia Honey (HB-001) — Golden Wax Honey | عسل الشمع الذهبي</title>
+<title>عسل الأكاسيا (HB-001) — عسل الشمع الذهبي | Golden Wax Honey</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700&family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800&family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
   --gold:#b8922e;
@@ -22,12 +22,12 @@
 *{box-sizing:border-box;}
 body{
   margin:0;
-  font-family:'Inter',system-ui,-apple-system,sans-serif;
+  font-family:'Cairo',system-ui,-apple-system,sans-serif;
   background:
     radial-gradient(circle at 85% 0%, rgba(184,146,46,.10), transparent 35%),
     var(--ivory);
   color:var(--ink);
-  line-height:1.65;
+  line-height:1.75;
 }
 a{color:inherit;text-decoration:none;}
 
@@ -63,6 +63,8 @@ a{color:inherit;text-decoration:none;}
   color:var(--gold-dark);
   font-weight:700;
   letter-spacing:.06em;
+  direction:ltr;
+  display:block;
 }
 .back-link{
   font-size:.86rem;
@@ -82,7 +84,7 @@ main{max-width:960px;margin:0 auto;padding:36px 20px 64px;}
   margin-bottom:16px;
 }
 
-/* PRODUCT INFO */
+/* PRODUCT & QUEEN PROFILE */
 .product-card{
   background:var(--surface);
   border:1px solid var(--line);
@@ -99,13 +101,14 @@ main{max-width:960px;margin:0 auto;padding:36px 20px 64px;}
   margin-bottom:8px;
 }
 .id{
-  font-size:.75rem;
-  letter-spacing:.1em;
+  font-size:.78rem;
+  letter-spacing:.06em;
   color:var(--gold-dark);
-  font-weight:700;
+  font-weight:800;
   background:var(--gold-soft);
   padding:4px 12px;
   border-radius:999px;
+  direction:ltr;
 }
 .origin-badge{
   font-size:.82rem;
@@ -115,55 +118,75 @@ main{max-width:960px;margin:0 auto;padding:36px 20px 64px;}
   border-radius:999px;
 }
 h1{
-  font-family:'Cormorant Garamond',serif;
-  font-size:clamp(2rem,4vw,2.8rem);
-  line-height:1.1;
+  font-family:'Cairo',sans-serif;
+  font-size:clamp(1.8rem,4vw,2.6rem);
+  line-height:1.25;
   margin:6px 0 18px;
+  font-weight:800;
 }
 
-/* Optional product photo: drop photo.jpg inside honey-XXX/ */
+/* Bee image + summary */
+.bee-showcase{
+  display:grid;
+  grid-template-columns:1fr 1.2fr;
+  gap:24px;
+  align-items:center;
+  margin:18px 0 24px;
+}
+@media(max-width:720px){.bee-showcase{grid-template-columns:1fr;}}
+.bee-photo-wrap{
+  background:var(--ivory);
+  border:1px solid var(--line);
+  border-radius:18px;
+  padding:12px;
+  text-align:center;
+}
 .honey-photo{
   width:100%;
-  max-height:340px;
+  max-height:300px;
   object-fit:cover;
-  border-radius:14px;
-  margin:10px 0 18px;
-  border:1px solid var(--line);
+  border-radius:12px;
   display:block;
+}
+.bee-photo-caption{
+  font-size:.78rem;
+  color:var(--muted);
+  margin-top:8px;
 }
 
 .spec-grid{
   display:grid;
   grid-template-columns:repeat(2,1fr);
-  gap:16px;
-  margin:24px 0;
+  gap:14px;
+  margin:0;
 }
 @media(max-width:640px){.spec-grid{grid-template-columns:1fr;}}
 .spec-box{
   background:var(--ivory);
   border:1px solid var(--line);
   border-radius:14px;
-  padding:14px 16px;
+  padding:12px 14px;
 }
 .spec-box dt{
-  font-size:.72rem;
-  text-transform:uppercase;
-  letter-spacing:.1em;
+  font-size:.75rem;
   color:var(--muted);
   margin-bottom:4px;
+  font-weight:600;
 }
 .spec-box dd{
   margin:0;
-  font-weight:600;
-  font-size:1rem;
+  font-weight:700;
+  font-size:.98rem;
+  color:var(--ink);
 }
+
 .price-row{
   display:flex;
-  align-items:baseline;
+  align-items:center;
   justify-content:space-between;
   flex-wrap:wrap;
   gap:12px;
-  padding:20px 0;
+  padding:18px 0;
   border-top:1px solid var(--line);
   border-bottom:1px solid var(--line);
   margin:20px 0;
@@ -173,14 +196,35 @@ h1{
   font-size:2rem;
   font-weight:700;
   color:var(--gold-dark);
+  direction:ltr;
 }
 .description{
-  font-size:1rem;
+  font-size:.98rem;
   color:#3d352c;
-  margin-top:14px;
+  margin-top:10px;
+}
+.info-list{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:12px 20px;
+  margin:18px 0 8px;
+  padding:0;
+  list-style:none;
+}
+@media(max-width:640px){.info-list{grid-template-columns:1fr;}}
+.info-list li{
+  background:var(--ivory);
+  border:1px solid var(--line);
+  border-radius:12px;
+  padding:10px 14px;
+  font-size:.92rem;
+}
+.info-list li strong{
+  color:var(--gold-dark);
+  margin-left:6px;
 }
 .qr-note{
-  margin-top:26px;
+  margin-top:22px;
   padding:14px 18px;
   background:var(--gold-soft);
   border-radius:12px;
@@ -267,6 +311,7 @@ h1{
   color:var(--muted);
   min-width:74px;
   text-align:center;
+  direction:ltr;
 }
 
 /* ===== SLIDER VIEWPORT ===== */
@@ -299,7 +344,7 @@ h1{
 .schedule-title{
   text-align:center;
   font-size:1.75rem;
-  font-weight:700;
+  font-weight:800;
   margin:0 0 16px;
   color:var(--ink);
 }
@@ -363,8 +408,6 @@ h1{
   font-size:.85rem;
 }
 
-/* Columns Right-to-Left:
-   العدد | تاريخ الفحص | عدد الإطارات | الحالة وتوقيع النحال */
 .schedule-table col.col-count{width:10%;}
 .schedule-table col.col-date{width:22%;}
 .schedule-table col.col-frames{width:22%;}
@@ -393,7 +436,6 @@ h1{
   size: A4 portrait;
   margin: 0;
 }
-
 @media print{
   html, body{
     margin:0 !important;
@@ -402,28 +444,10 @@ h1{
     -webkit-print-color-adjust:exact;
     print-color-adjust:exact;
   }
-  .navbar,
-  .product-card,
-  .site-footer,
-  .schedule-header,
-  .breadcrumb{
-    display:none !important;
-  }
-  main{
-    margin:0 !important;
-    padding:0 !important;
-    max-width:none !important;
-  }
-  .slider-viewport{
-    overflow:visible !important;
-    border-radius:0 !important;
-  }
-  .slider-track{
-    display:block !important;
-    transform:none !important;
-    width:auto !important;
-    transition:none !important;
-  }
+  .navbar,.product-card,.site-footer,.schedule-header,.breadcrumb{display:none !important;}
+  main{margin:0 !important;padding:0 !important;max-width:none !important;}
+  .slider-viewport{overflow:visible !important;border-radius:0 !important;}
+  .slider-track{display:block !important;transform:none !important;width:auto !important;transition:none !important;}
   .schedule-page{
     display:flex !important;
     flex:0 0 auto !important;
@@ -441,18 +465,9 @@ h1{
     page-break-inside:avoid;
     break-inside:avoid;
   }
-  .schedule-page:last-child{
-    page-break-after:auto;
-    break-after:auto;
-  }
-  .schedule-table-wrap{
-    flex:1 1 auto !important;
-    min-height:0 !important;
-  }
-  .schedule-table{
-    width:100% !important;
-    height:100% !important;
-  }
+  .schedule-page:last-child{page-break-after:auto;break-after:auto;}
+  .schedule-table-wrap{flex:1 1 auto !important;min-height:0 !important;}
+  .schedule-table{width:100% !important;height:100% !important;}
 }
 </style>
 </head>
@@ -467,53 +482,85 @@ h1{
         <span>GOLDEN WAX HONEY</span>
       </div>
     </a>
-    <a class="back-link" href="../index.html">← All Honeys</a>
+    <a class="back-link" href="../index.html">← كل الأنواع</a>
   </div>
 </header>
 
 <main>
-  <div class="breadcrumb">Catalogue / HB-001 — Acacia Honey</div>
+  <div class="breadcrumb">الكتالوج / HB-001 — عسل الأكاسيا</div>
 
-  <!-- PRODUCT INFORMATION -->
+  <!-- PRODUCT & QUEEN BEE PROFILE -->
   <article class="product-card">
     <div class="header-row">
       <span class="id" id="field-id">HB-001</span>
-      <span class="origin-badge" id="field-origin">Romania</span>
+      <span class="origin-badge" id="field-origin">رومانيا</span>
     </div>
 
-    <h1 id="field-name">Acacia Honey</h1>
+    <h1 id="field-name">عسل الأكاسيا — ملكة نحل كرنيولي</h1>
 
-    <!-- Drop a photo.jpg inside honey-XXX/ to show it here automatically -->
-    <img src="photo.jpg" alt="Acacia Honey" class="honey-photo" onerror="this.style.display='none'">
+    <div class="bee-showcase">
+      <div class="bee-photo-wrap">
+        <!-- Save the bee image as photo.jpg inside honey-001/ -->
+        <img src="honey-001.jpg" alt="ملكة نحل العسل — خلية رقم 001" class="honey-photo" onerror="this.style.display='none'">
+        <div class="bee-photo-caption">ملكة نحل العسل (Apis mellifera) — لون كهرماني ذهبي</div>
+      </div>
 
-    <div class="spec-grid">
-      <div class="spec-box">
-        <dt>Nectar Source</dt>
-        <dd id="field-nectar">Acacia blossoms</dd>
-      </div>
-      <div class="spec-box">
-        <dt>Flavor Profile</dt>
-        <dd id="field-flavor">Floral, balanced sweetness (edit to customize)</dd>
-      </div>
-      <div class="spec-box">
-        <dt>Net Weight</dt>
-        <dd id="field-weight">500 g glass jar</dd>
-      </div>
-      <div class="spec-box">
-        <dt>Origin</dt>
-        <dd>Romania</dd>
+      <div class="spec-grid">
+        <div class="spec-box">
+          <dt>نوع السلالة</dt>
+          <dd>نحل العسل الأوروبي (Apis mellifera) — سلالة كرنيولي / إيطالي</dd>
+        </div>
+        <div class="spec-box">
+          <dt>عمر الملكة</dt>
+          <dd>12 شهراً (ملكة نشطة)</dd>
+        </div>
+        <div class="spec-box">
+          <dt>لون الملكة</dt>
+          <dd>بني ذهبي / كهرماني (Golden-Amber)</dd>
+        </div>
+        <div class="spec-box">
+          <dt>تاريخ تلقيح الملكة</dt>
+          <dd>15 أبريل 2025</dd>
+        </div>
+        <div class="spec-box">
+          <dt>حالة التلقيح</dt>
+          <dd>ملقحة وبياضة نشطة</dd>
+        </div>
+        <div class="spec-box">
+          <dt>الموقع الحالي</dt>
+          <dd>منحل حقل الأكاسيا — رومانيا</dd>
+        </div>
+        <div class="spec-box">
+          <dt>آخر موقع تم النقل منه</dt>
+          <dd>منحل الوادي الشمالي</dd>
+        </div>
+        <div class="spec-box">
+          <dt>مصدر الرحيق</dt>
+          <dd>أزهار الأكاسيا (Robinia pseudoacacia)</dd>
+        </div>
       </div>
     </div>
+
+    <ul class="info-list">
+      <li><strong>النكهة:</strong> زهرية خفيفة، حلاوة ناعمة، قوام حريري</li>
+      <li><strong>الوزن الصافي:</strong> 500 جرام (برطمان زجاجي)</li>
+      <li><strong>اللون:</strong> ذهبي فاتح شفاف</li>
+      <li><strong>الإنتاج:</strong> دفعة خام غير مبسترة ومصفاة بدرجة خفيفة</li>
+    </ul>
 
     <div class="price-row">
       <span class="price" id="field-price">$14.50</span>
-      <span style="color:var(--muted);font-size:.88rem;">Raw · Unpasteurized · Traceable</span>
+      <span style="color:var(--muted);font-size:.88rem;">خام · غير مبستر · قابل للتتبع بالـ QR</span>
     </div>
 
-    <p class="description" id="field-description">A single-origin raw honey harvested in Romania. Naturally crystallized over time with a rich aroma and clean finish. Replace this text with your exact batch notes, harvest season, and tasting notes.</p>
+    <p class="description" id="field-description">
+      عسل أكاسيا روماني فاخر يُستخرج من أزهار الأكاسيا الجبلية النقية في بيئة خالية من المبيدات.
+      تتميز خلية رقم 001 بملكة كرنيولي ذات لون كهرماني ذهبي وعمر سنة واحدة، تم تلقيحها في 15 أبريل 2025،
+      وتُنتج عسلاً فاتح اللون عالي النقاء بطعم زهري ناعم ومتوازن.
+    </p>
 
     <div class="qr-note">
-      📱 This jar’s scannable QR data sheet is printed on the <a href="../index.html" style="text-decoration:underline;font-weight:600;">main catalogue page</a>.
+      📱 بطاقة البيانات الخاصة بهذا المنتج موجودة على <a href="../index.html" style="text-decoration:underline;font-weight:700;">الصفحة الرئيسية للكتالوج</a>.
     </div>
   </article>
 
@@ -538,10 +585,10 @@ h1{
       <section class="schedule-page">
         <h2 class="schedule-title">خلية رقم <span class="hive-num">001</span></h2>
         <div class="schedule-meta">
-          <div><span class="label">الموقع الحالي:</span><span class="dots"></span></div>
-          <div><span class="label">آخر موقع تم النقل منه:</span><span class="dots"></span></div>
-          <div><span class="label">تاريخ تلقيح الملكة:</span><span class="dots"></span></div>
-          <div><span class="label">لون الملكة:</span><span class="dots"></span></div>
+          <div><span class="label">الموقع الحالي:</span><span>منحل حقل الأكاسيا — رومانيا</span></div>
+          <div><span class="label">آخر موقع تم النقل منه:</span><span>منحل الوادي الشمالي</span></div>
+          <div><span class="label">تاريخ تلقيح الملكة:</span><span>15 أبريل 2025</span></div>
+          <div><span class="label">لون الملكة:</span><span>بني ذهبي / كهرماني</span></div>
         </div>
         <div class="schedule-table-wrap">
           <table class="schedule-table">
@@ -576,10 +623,10 @@ h1{
       <section class="schedule-page">
         <h2 class="schedule-title">خلية رقم <span class="hive-num">001</span></h2>
         <div class="schedule-meta">
-          <div><span class="label">الموقع الحالي:</span><span class="dots"></span></div>
-          <div><span class="label">آخر موقع تم النقل منه:</span><span class="dots"></span></div>
-          <div><span class="label">تاريخ تلقيح الملكة:</span><span class="dots"></span></div>
-          <div><span class="label">لون الملكة:</span><span class="dots"></span></div>
+          <div><span class="label">الموقع الحالي:</span><span>منحل حقل الأكاسيا — رومانيا</span></div>
+          <div><span class="label">آخر موقع تم النقل منه:</span><span>منحل الوادي الشمالي</span></div>
+          <div><span class="label">تاريخ تلقيح الملكة:</span><span>15 أبريل 2025</span></div>
+          <div><span class="label">لون الملكة:</span><span>بني ذهبي / كهرماني</span></div>
         </div>
         <div class="schedule-table-wrap">
           <table class="schedule-table">
@@ -614,10 +661,10 @@ h1{
       <section class="schedule-page">
         <h2 class="schedule-title">خلية رقم <span class="hive-num">001</span></h2>
         <div class="schedule-meta">
-          <div><span class="label">الموقع الحالي:</span><span class="dots"></span></div>
-          <div><span class="label">آخر موقع تم النقل منه:</span><span class="dots"></span></div>
-          <div><span class="label">تاريخ تلقيح الملكة:</span><span class="dots"></span></div>
-          <div><span class="label">لون الملكة:</span><span class="dots"></span></div>
+          <div><span class="label">الموقع الحالي:</span><span>منحل حقل الأكاسيا — رومانيا</span></div>
+          <div><span class="label">آخر موقع تم النقل منه:</span><span>منحل الوادي الشمالي</span></div>
+          <div><span class="label">تاريخ تلقيح الملكة:</span><span>15 أبريل 2025</span></div>
+          <div><span class="label">لون الملكة:</span><span>بني ذهبي / كهرماني</span></div>
         </div>
         <div class="schedule-table-wrap">
           <table class="schedule-table">
@@ -653,11 +700,11 @@ h1{
 </main>
 
 <footer class="site-footer">
-  GOLDEN WAX HONEY · عسل الشمع الذهبي — Acacia Honey (HB-001)
+  GOLDEN WAX HONEY · عسل الشمع الذهبي — عسل الأكاسيا (HB-001)
 </footer>
 
 <script>
-// 1. Convert HB-001 → 001
+// Keep hive number 001
 (function () {
   const idEl = document.getElementById('field-id');
   if (!idEl) return;
@@ -669,7 +716,7 @@ h1{
   }
 })();
 
-// 2. Arrow slider logic
+// Arrow slider logic
 (function () {
   const track = document.getElementById('sliderTrack');
   const prevBtn = document.getElementById('prevBtn');
@@ -686,11 +733,9 @@ h1{
     nextBtn.disabled = current === total - 1;
   }
 
-  // RTL: right arrow → next, left arrow → previous
   nextBtn.addEventListener('click', () => goTo(current + 1));
   prevBtn.addEventListener('click', () => goTo(current - 1));
 
-  // Mobile swipe support
   let startX = null;
   const viewport = document.querySelector('.slider-viewport');
   viewport.addEventListener('touchstart', e => {
