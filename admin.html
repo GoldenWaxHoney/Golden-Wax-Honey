@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>لوحة تحرير سجل الفحص — عسل الشمع الذهبي</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --gold:#b8922e;
+  --gold-dark:#8f6f1d;
+  --gold-soft:#f3e6c3;
+  --ivory:#fbf8f0;
+  --surface:#ffffff;
+  --ink:#1f1a14;
+  --muted:#6e6252;
+  --line:#e7dcc0;
+  --shadow:0 10px 26px rgba(31,26,20,.07);
+  --ok:#1e7d3c;
+  --err:#b02a2a;
+}
+*{box-sizing:border-box;}
+body{
+  margin:0;
+  font-family:'Cairo',system-ui,-apple-system,sans-serif;
+  background:var(--ivory);
+  color:var(--ink);
+  line-height:1.6;
+}
+.topbar{
+  position:sticky;top:0;z-index:20;
+  background:rgba(251,248,240,.95);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+  padding:12px 18px;
+  display:flex;align-items:center;gap:14px;flex-wrap:wrap;
+}
+.topbar h1{margin:0;font-size:1.1rem;font-weight:800;}
+.topbar .spacer{flex:1;}
+.wrap{max-width:1250px;margin:0 auto;padding:22px 16px 90px;}
+.card{
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:16px;
+  padding:16px 18px;
+  box-shadow:var(--shadow);
+  margin-bottom:16px;
+}
+.card h2{margin:0 0 10px;font-size:1rem;font-weight:800;}
+.muted{color:var(--muted);font-size:.82rem;}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;}
+label{font-size:.85rem;font-weight:600;}
+select,input[type=text],input[type=password]{
+  font-family:inherit;font-size:.9rem;
+  padding:8px 10px;
+  border:1px solid var(--line);
+  border-radius:10px;
+  background:#fff;
+  color:var(--ink);
+  outline:none;
+}
+select:focus,input:focus{border-color:var(--gold);}
+.btn{
+  font-family:inherit;font-weight:700;font-size:.85rem;
+  border:1px solid var(--gold);
+  background:var(--gold);color:#fff;
+  padding:8px 16px;border-radius:999px;cursor:pointer;
+  transition:.2s;
+}
+.btn:hover{background:var(--gold-dark);border-color:var(--gold-dark);}
+.btn.outline{background:transparent;color:var(--gold-dark);}
+.btn.outline:hover{background:var(--gold-soft);}
+.btn.danger{background:#b02a2a;border-color:#b02a2a;}
+.btn.danger:hover{background:#8f1f1f;}
+.btn.small{padding:5px 10px;font-size:.78rem;}
+.btn:disabled{opacity:.4;cursor:not-allowed;}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px 18px;}
+@media(max-width:700px){.grid2{grid-template-columns:1fr;}}
+.field label{display:block;margin-bottom:4px;color:var(--muted);font-size:.8rem;}
+.field input{width:100%;}
+.page-card{
+  border:1px solid var(--line);
+  border-radius:14px;
+  background:#fffdf8;
+  padding:12px;
+  margin-bottom:14px;
+}
+.page-head{display:flex;align-items:center;gap:10px;margin-bottom:8px;flex-wrap:wrap;}
+.page-head .spacer{flex:1;}
+.table-scroll{overflow-x:auto;}
+.edit-table{width:100%;border-collapse:collapse;font-size:.86rem;min-width:720px;}
+.edit-table th,.edit-table td{border:1px solid var(--line);padding:4px;}
+.edit-table th{background:#faf7ef;font-weight:700;text-align:center;font-size:.8rem;padding:6px 4px;}
+.inp{
+  width:100%;border:1px solid var(--line);border-radius:8px;
+  padding:6px 8px;font-family:inherit;font-size:.86rem;background:#fff;
+}
+.inp.num{text-align:center;font-weight:700;}
+.inp[readonly]{background:#f4eedf;color:var(--muted);}
+.actions{display:flex;gap:4px;justify-content:center;}
+.mini{
+  width:28px;height:28px;border-radius:8px;border:1px solid var(--line);
+  background:#fff;cursor:pointer;font-size:.8rem;line-height:1;
+}
+.mini:hover{border-color:var(--gold);background:var(--gold-soft);}
+.mini.danger{color:#b02a2a;}
+.savebar{
+  position:fixed;bottom:0;left:0;right:0;z-index:30;
+  background:rgba(251,248,240,.97);
+  border-top:1px solid var(--line);
+  padding:10px 18px;
+  display:flex;align-items:center;gap:12px;flex-wrap:wrap;
+  box-shadow:0 -6px 20px rgba(0,0,0,.05);
+}
+.savebar .spacer{flex:1;}
+#status{font-size:.84rem;font-weight:600;}
+#status.ok{color:var(--ok);}
+#status.err{color:var(--err);}
+#status.info{color:var(--muted);}
+#tokenStatus{font-size:.8rem;}
+.toast{
+  position:fixed;bottom:70px;left:50%;transform:translateX(-50%) translateY(20px);
+  background:#1f1a14;color:#fff;padding:10px 18px;border-radius:999px;
+  font-size:.85rem;font-weight:600;opacity:0;pointer-events:none;
+  transition:.25s;z-index:50;
+}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+.toast.ok{background:#1e7d3c;}
+.toast.err{background:#b02a2a;}
+.badge{
+  background:var(--gold-soft);color:var(--gold-dark);
+  padding:2px 10px;border-radius:999px;font-weight:700;font-size:.78rem;
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <h1>🐝 لوحة تحرير سجل الفحص</h1>
+  <span class="badge" id="honeyBadge">—</span>
+  <span class="muted" id="honeyTitle"></span>
+  <div class="spacer"></div>
+  <a class="btn outline small" href="index.html">الكتالوج</a>
+</header>
+
+<main class="wrap">
+
+  <!-- 1. Token -->
+  <section class="card" id="tokenCard">
+    <h2>1) GitHub Token (للحفظ المباشر في المستودع)</h2>
+    <div class="row">
+      <input type="password" id="tokenInput" placeholder="github_pat_..." style="min-width:280px;flex:1" autocomplete="off">
+      <button class="btn small" id="testTokenBtn">اختبار التوكن</button>
+      <button class="btn small outline" id="clearTokenBtn">مسح</button>
+    </div>
+    <div id="tokenStatus" class="muted" style="margin-top:6px;">
+      التوكن يُحفظ في جلسة المتصفح فقط ولا يُرفع للمستودع.
+      أنشئ Fine-grained token بصلاحية <strong>Contents: Read and write</strong> لمستودع
+      <code>GoldenWaxHoney/Golden-Wax-Honey</code>.
+    </div>
+  </section>
+
+  <!-- 2. Load honey -->
+  <section class="card">
+    <h2>2) اختر الخلية</h2>
+    <div class="row">
+      <label for="honeySelect">رقم العسل:</label>
+      <select id="honeySelect"></select>
+      <button class="btn" id="loadBtn">تحميل</button>
+      <span class="muted">أو افتح الرابط مباشرة: <code>admin.html?honey=002</code></span>
+    </div>
+  </section>
+
+  <!-- 3. Editor -->
+  <section id="editor" hidden>
+
+    <div class="card">
+      <h2>البيانات العامة للخلية (تظهر في الصفحات الثلاث)</h2>
+      <div class="grid2">
+        <div class="field">
+          <label>الموقع الحالي</label>
+          <input type="text" id="metaCurrent">
+        </div>
+        <div class="field">
+          <label>آخر موقع تم النقل منه</label>
+          <input type="text" id="metaLast">
+        </div>
+        <div class="field">
+          <label>تاريخ تلقيح الملكة</label>
+          <input type="text" id="metaQueenDate" placeholder="مثال: 15 أبريل 2025">
+        </div>
+        <div class="field">
+          <label>لون الملكة</label>
+          <input type="text" id="metaQueenColor" placeholder="مثال: بني ذهبي / كهرماني">
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="row" style="margin-bottom:10px;">
+        <h2 style="margin:0;">صفحات سجل الفحص</h2>
+        <div class="spacer" style="flex:1"></div>
+        <label class="row" style="gap:6px;cursor:pointer;">
+          <input type="checkbox" id="autoNumber" checked>
+          ترقيم تلقائي متسلسل (1…N)
+        </label>
+        <button class="btn small outline" id="addPageBtn">+ إضافة صفحة</button>
+      </div>
+      <div id="pagesWrap"></div>
+    </div>
+
+  </section>
+
+</main>
+
+<!-- Sticky save bar -->
+<div class="savebar" id="savebar" hidden>
+  <span id="status" class="info">جاهز</span>
+  <div class="spacer"></div>
+  <button class="btn outline small" id="previewBtn">معاينة</button>
+  <button class="btn outline small" id="downloadBtn">تنزيل HTML</button>
+  <button class="btn small" id="saveBtn">حفظ في GitHub</button>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(() => {
+  'use strict';
+
+  const OWNER = 'GoldenWaxHoney';
+  const REPO  = 'Golden-Wax-Honey';
+  const BRANCH = 'main';
+
+  const $ = (sel) => document.querySelector(sel);
+  const $$ = (sel, root=document) => Array.from(root.querySelectorAll(sel));
+
+  function escapeHtml(s){
+    return String(s ?? '').replace(/[&<>"']/g, m => ({
+      '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+    }[m]));
+  }
+  function escapeAttr(s){ return escapeHtml(s); }
+
+  function pageCountLabel(n){
+    if(n === 1) return 'صفحة واحدة';
+    if(n === 2) return 'صفحتان';
+    return n + ' صفحات';
+  }
+
+  function base64EncodeUtf8(str){
+    const bytes = new TextEncoder().encode(str);
+    let binary = '';
+    const chunk = 0x8000;
+    for(let i=0;i<bytes.length;i+=chunk){
+      binary += String.fromCharCode.apply(null, bytes.subarray(i, i+chunk));
+    }
+    return btoa(binary);
+  }
+
+  const state = {
+    num: '001',
+    hiveNum: '001',
+    idText: '',
+    name: '',
+    meta: { current:'', last:'', queenDate:'', queenColor:'' },
+    pages: [],
+    originalHtml: '',
+    autoNumber: true
+  };
+
+  // ---------- UI status/toast ----------
+  let toastTimer = null;
+  function toast(msg, type='ok'){
+    const el = $('#toast');
+    el.textContent = msg;
+    el.className = 'toast show ' + type;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.className = 'toast ' + type, 2600);
+  }
+  function setStatus(msg, type='info'){
+    const el = $('#status');
+    el.textContent = msg;
+    el.className = type;
+  }
+  function setTokenStatus(msg, type='info'){
+    const el = $('#tokenStatus');
+    el.textContent = msg;
+    el.style.color = type === 'ok' ? 'var(--ok)' : type === 'err' ? 'var(--err)' : 'var(--muted)';
+  }
+
+  // ---------- Extract from existing page ----------
+  function extractState(raw, num){
+    const doc = new DOMParser().parseFromString(raw, 'text/html');
+
+    state.num = num;
+    state.idText = (doc.querySelector('#field-id')?.textContent || ('HB-' + num)).trim();
+    state.name = (doc.querySelector('#field-name')?.textContent || '').trim();
+    state.hiveNum = (doc.querySelector('.schedule-title .hive-num')?.textContent || num).trim() || num;
+
+    const pages = $$('.schedule-page', doc);
+    if(!pages.length) throw new Error('لم يتم العثور على صفحات سجل الفحص (.schedule-page)');
+
+    // meta fields from first page
+    const labels = ['الموقع الحالي','آخر موقع تم النقل منه','تاريخ تلقيح الملكة','لون الملكة'];
+    const metaVals = ['','','',''];
+    const firstMetaDivs = $$('.schedule-meta > div', pages[0]);
+    firstMetaDivs.forEach((div, i) => {
+      if(i >= labels.length) return;
+      const labelEl = div.querySelector('.label');
+      let val = '';
+      Array.from(div.childNodes).forEach(node => {
+        if(node === labelEl) return;
+        val += (node.textContent || '');
+      });
+      metaVals[i] = val.replace(/\s+/g,' ').trim();
+    });
+    state.meta = {
+      current: metaVals[0] || '',
+      last: metaVals[1] || '',
+      queenDate: metaVals[2] || '',
+      queenColor: metaVals[3] || ''
+    };
+
+    state.pages = pages.map(page => {
+      const rows = $$('tbody tr', page).map(tr => {
+        const cells = $$('td.body-cell', tr);
+        const v = [0,1,2,3,4].map(i => (cells[i]?.textContent || '').trim());
+        return { count: v[0], date: v[1], frames: v[2], cond: v[3], sign: v[4] };
+      });
+      return { rows };
+    });
+
+    state.originalHtml = raw;
+  }
+
+  // ---------- Render editor ----------
+  function render(){
+    $('#honeyBadge').textContent = state.idText;
+    $('#honeyTitle').textContent = state.name;
+
+    $('#metaCurrent').value = state.meta.current;
+    $('#metaLast').value = state.meta.last;
+    $('#metaQueenDate').value = state.meta.queenDate;
+    $('#metaQueenColor').value = state.meta.queenColor;
+
+    renderPages();
+  }
+
+  function rowHtml(pi, ri, row){
+    const auto = state.autoNumber;
+    return `
+      <tr data-p="${pi}" data-r="${ri}">
+        <td><input class="inp num" data-field="count" value="${escapeAttr(row.count ?? '')}" ${auto ? 'readonly' : ''}></td>
+        <td><input class="inp" data-field="date" value="${escapeAttr(row.date || '')}" placeholder="مثال: 2025-04-15"></td>
+        <td><input class="inp" data-field="frames" value="${escapeAttr(row.frames || '')}" placeholder="عدد الإطارات"></td>
+        <td><input class="inp" data-field="cond" value="${escapeAttr(row.cond || '')}" placeholder="الحالة"></td>
+        <td><input class="inp" data-field="sign" value="${escapeAttr(row.sign || '')}" placeholder="التوقيع"></td>
+        <td>
+          <div class="actions">
+            <button class="mini" data-action="up" data-p="${pi}" data-r="${ri}" title="أعلى">↑</button>
+            <button class="mini" data-action="down" data-p="${pi}" data-r="${ri}" title="أسفل">↓</button>
+            <button class="mini danger" data-action="del-row" data-p="${pi}" data-r="${ri}" title="حذف الصف">✕</button>
+          </div>
+        </td>
+      </tr>`;
+  }
+
+  function renderPages(){
+    const wrap = $('#pagesWrap');
+    wrap.innerHTML = state.pages.map((page, pi) => `
+      <div class="page-card" data-p="${pi}">
+        <div class="page-head">
+          <strong>صفحة ${pi + 1}</strong>
+          <span class="muted">${page.rows.length} مدخل</span>
+          <div class="spacer"></div>
+          <button class="btn small outline" data-action="add-row" data-p="${pi}">+ إضافة صف</button>
+          <button class="btn small danger" data-action="del-page" data-p="${pi}" ${state.pages.length <= 1 ? 'disabled' : ''}>حذف الصفحة</button>
+        </div>
+        <div class="table-scroll">
+          <table class="edit-table">
+            <thead>
+              <tr>
+                <th style="width:64px">العدد</th>
+                <th>تاريخ الفحص</th>
+                <th>عدد الإطارات</th>
+                <th>الحالة</th>
+                <th>توقيع النحال</th>
+                <th style="width:110px">إجراءات</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${page.rows.map((row, ri) => rowHtml(pi, ri, row)).join('')}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    `).join('');
+
+    applyAutoNumberUI();
+  }
+
+  function applyAutoNumberUI(){
+    let n = 1;
+    state.pages.forEach((page, pi) => {
+      page.rows.forEach((row, ri) => {
+        if(state.autoNumber){
+          row.count = String(n++);
+        }
+        const tr = document.querySelector(`.page-card[data-p="${pi}"] tr[data-r="${ri}"]`);
+        if(!tr) return;
+        const input = tr.querySelector('input[data-field="count"]');
+        if(input){
+          input.value = row.count ?? '';
+          input.readOnly = state.autoNumber;
+        }
+      });
+    });
+  }
+
+  // ---------- Build updated HTML ----------
+  function buildUpdatedHtml(){
+    const doc = new DOMParser().parseFromString(state.originalHtml, 'text/html');
+    const track = doc.getElementById('sliderTrack');
+    if(!track) throw new Error('لم يتم العثور على #sliderTrack');
+
+    const templatePage = track.querySelector('.schedule-page');
+    if(!templatePage) throw new Error('لا توجد صفحة جدول لاستخدامها كقالب');
+    const tpl = templatePage.cloneNode(true);
+
+    track.innerHTML = '';
+
+    const labels = ['الموقع الحالي','آخر موقع تم النقل منه','تاريخ تلقيح الملكة','لون الملكة'];
+    const metaVals = [state.meta.current, state.meta.last, state.meta.queenDate, state.meta.queenColor];
+
+    state.pages.forEach((page, pi) => {
+      const pageEl = tpl.cloneNode(true);
+
+      $$('.hive-num', pageEl).forEach(el => { el.textContent = state.hiveNum; });
+
+      const metaDivs = $$('.schedule-meta > div', pageEl);
+      metaDivs.forEach((div, i) => {
+        if(i >= labels.length) return;
+        div.innerHTML = `<span class="label">${escapeHtml(labels[i])}:</span><span class="dots">${escapeHtml(metaVals[i] || '')}</span>`;
+      });
+
+      const tbody = pageEl.querySelector('.schedule-table tbody');
+      if(tbody){
+        tbody.innerHTML = page.rows.map(r => (
+          '<tr>' +
+          `<td class="body-cell count-cell">${escapeHtml(r.count ?? '')}</td>` +
+          `<td class="body-cell">${escapeHtml(r.date || '')}</td>` +
+          `<td class="body-cell">${escapeHtml(r.frames || '')}</td>` +
+          `<td class="body-cell">${escapeHtml(r.cond || '')}</td>` +
+          `<td class="body-cell">${escapeHtml(r.sign || '')}</td>` +
+          '</tr>'
+        )).join('\n              ');
+      }
+
+      const pn = pageEl.querySelector('.schedule-page-num');
+      if(pn) pn.textContent = 'صفحة رقم ' + (pi + 1);
+
+      track.appendChild(pageEl);
+    });
+
+    $$('.schedule-header .hive-num', doc).forEach(el => { el.textContent = state.hiveNum; });
+    const h2 = doc.querySelector('.schedule-header-top h2');
+    if(h2){
+      h2.innerHTML = `سجل فحص الخلية — <span class="hive-num">${escapeHtml(state.hiveNum)}</span> (${pageCountLabel(state.pages.length)})`;
+    }
+
+    return '<!DOCTYPE html>\n' + doc.documentElement.outerHTML;
+  }
+
+  // ---------- Load honey ----------
+  async function loadHoney(num){
+    num = String(num).padStart(3, '0');
+    setStatus('جاري تحميل honey-' + num + '.html ...', 'info');
+    try {
+      const url = `honey-${num}/honey-${num}.html?t=${Date.now()}`;
+      const res = await fetch(url, { cache: 'no-store' });
+      if(!res.ok) throw new Error('HTTP ' + res.status + ' — الملف غير موجود');
+      const raw = await res.text();
+      extractState(raw, num);
+
+      $('#editor').hidden = false;
+      $('#savebar').hidden = false;
+      render();
+
+      history.replaceState(null, '', '?honey=' + num);
+      setStatus('تم تحميل honey-' + num + '.html بنجاح', 'ok');
+    } catch(err){
+      setStatus('فشل التحميل: ' + err.message + ' — شغّل سيرفر محلي أو افتح الرابط على GitHub Pages', 'err');
+    }
+  }
+
+  // ---------- Token ----------
+  function getToken(){ return (sessionStorage.getItem('gh_token') || '').trim(); }
+
+  async function testToken(){
+    const t = getToken();
+    if(!t){ setTokenStatus('أدخل التوكن أولاً', 'err'); return; }
+    setTokenStatus('جاري التحقق...', 'info');
+    try {
+      const r = await fetch(`https://api.github.com/repos/${OWNER}/${REPO}`, {
+        headers: { 'Authorization': 'Bearer ' + t, 'Accept': 'application/vnd.github+json' }
+      });
+      if(!r.ok) throw new Error('HTTP ' + r.status);
+      const data = await r.json();
+      setTokenStatus('متصل بـ ' + data.full_name + ' ✅', 'ok');
+    } catch(e){
+      setTokenStatus('فشل التحقق: ' + e.message, 'err');
+    }
+  }
+
+  // ---------- Save to GitHub ----------
+  async function saveToGitHub(){
+    const token = getToken();
+    if(!token){ toast('أدخل GitHub Token أولاً', 'err'); return; }
+
+    const btn = $('#saveBtn');
+    btn.disabled = true;
+    setStatus('جاري الحفظ في GitHub...', 'info');
+
+    try {
+      const html = buildUpdatedHtml();
+      const path = `honey-${state.num}/honey-${state.num}.html`;
+      const api = `https://api.github.com/repos/${OWNER}/${REPO}/contents/${path}`;
+      const headers = {
+        'Authorization': 'Bearer ' + token,
+        'Accept': 'application/vnd.github+json',
+        'Content-Type': 'application/json'
+      };
+
+      const getRes = await fetch(api + '?ref=' + BRANCH, { headers });
+      if(!getRes.ok){
+        throw new Error('GET ' + getRes.status + ': ' + (await getRes.text()));
+      }
+      const meta = await getRes.json();
+      const sha = meta.sha;
+
+      const content = base64EncodeUtf8(html);
+      const message = `تحديث سجل الفحص للخلية ${state.num} (${state.idText})`;
+
+      const putRes = await fetch(api, {
+        method: 'PUT',
+        headers,
+        body: JSON.stringify({ message, content, sha, branch: BRANCH })
+      });
+      if(!putRes.ok){
+        throw new Error('PUT ' + putRes.status + ': ' + (await putRes.text()));
+      }
+      const result = await putRes.json();
+
+      state.originalHtml = html;
+
+      setStatus('تم الحفظ بنجاح ✅ — Commit ' + result.commit.sha.slice(0,7) + '. انتظر دقيقة ثم حدّث صفحة العسل.', 'ok');
+      toast('تم الحفظ في GitHub', 'ok');
+    } catch(err){
+      setStatus('فشل الحفظ: ' + err.message, 'err');
+      toast('فشل الحفظ — راجع الحالة', 'err');
+    } finally {
+      btn.disabled = false;
+    }
+  }
+
+  // ---------- Preview & download ----------
+  function preview(){
+    try {
+      const html = buildUpdatedHtml();
+      const baseHref = new URL(`honey-${state.num}/`, location.href).href;
+      const withBase = html.replace('<head>', `<head>\n<base href="${baseHref}">`);
+      const blob = new Blob([withBase], { type: 'text/html;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      window.open(url, '_blank');
+    } catch(e){
+      setStatus('فشل إنشاء المعاينة: ' + e.message, 'err');
+    }
+  }
+
+  function download(){
+    try {
+      const html = buildUpdatedHtml();
+      const blob = new Blob([html], { type: 'text/html;charset=utf-8' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `honey-${state.num}.html`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(a.href), 3000);
+      toast('تم تنزيل الملف', 'ok');
+    } catch(e){
+      setStatus('فشل التنزيل: ' + e.message, 'err');
+    }
+  }
+
+  // ---------- Events ----------
+  function bindEvents(){
+    // Load
+    $('#loadBtn').addEventListener('click', () => loadHoney($('#honeySelect').value));
+    $('#honeySelect').addEventListener('change', () => loadHoney($('#honeySelect').value));
+
+    // Meta inputs
+    $('#metaCurrent').addEventListener('input', e => state.meta.current = e.target.value);
+    $('#metaLast').addEventListener('input', e => state.meta.last = e.target.value);
+    $('#metaQueenDate').addEventListener('input', e => state.meta.queenDate = e.target.value);
+    $('#metaQueenColor').addEventListener('input', e => state.meta.queenColor = e.target.value);
+
+    // Auto number toggle
+    $('#autoNumber').addEventListener('change', e => {
+      state.autoNumber = e.target.checked;
+      applyAutoNumberUI();
+    });
+
+    // Add page
+    $('#addPageBtn').addEventListener('click', () => {
+      state.pages.push({
+        rows: Array.from({ length: 12 }, () => ({ count:'', date:'', frames:'', cond:'', sign:'' }))
+      });
+      renderPages();
+    });
+
+    // Row input changes
+    $('#pagesWrap').addEventListener('input', e => {
+      const inp = e.target.closest('input');
+      if(!inp) return;
+      const tr = inp.closest('tr');
+      if(!tr) return;
+      const pi = Number(tr.dataset.p);
+      const ri = Number(tr.dataset.r);
+      const field = inp.dataset.field;
+      if(!field) return;
+      state.pages[pi].rows[ri][field] = inp.value;
+    });
+
+    // Row/page actions
+    $('#pagesWrap').addEventListener('click', e => {
+      const btn = e.target.closest('button[data-action]');
+      if(!btn) return;
+      const action = btn.dataset.action;
+      const pi = Number(btn.dataset.p);
+      const ri = btn.dataset.r !== undefined ? Number(btn.dataset.r) : null;
+
+      if(action === 'add-row'){
+        state.pages[pi].rows.push({ count:'', date:'', frames:'', cond:'', sign:'' });
+        renderPages();
+      } else if(action === 'del-row'){
+        state.pages[pi].rows.splice(ri, 1);
+        renderPages();
+      } else if(action === 'up'){
+        if(ri > 0){
+          const arr = state.pages[pi].rows;
+          [arr[ri-1], arr[ri]] = [arr[ri], arr[ri-1]];
+          renderPages();
+        }
+      } else if(action === 'down'){
+        const arr = state.pages[pi].rows;
+        if(ri < arr.length - 1){
+          [arr[ri+1], arr[ri]] = [arr[ri], arr[ri+1]];
+          renderPages();
+        }
+      } else if(action === 'del-page'){
+        if(state.pages.length <= 1) return;
+        if(!confirm(`حذف الصفحة ${pi + 1} بالكامل؟`)) return;
+        state.pages.splice(pi, 1);
+        renderPages();
+      }
+    });
+
+    // Token
+    $('#tokenInput').addEventListener('input', e => {
+      const v = e.target.value.trim();
+      if(v) sessionStorage.setItem('gh_token', v);
+      else sessionStorage.removeItem('gh_token');
+      setTokenStatus(v ? 'التوكن محفوظ في هذه الجلسة' : 'لم يتم إدخال توكن', v ? 'ok' : 'info');
+    });
+    $('#testTokenBtn').addEventListener('click', testToken);
+    $('#clearTokenBtn').addEventListener('click', () => {
+      sessionStorage.removeItem('gh_token');
+      $('#tokenInput').value = '';
+      setTokenStatus('تم مسح التوكن', 'info');
+    });
+
+    // Save / preview / download
+    $('#saveBtn').addEventListener('click', saveToGitHub);
+    $('#previewBtn').addEventListener('click', preview);
+    $('#downloadBtn').addEventListener('click', download);
+  }
+
+  // ---------- Init ----------
+  document.addEventListener('DOMContentLoaded', () => {
+    // Populate select
+    const sel = $('#honeySelect');
+    for(let i = 1; i <= 100; i++){
+      const num = String(i).padStart(3, '0');
+      const opt = document.createElement('option');
+      opt.value = num;
+      opt.textContent = `HB-${num}`;
+      sel.appendChild(opt);
+    }
+
+    // Restore token
+    const savedToken = sessionStorage.getItem('gh_token') || '';
+    $('#tokenInput').value = savedToken;
+    if(savedToken) setTokenStatus('التوكن محفوظ في هذه الجلسة', 'ok');
+
+    bindEvents();
+
+    // Load initial honey from URL or default 001
+    const params = new URLSearchParams(location.search);
+    let initial = (params.get('honey') || '001').replace(/\D/g, '').slice(-3);
+    if(!initial) initial = '001';
+    sel.value = initial;
+    loadHoney(initial);
+  });
+
+})();
+</script>
+</body>
+</html>
