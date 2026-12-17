@@ -24,9 +24,9 @@ for i in range(1, 101):
 
     qr_block = f"""    <!-- STATIC_QR_START -->
     <div class="static-qr-box" style="margin-top:22px;padding:16px;border:1px dashed var(--line);border-radius:14px;text-align:center;background:var(--ivory);">
-      <img src="qr.png" alt="QR Code HB-{num}" style="width:190px;height:190px;background:#fff;padding:8px;border-radius:10px;border:1px solid var(--line);">
+      <img src="qr.png" alt="QR Code GWH-{num}" style="width:190px;height:190px;background:#fff;padding:8px;border-radius:10px;border:1px solid var(--line);">
       <div style="margin-top:8px;font-size:.78rem;color:var(--muted);direction:ltr;word-break:break-all;">
-        HB-{num} · {url}
+        GWH-{num} · {url}
       </div>
     </div>
     <!-- STATIC_QR_END -->
