@@ -109,14 +109,25 @@ raw_products = [
     ("HB-100", "Red Gum Honey", "Australia", "$18.00"),
 ]
 
+# Remove stray root files honey-101 ... honey-110 if any
+for i in range(101, 111):
+    stray = f"honey-{i}.html"
+    if os.path.exists(stray):
+        os.remove(stray)
+        print("Removed stray:", stray)
+
 for pid, name, origin, price in raw_products:
+    num = pid.split("-")[1]              # "001"
+    folder = f"honey-{num}"
+    os.makedirs(folder, exist_ok=True)
+
     html = template
     replacements = {
         "{{ID}}": pid,
         "{{NAME}}": name,
         "{{ORIGIN}}": origin,
         "{{PRICE}}": price,
-        "{{NECTAR}}": f"{name.replace(' Honey', '')} blossoms",
+        "{{NECTAR}}": name.replace(" Honey", "") + " blossoms",
         "{{FLAVOR}}": "Floral, balanced sweetness (edit to customize)",
         "{{WEIGHT}}": "500 g glass jar",
         "{{DESCRIPTION}}": (
@@ -128,10 +139,26 @@ for pid, name, origin, price in raw_products:
     for k, v in replacements.items():
         html = html.replace(k, v)
 
-    num = pid.split("-")[1]
-    filename = f"honey-{num}.html"
-    with open(filename, "w", encoding="utf-8") as f:
-        f.write(html)
-    print("Wrote", filename)
+    # Ensure relative paths inside honey-XXX/
+    html = html.replace('href="index.html"', 'href="../index.html"')
+    html = html.replace('src="Logo.jpg"', 'src="../Logo.jpg"')
 
-print("Done: generated 100 branded product pages.")
+    real_path = os.path.join(folder, f"honey-{num}.html")
+    with open(real_path, "w", encoding="utf-8") as f:
+        f.write(html)
+
+    # Remove old duplicate index.html inside folder
+    old_index = os.path.join(folder, "index.html")
+    if os.path.exists(old_index):
+        os.remove(old_index)
+        print("Removed duplicate:", old_index)
+
+    # Remove root honey-XXX.html (no longer needed with direct folder URLs)
+    root_old = f"honey-{num}.html"
+    if os.path.exists(root_old):
+        os.remove(root_old)
+        print("Removed old root file:", root_old)
+
+    print("Wrote", real_path)
+
+print("Done: generated 100 honey pages inside their folders and cleaned root files.")
