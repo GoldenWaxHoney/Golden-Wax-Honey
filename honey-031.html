@@ -175,7 +175,7 @@ h1{
   color:var(--gold-dark);
 }
 
-/* ===== SCHEDULE CONTROLS (TABS / SWITCH) ===== */
+/* ===== SCHEDULE HEADER / ARROWS ===== */
 .schedule-header{
   background:var(--surface);
   border:1px solid var(--line);
@@ -219,53 +219,25 @@ h1{
 .slider-controls{
   display:flex;
   align-items:center;
-  justify-content:space-between;
-  gap:10px;
-  flex-wrap:wrap;
-}
-.page-tabs{
-  display:flex;
-  gap:8px;
-  flex-wrap:wrap;
-}
-.page-tab{
-  border:1px solid var(--line);
-  background:var(--ivory);
-  color:var(--muted);
-  padding:7px 16px;
-  border-radius:999px;
-  font-family:'Cairo',sans-serif;
-  font-size:.86rem;
-  font-weight:700;
-  cursor:pointer;
-  transition:.2s;
-}
-.page-tab:hover{
-  border-color:var(--gold);
-  color:var(--gold-dark);
-}
-.page-tab.active{
-  background:var(--gold);
-  border-color:var(--gold);
-  color:#fff;
-  box-shadow:0 4px 12px rgba(184,146,46,.25);
-}
-.slider-arrows{
-  display:flex;
-  gap:8px;
-  align-items:center;
+  justify-content:center;
+  gap:16px;
 }
 .arrow-btn{
+  width:42px;
+  height:42px;
+  border-radius:50%;
   border:1px solid var(--line);
   background:var(--surface);
   color:var(--ink);
-  padding:7px 14px;
-  border-radius:10px;
-  font-family:'Cairo',sans-serif;
-  font-size:.82rem;
+  font-size:1.15rem;
   font-weight:700;
+  line-height:1;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
   cursor:pointer;
   transition:.2s;
+  padding:0;
 }
 .arrow-btn:hover:not(:disabled){
   border-color:var(--gold);
@@ -273,8 +245,15 @@ h1{
   background:var(--gold-soft);
 }
 .arrow-btn:disabled{
-  opacity:.35;
+  opacity:.3;
   cursor:not-allowed;
+}
+.page-counter{
+  font-size:.9rem;
+  font-weight:700;
+  color:var(--muted);
+  min-width:74px;
+  text-align:center;
 }
 
 /* ===== SLIDER VIEWPORT ===== */
@@ -284,7 +263,7 @@ h1{
 }
 .slider-track{
   display:flex;
-  direction:ltr; /* predictable slide math; pages themselves are rtl */
+  direction:ltr;
   transition:transform .35s cubic-bezier(.22,.61,.36,1);
   will-change:transform;
 }
@@ -293,7 +272,7 @@ h1{
 .schedule-page{
   flex:0 0 100%;
   width:100%;
-  min-height:265mm; /* feels like a full A4 sheet on screen */
+  min-height:265mm;
   background:var(--surface);
   border:1px solid var(--line);
   border-radius:22px;
@@ -341,7 +320,7 @@ h1{
 .schedule-table-wrap{
   flex:1 1 auto;
   display:flex;
-  min-height:195mm; /* ensures tall blank body on screen */
+  min-height:195mm;
 }
 .schedule-table{
   width:100%;
@@ -351,9 +330,7 @@ h1{
   border:1.5px solid #333;
   direction:rtl;
 }
-.schedule-table thead{
-  height:46px;
-}
+.schedule-table thead{height:46px;}
 .schedule-table th{
   border:1px solid #333;
   padding:10px 8px;
@@ -363,12 +340,8 @@ h1{
   font-size:.95rem;
   background:#faf7ef;
 }
-.schedule-table tbody{
-  height:calc(100% - 46px);
-}
-.schedule-table tbody tr{
-  height:100%;
-}
+.schedule-table tbody{height:calc(100% - 46px);}
+.schedule-table tbody tr{height:100%;}
 .schedule-table td.body-cell{
   border:1px solid #333;
   height:100%;
@@ -377,7 +350,6 @@ h1{
   font-size:.85rem;
 }
 
-/* Columns Right-to-Left */
 .schedule-table col.col-count{width:10%;}
 .schedule-table col.col-date{width:22%;}
 .schedule-table col.col-frames{width:22%;}
@@ -527,22 +499,16 @@ h1{
     </div>
   </article>
 
-  <!-- SCHEDULE HEADER / SLIDER SWITCH -->
+  <!-- SCHEDULE HEADER / ARROW SWITCH -->
   <div class="schedule-header">
     <div class="schedule-header-top">
-      <h2>سجل فحص الخلية </h2>
+      <h2>سجل فحص الخلية — <span class="hive-num">001</span> (3 صفحات)</h2>
       <button class="schedule-print-btn" onclick="window.print()">طباعة الصفحات الثلاث</button>
     </div>
     <div class="slider-controls">
-      <div class="page-tabs" role="tablist" aria-label="صفحات السجل">
-        <button class="page-tab active" data-page="0" role="tab" aria-selected="true">صفحة 1</button>
-        <button class="page-tab" data-page="1" role="tab" aria-selected="false">صفحة 2</button>
-        <button class="page-tab" data-page="2" role="tab" aria-selected="false">صفحة 3</button>
-      </div>
-      <div class="slider-arrows">
-        <button class="arrow-btn" id="prevBtn" disabled>السابق</button>
-        <button class="arrow-btn" id="nextBtn">التالي</button>
-      </div>
+      <button class="arrow-btn" id="nextBtn" aria-label="الصفحة التالية" title="التالي">→</button>
+      <span class="page-counter" id="pageCounter">1 / 3</span>
+      <button class="arrow-btn" id="prevBtn" aria-label="الصفحة السابقة" title="السابق" disabled>←</button>
     </div>
   </div>
 
@@ -685,34 +651,28 @@ h1{
   }
 })();
 
-// 2. Slider + cascading tabs logic
+// 2. Arrow slider logic
 (function () {
   const track = document.getElementById('sliderTrack');
-  const tabs = Array.from(document.querySelectorAll('.page-tab'));
   const prevBtn = document.getElementById('prevBtn');
   const nextBtn = document.getElementById('nextBtn');
-  const total = tabs.length;
+  const counter = document.getElementById('pageCounter');
+  const total = document.querySelectorAll('.schedule-page').length;
   let current = 0;
 
   function goTo(index) {
     current = Math.max(0, Math.min(total - 1, index));
     track.style.transform = `translateX(-${current * 100}%)`;
-    tabs.forEach((tab, i) => {
-      const active = i === current;
-      tab.classList.toggle('active', active);
-      tab.setAttribute('aria-selected', active ? 'true' : 'false');
-    });
+    counter.textContent = `${current + 1} / ${total}`;
     prevBtn.disabled = current === 0;
     nextBtn.disabled = current === total - 1;
   }
 
-  tabs.forEach(tab => {
-    tab.addEventListener('click', () => goTo(Number(tab.dataset.page)));
-  });
-  prevBtn.addEventListener('click', () => goTo(current - 1));
+  // Because RTL: right arrow → next, left arrow → previous
   nextBtn.addEventListener('click', () => goTo(current + 1));
+  prevBtn.addEventListener('click', () => goTo(current - 1));
 
-  // Optional swipe support on mobile
+  // Swipe on mobile
   let startX = null;
   const viewport = document.querySelector('.slider-viewport');
   viewport.addEventListener('touchstart', e => {
