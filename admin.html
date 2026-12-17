@@ -297,7 +297,7 @@ select:focus,input:focus{border-color:var(--gold);}
     const doc = new DOMParser().parseFromString(raw, 'text/html');
 
     state.num = num;
-    state.idText = (doc.querySelector('#field-id')?.textContent || ('HB-' + num)).trim();
+    state.idText = (doc.querySelector('#field-id')?.textContent || ('GWH-' + num)).trim();
     state.name = (doc.querySelector('#field-name')?.textContent || '').trim();
     state.hiveNum = (doc.querySelector('.schedule-title .hive-num')?.textContent || num).trim() || num;
 
@@ -572,8 +572,8 @@ select:focus,input:focus{border-color:var(--gold);}
     try {
       const html = buildUpdatedHtml();
       const baseHref = new URL(`honey-${state.num}/`, location.href).href;
-      const withBase = html.replace('<head>', `<head>\n<base href="${baseHref}">`);
-      const blob = new Blob([withBase], { type: 'text/html;charset=utf-8' });
+      const witGWHase = html.replace('<head>', `<head>\n<base href="${baseHref}">`);
+      const blob = new Blob([witGWHase], { type: 'text/html;charset=utf-8' });
       const url = URL.createObjectURL(blob);
       window.open(url, '_blank');
     } catch(e){
@@ -699,7 +699,7 @@ select:focus,input:focus{border-color:var(--gold);}
       const num = String(i).padStart(3, '0');
       const opt = document.createElement('option');
       opt.value = num;
-      opt.textContent = `HB-${num}`;
+      opt.textContent = `GWH-${num}`;
       sel.appendChild(opt);
     }
 
