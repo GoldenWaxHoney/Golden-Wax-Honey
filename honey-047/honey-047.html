@@ -121,7 +121,6 @@ h1{
   margin:6px 0 18px;
 }
 
-/* Optional product photo: drop photo.jpg inside honey-XXX/ */
 .honey-photo{
   width:100%;
   max-height:340px;
@@ -353,22 +352,24 @@ h1{
   font-size:.95rem;
   background:#faf7ef;
 }
+
+/* Multiple empty entries fill the sheet evenly */
 .schedule-table tbody{height:calc(100% - 46px);}
-.schedule-table tbody tr{height:100%;}
+.schedule-table tbody tr{height:auto;}
 .schedule-table td.body-cell{
   border:1px solid #333;
-  height:100%;
+  height:auto;
   vertical-align:top;
-  padding:8px;
+  padding:6px 8px;
   font-size:.85rem;
 }
 
-/* Columns Right-to-Left:
-   العدد | تاريخ الفحص | عدد الإطارات | الحالة وتوقيع النحال */
-.schedule-table col.col-count{width:10%;}
-.schedule-table col.col-date{width:22%;}
-.schedule-table col.col-frames{width:22%;}
-.schedule-table col.col-status{width:46%;}
+/* Columns Right-to-Left */
+.schedule-table col.col-count{width:8%;}
+.schedule-table col.col-date{width:18%;}
+.schedule-table col.col-frames{width:18%;}
+.schedule-table col.col-condition{width:28%;}
+.schedule-table col.col-signature{width:28%;}
 
 .schedule-page-num{
   text-align:center;
