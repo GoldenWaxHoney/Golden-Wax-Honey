@@ -319,11 +319,11 @@ select:focus,input:focus,textarea:focus{border-color:var(--gold);}
         </div>
         <div class="field">
           <label>تاريخ تلقيح الملكة</label>
-          <input type="text" id="metaQueenDate" placeholder="مثال:  ">
+          <input type="text" id="metaQueenDate" placeholder="">
         </div>
         <div class="field">
           <label>لون الملكة</label>
-          <input type="text" id="metaQueenColor" placeholder="مثال:  ">
+          <input type="text" id="metaQueenColor" placeholder="">
         </div>
       </div>
     </div>
@@ -655,7 +655,7 @@ select:focus,input:focus,textarea:focus{border-color:var(--gold);}
     return `
       <tr data-p="${pi}" data-r="${ri}">
         <td><input class="inp num" data-field="count" value="${escapeAttr(row.count ?? '')}" ${auto ? 'readonly' : ''}></td>
-        <td><input class="inp" data-field="date" value="${escapeAttr(row.date || '')}" placeholder="مثال: 2025-04-15"></td>
+        <td><input class="inp" data-field="date" value="${escapeAttr(row.date || '')}" placeholder=" : 2025-04-15"></td>
         <td><input class="inp" data-field="frames" value="${escapeAttr(row.frames || '')}" placeholder="عدد الإطارات"></td>
         <td><input class="inp" data-field="cond" value="${escapeAttr(row.cond || '')}" placeholder="الحالة"></td>
         <td><input class="inp" data-field="sign" value="${escapeAttr(row.sign || '')}" placeholder="التوقيع"></td>
