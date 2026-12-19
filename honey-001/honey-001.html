@@ -212,8 +212,8 @@ h1{
 /* ===== BEE SHOWCASE & MULTI-IMAGE GALLERY ===== */
 .bee-showcase{
   display:grid;
-  grid-template-columns:minmax(250px, 320px) 1fr;
-  gap:24px;
+  grid-template-columns:1fr;
+  gap:22px;
   align-items:start;
   margin:8px 0 24px;
 }
@@ -224,10 +224,10 @@ h1{
   background:var(--ivory);
   border:1px solid var(--line);
   border-radius:18px;
-  padding:12px;
+  padding:14px;
   box-shadow:var(--shadow-sm);
-  position:sticky;
-  top:84px;
+  width:100%;
+  position:static;
 }
 @media(max-width:780px){
   .bee-photo-wrap{position:static;}
@@ -248,13 +248,20 @@ h1{
 .bee-gallery-track .honey-photo{
   flex:0 0 100%;
   width:100%;
-  max-height:310px;
+  height:440px;
+  max-height:60vh;
   object-fit:cover;
+  object-position:center;
   border-radius:12px;
   border:1px solid var(--line-strong);
   display:block;
   background:#fff;
   margin:0;
+}
+@media(max-width:640px){
+  .bee-gallery-track .honey-photo{
+    height:280px;
+  }
 }
 .gallery-arrow{
   display:none;
@@ -307,7 +314,7 @@ h1{
 
 .spec-grid{
   display:grid;
-  grid-template-columns:repeat(2,1fr);
+  grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
   gap:12px;
   margin:0;
 }
