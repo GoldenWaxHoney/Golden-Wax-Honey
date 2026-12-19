@@ -799,6 +799,115 @@ h1{
   direction:ltr;
 }
 
+
+/* ===== PROFESSIONAL UAE FLAG INTEGRATION ===== */
+.uae-flag{
+  display:inline-block;
+  width:1.25em;
+  height:0.625em;
+  border-radius:2px;
+  border:1px solid rgba(0,0,0,.15);
+  box-shadow:0 1px 3px rgba(0,0,0,.16);
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 6 3'%3E%3Crect width='6' height='1' y='0' fill='%2300732f'/%3E%3Crect width='6' height='1' y='1' fill='%23ffffff'/%3E%3Crect width='6' height='1' y='2' fill='%23000000'/%3E%3Crect width='1.5' height='3' x='0' y='0' fill='%23ef3340'/%3E%3C/svg%3E") center/contain no-repeat;
+  vertical-align:middle;
+  flex-shrink:0;
+  direction:ltr;
+  unicode-bidi:isolate;
+}
+
+/* Origin badge on honey pages */
+.origin-badge{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+}
+.origin-badge::before{
+  content:"";
+  display:inline-block;
+  width:1.25em;
+  height:0.625em;
+  border-radius:2px;
+  border:1px solid rgba(0,0,0,.15);
+  box-shadow:0 1px 3px rgba(0,0,0,.16);
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 6 3'%3E%3Crect width='6' height='1' y='0' fill='%2300732f'/%3E%3Crect width='6' height='1' y='1' fill='%23ffffff'/%3E%3Crect width='6' height='1' y='2' fill='%23000000'/%3E%3Crect width='1.5' height='3' x='0' y='0' fill='%23ef3340'/%3E%3C/svg%3E") center/contain no-repeat;
+  flex-shrink:0;
+  direction:ltr;
+}
+
+/* Catalog card origin */
+.card .origin{
+  display:flex;
+  align-items:center;
+  gap:6px;
+}
+.card .origin::before{
+  content:"";
+  display:inline-block;
+  width:1.2em;
+  height:0.6em;
+  border-radius:2px;
+  border:1px solid rgba(0,0,0,.15);
+  box-shadow:0 1px 2px rgba(0,0,0,.15);
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 6 3'%3E%3Crect width='6' height='1' y='0' fill='%2300732f'/%3E%3Crect width='6' height='1' y='1' fill='%23ffffff'/%3E%3Crect width='6' height='1' y='2' fill='%23000000'/%3E%3Crect width='1.5' height='3' x='0' y='0' fill='%23ef3340'/%3E%3C/svg%3E") center/contain no-repeat;
+  flex-shrink:0;
+  direction:ltr;
+}
+
+/* Hero origin seal on index.html */
+.uae-trust-badge{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  margin-top:18px;
+  padding:8px 16px;
+  border-radius:999px;
+  background:var(--ivory);
+  border:1px solid var(--line-strong);
+  color:var(--gold-dark);
+  font-family:'Cairo',sans-serif;
+  font-size:.8rem;
+  font-weight:700;
+  box-shadow:var(--shadow-sm);
+}
+.uae-trust-badge::before{
+  content:"";
+  display:inline-block;
+  width:1.6em;
+  height:0.8em;
+  border-radius:2px;
+  border:1px solid rgba(0,0,0,.15);
+  box-shadow:0 1px 3px rgba(0,0,0,.16);
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 6 3'%3E%3Crect width='6' height='1' y='0' fill='%2300732f'/%3E%3Crect width='6' height='1' y='1' fill='%23ffffff'/%3E%3Crect width='6' height='1' y='2' fill='%23000000'/%3E%3Crect width='1.5' height='3' x='0' y='0' fill='%23ef3340'/%3E%3C/svg%3E") center/contain no-repeat;
+  flex-shrink:0;
+  direction:ltr;
+}
+
+/* Subtle flag above footer on all pages */
+.site-footer::before{
+  content:"";
+  display:block;
+  width:32px;
+  height:16px;
+  margin:0 auto 10px;
+  border-radius:2px;
+  border:1px solid rgba(0,0,0,.15);
+  box-shadow:0 1px 3px rgba(0,0,0,.14);
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 6 3'%3E%3Crect width='6' height='1' y='0' fill='%2300732f'/%3E%3Crect width='6' height='1' y='1' fill='%23ffffff'/%3E%3Crect width='6' height='1' y='2' fill='%23000000'/%3E%3Crect width='1.5' height='3' x='0' y='0' fill='%23ef3340'/%3E%3C/svg%3E") center/contain no-repeat;
+  direction:ltr;
+}
+
+/* Keep flag out of printed schedule form */
+@media print{
+  .origin-badge::before,
+  .card .origin::before,
+  .uae-trust-badge,
+  .uae-trust-badge::before,
+  .site-footer::before{
+    display:none !important;
+  }
+}
+
 </style>
 </head>
 <body>

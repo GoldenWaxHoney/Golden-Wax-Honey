@@ -218,6 +218,21 @@ select:focus,input:focus,textarea:focus{border-color:var(--gold);}
   background:var(--gold-soft);color:var(--gold-dark);
   padding:2px 10px;border-radius:999px;font-weight:700;font-size:.78rem;
 }
+
+/* ===== UAE FLAG ===== */
+.uae-flag{
+  display:inline-block;
+  width:26px;
+  height:13px;
+  border-radius:2px;
+  border:1px solid rgba(0,0,0,.15);
+  box-shadow:0 1px 3px rgba(0,0,0,.16);
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 6 3'%3E%3Crect width='6' height='1' y='0' fill='%2300732f'/%3E%3Crect width='6' height='1' y='1' fill='%23ffffff'/%3E%3Crect width='6' height='1' y='2' fill='%23000000'/%3E%3Crect width='1.5' height='3' x='0' y='0' fill='%23ef3340'/%3E%3C/svg%3E") center/contain no-repeat;
+  vertical-align:middle;
+  flex-shrink:0;
+  direction:ltr;
+}
+
 </style>
 </head>
 <body>
@@ -227,6 +242,7 @@ select:focus,input:focus,textarea:focus{border-color:var(--gold);}
   <span class="badge" id="honeyBadge">—</span>
   <span class="muted" id="honeyTitle"></span>
   <div class="spacer"></div>
+  <span class="uae-flag" title="United Arab Emirates" aria-label="United Arab Emirates"></span>
   <a class="btn outline small" href="index.html">الصفحة الرئيسية</a>
 </header>
 
