@@ -142,7 +142,7 @@ select:focus,input:focus,textarea:focus{border-color:var(--gold);}
 /* Image manager */
 .images-grid{
   display:grid;
-  grid-template-columns:repeat(auto-fill,minmax(190px,1fr));
+  grid-template-columns:repeat(auto-fill,minmax(220px,1fr));
   gap:12px;
   margin-top:8px;
 }
@@ -162,12 +162,34 @@ select:focus,input:focus,textarea:focus{border-color:var(--gold);}
   border-radius:8px;
   border:1px solid var(--line);
   background:#fff;
+  cursor:zoom-in;
 }
 .image-meta{
   display:flex;
   flex-direction:column;
   gap:6px;
 }
+
+/* ===== ADMIN THUMBNAIL FULLSCREEN ===== */
+.admin-lightbox{
+  position:fixed;inset:0;z-index:9999;background:rgba(15,12,8,.96);
+  display:none;flex-direction:column;align-items:center;justify-content:center;padding:24px;
+}
+.admin-lightbox.open{display:flex;}
+.admin-lightbox img{
+  max-width:94vw;max-height:78vh;object-fit:contain;border-radius:12px;background:#111;
+  box-shadow:0 20px 60px rgba(0,0,0,.65);
+}
+.admin-lightbox .cap{
+  color:#fff;margin-top:12px;font-family:'Cairo',sans-serif;text-align:center;
+  max-width:90vw;font-size:1rem;font-weight:600;
+}
+.admin-lightbox .close{
+  position:absolute;top:16px;left:16px;width:44px;height:44px;border-radius:50%;
+  border:1px solid rgba(255,255,255,.35);background:rgba(0,0,0,.55);color:#fff;
+  font-size:1.4rem;line-height:1;cursor:pointer;
+}
+.admin-lightbox .close:hover{background:var(--gold);}
 
 .savebar{
   position:fixed;bottom:0;left:0;right:0;z-index:30;
@@ -234,7 +256,7 @@ select:focus,input:focus,textarea:focus{border-color:var(--gold);}
   <!-- 3. Editor -->
   <section id="editor" hidden>
 
-    <!-- Basic product info (Product ID removed from editing) -->
+    <!-- Basic product info -->
     <div class="card">
       <h2>بيانات المنتج الأساسية</h2>
       <div class="grid2">
@@ -249,7 +271,7 @@ select:focus,input:focus,textarea:focus{border-color:var(--gold);}
       </div>
     </div>
 
-    <!-- Description (Eyebrow removed from editing) -->
+    <!-- Description -->
     <div class="card">
       <h2>وصف الخلية</h2>
       <div class="field">
@@ -262,7 +284,7 @@ select:focus,input:focus,textarea:focus{border-color:var(--gold);}
       </div>
     </div>
 
-    <!-- Spec boxes: fixed titles, editable values only -->
+    <!-- Spec boxes -->
     <div class="card">
       <div class="row" style="margin-bottom:10px;">
         <h2 style="margin:0;">مواصفات المنتج </h2>
@@ -280,14 +302,7 @@ select:focus,input:focus,textarea:focus{border-color:var(--gold);}
         <input type="file" id="imageFileInput" accept="image/*" multiple hidden>
         <button class="btn small outline" id="addImagesBtn" type="button">+ إضافة صور من الجهاز</button>
       </div>
-      <div class="muted" style="margin-bottom:8px;">
-        عند الحفظ في GitHub تُرفع الصور الجديدة تلقائياً إلى مجلد <code>honey-XXX/</code> ويتم تحديث الصفحة.
-      </div>
       <div id="imagesWrap"></div>
-      <div class="field" style="margin-top:10px;">
-        <label for="beeCaption">نص تحت الصورة (Caption)</label>
-        <input type="text" id="beeCaption" placeholder="مثال: ملكة نحل العسل (Apis mellifera) — لون كهرماني ذهبي">
-      </div>
     </div>
 
     <!-- Schedule -->
@@ -341,6 +356,12 @@ select:focus,input:focus,textarea:focus{border-color:var(--gold);}
 
 <div class="toast" id="toast"></div>
 
+<div class="admin-lightbox" id="adminLightbox" role="dialog" aria-modal="true" aria-label="عرض الصورة ملء الشاشة">
+  <button type="button" class="close" id="adminLightboxClose" aria-label="إغلاق">✕</button>
+  <img id="adminLightboxImg" src="" alt="">
+  <div class="cap" id="adminLightboxCap"></div>
+</div>
+
 <script>
 (() => {
   'use strict';
@@ -349,7 +370,6 @@ select:focus,input:focus,textarea:focus{border-color:var(--gold);}
   const REPO  = 'Golden-Wax-Honey';
   const BRANCH = 'main';
 
-  // Permanent / constant spec-box titles (cannot be changed or removed)
   const SPEC_TITLES = [
     'نوع السلالة',
     'عمر الملكة',
@@ -384,20 +404,21 @@ select:focus,input:focus,textarea:focus{border-color:var(--gold);}
     }
     return btoa(binary);
   }
-  function getPreviewUrl(img){
-  const p = (img && (img.previewSrc || img.src)) || '';
-  if(!p) return '';
-  if(
-    p.startsWith('data:') ||
-    p.startsWith('http://') ||
-    p.startsWith('https://') ||
-    p.startsWith('/') ||
-    p.startsWith('../')
-  ) return p;
 
-  if(p.startsWith(`honey-${state.num}/`)) return p;
-  return `honey-${state.num}/${p}`;
-}
+  function getPreviewUrl(img){
+    const p = (img && (img.previewSrc || img.src)) || '';
+    if(!p) return '';
+    if(
+      p.startsWith('data:') ||
+      p.startsWith('http://') ||
+      p.startsWith('https://') ||
+      p.startsWith('/') ||
+      p.startsWith('../')
+    ) return p;
+
+    if(p.startsWith(`honey-${state.num}/`)) return p;
+    return `honey-${state.num}/${p}`;
+  }
 
   function defaultRows(){
     return Array.from({ length: 12 }, () => ({ count:'', date:'', frames:'', cond:'', sign:'' }));
@@ -414,16 +435,14 @@ select:focus,input:focus,textarea:focus{border-color:var(--gold);}
     originText: '',
     name: '',
     desc: { eyebrow: 'وصف الخلية', title: '', lead: '' },
-    specs: defaultSpecs(),   // always 12 fixed dt entries
+    specs: defaultSpecs(),
     meta: { current:'', last:'', queenDate:'', queenColor:'' },
-    images: [],              // { src, previewSrc, file, needsUpload, alt }
-    beeCaption: '',
+    images: [], // { src, previewSrc, file, needsUpload, alt, caption }
     pages: [],
     originalHtml: '',
     autoNumber: true
   };
 
-  // ---------- UI status/toast ----------
   let toastTimer = null;
   function toast(msg, type='ok'){
     const el = $('#toast');
@@ -439,8 +458,25 @@ select:focus,input:focus,textarea:focus{border-color:var(--gold);}
   }
   function setTokenStatus(msg, type='info'){
     const el = $('#tokenStatus');
+    if(!el) return;
     el.textContent = msg;
     el.style.color = type === 'ok' ? 'var(--ok)' : type === 'err' ? 'var(--err)' : 'var(--muted)';
+  }
+
+  // ---------- Check which referenced images actually exist ----------
+  async function filterExistingImages(num){
+    if(!state.images.length) return;
+    const checks = await Promise.all(state.images.map(img => {
+      return new Promise(resolve => {
+        const src = img.src || '';
+        if(!src || src.startsWith('data:')) return resolve(true);
+        const probe = new Image();
+        probe.onload = () => resolve(true);
+        probe.onerror = () => resolve(false);
+        probe.src = `honey-${num}/${src}?t=${Date.now()}`;
+      });
+    }));
+    state.images = state.images.filter((_, i) => checks[i]);
   }
 
   // ---------- Extract from existing page ----------
@@ -455,7 +491,6 @@ select:focus,input:focus,textarea:focus{border-color:var(--gold);}
     const idDigits = (state.idText.match(/(\d+)/) || [])[1] || num;
     state.hiveNum = (doc.querySelector('.schedule-title .hive-num')?.textContent || idDigits).trim() || idDigits;
 
-    // Description (eyebrow stays permanent: وصف الخلية)
     const descBlock = doc.querySelector('#field-description');
     state.desc = {
       eyebrow: 'وصف الخلية',
@@ -466,7 +501,6 @@ select:focus,input:focus,textarea:focus{border-color:var(--gold);}
       state.desc.lead = (descBlock.textContent || '').replace(/\s+/g,' ').trim();
     }
 
-    // Spec boxes — map existing values to the 12 fixed titles
     let specBoxes = $$('.bee-showcase .spec-grid .spec-box', doc);
     if(!specBoxes.length){
       const firstGrid = doc.querySelector('.product-card .spec-grid');
@@ -490,7 +524,7 @@ select:focus,input:focus,textarea:focus{border-color:var(--gold);}
       return { dt: title, dd };
     });
 
-    // Images
+    const globalCaption = (doc.querySelector('.bee-photo-caption')?.textContent || '').trim();
     let imgs = $$('.bee-gallery-track img', doc);
     if(!imgs.length){
       imgs = $$('.bee-photo-wrap img', doc);
@@ -499,17 +533,17 @@ select:focus,input:focus,textarea:focus{border-color:var(--gold);}
       let src = img.getAttribute('src') || '';
       const prefix = `honey-${num}/`;
       if(src.startsWith(prefix)) src = src.slice(prefix.length);
+      const caption = img.getAttribute('data-caption') || globalCaption || img.getAttribute('alt') || '';
       return {
         src,
         previewSrc: src,
         file: null,
         needsUpload: false,
-        alt: img.getAttribute('alt') || ''
+        alt: caption,
+        caption
       };
     });
-    state.beeCaption = (doc.querySelector('.bee-photo-caption')?.textContent || '').trim();
 
-    // Schedule pages
     const pages = $$('.schedule-page', doc);
     const labels = ['الموقع الحالي','آخر موقع تم النقل منه','تاريخ تلقيح الملكة','لون الملكة'];
     const metaVals = ['','','',''];
@@ -563,7 +597,6 @@ select:focus,input:focus,textarea:focus{border-color:var(--gold);}
     $('#metaLast').value = state.meta.last;
     $('#metaQueenDate').value = state.meta.queenDate;
     $('#metaQueenColor').value = state.meta.queenColor;
-    $('#beeCaption').value = state.beeCaption;
 
     renderSpecs();
     renderImages();
@@ -602,9 +635,9 @@ select:focus,input:focus,textarea:focus{border-color:var(--gold);}
     wrap.innerHTML = `<div class="images-grid">
       ${state.images.map((img, idx) => `
         <div class="image-item" data-i="${idx}">
-          <img src="${escapeAttr(getPreviewUrl(img))}" alt="${escapeAttr(img.alt)}">
+          <img src="${escapeAttr(getPreviewUrl(img))}" alt="${escapeAttr(img.alt || '')}">
           <div class="image-meta">
-            <input class="inp" data-img-field="alt" data-i="${idx}" value="${escapeAttr(img.alt)}" placeholder="وصف الصورة">
+            <input class="inp" data-img-field="caption" data-i="${idx}" value="${escapeAttr(img.caption || '')}" placeholder="نص تحت الصورة (Caption)">
             <div class="muted" style="direction:ltr;word-break:break-all;font-size:.72rem;">${escapeHtml(img.src)}</div>
             <div class="actions">
               <button class="mini" data-action="img-up" data-i="${idx}" title="أعلى">↑</button>
@@ -688,53 +721,330 @@ select:focus,input:focus,textarea:focus{border-color:var(--gold);}
     });
   }
 
-  // ---------- Inject gallery CSS & JS into doc if missing ----------
+  // ---------- Inject fullscreen gallery CSS & JS into doc ----------
   function ensureGalleryAssets(doc){
+    const FULLSCREEN_CSS = `
+/* ===== FULL SCREEN GALLERY ===== */
+.bee-gallery-track .honey-photo{
+  flex:0 0 100%;
+  width:100%;
+  height:clamp(360px, 70vh, 780px);
+  max-height:80vh;
+  object-fit:contain;
+  object-position:center;
+  border-radius:12px;
+  border:1px solid var(--line-strong);
+  display:block;
+  background:#fff;
+  margin:0;
+  cursor:zoom-in;
+}
+@media(max-width:640px){
+  .bee-gallery-track .honey-photo{
+    height:300px;
+  }
+}
+.gallery-fullscreen-btn{
+  position:absolute;
+  top:10px;
+  left:10px;
+  z-index:4;
+  width:36px;
+  height:36px;
+  border-radius:10px;
+  border:1px solid var(--line-strong);
+  background:rgba(255,255,255,.92);
+  color:var(--ink);
+  font-size:1.1rem;
+  font-weight:700;
+  line-height:1;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  cursor:pointer;
+  box-shadow:0 4px 10px rgba(0,0,0,.12);
+  padding:0;
+}
+.gallery-fullscreen-btn:hover{
+  background:var(--gold);
+  border-color:var(--gold);
+  color:#fff;
+}
+.gallery-lightbox{
+  position:fixed;
+  inset:0;
+  z-index:9999;
+  background:rgba(15,12,8,.96);
+  display:none;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  padding:24px;
+  direction:rtl;
+}
+.gallery-lightbox.open{display:flex;}
+.gallery-lightbox img{
+  max-width:94vw;
+  max-height:78vh;
+  object-fit:contain;
+  border-radius:12px;
+  background:#111;
+  box-shadow:0 20px 60px rgba(0,0,0,.65);
+}
+.gallery-lightbox-caption{
+  margin-top:14px;
+  color:#fff;
+  font-family:'Cairo',sans-serif;
+  font-size:1.02rem;
+  font-weight:600;
+  text-align:center;
+  max-width:90vw;
+  line-height:1.7;
+}
+.gallery-lightbox-close{
+  position:absolute;
+  top:16px;
+  left:16px;
+  width:44px;
+  height:44px;
+  border-radius:50%;
+  border:1px solid rgba(255,255,255,.32);
+  background:rgba(0,0,0,.55);
+  color:#fff;
+  font-size:1.5rem;
+  line-height:1;
+  cursor:pointer;
+  z-index:5;
+}
+.gallery-lightbox-close:hover{
+  background:var(--gold);
+  border-color:var(--gold);
+}
+.gallery-lightbox-prev,
+.gallery-lightbox-next{
+  position:absolute;
+  top:50%;
+  transform:translateY(-50%);
+  width:46px;
+  height:46px;
+  border-radius:50%;
+  border:1px solid rgba(255,255,255,.35);
+  background:rgba(0,0,0,.55);
+  color:#fff;
+  font-size:1.5rem;
+  font-weight:700;
+  line-height:1;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  cursor:pointer;
+  z-index:5;
+  padding:0;
+}
+.gallery-lightbox-prev{right:16px;}
+.gallery-lightbox-next{left:16px;}
+.gallery-lightbox-prev:hover,
+.gallery-lightbox-next:hover{
+  background:var(--gold);
+  border-color:var(--gold);
+}
+.gallery-lightbox-count{
+  position:absolute;
+  bottom:16px;
+  left:50%;
+  transform:translateX(-50%);
+  background:rgba(0,0,0,.6);
+  color:#fff;
+  font-size:.82rem;
+  font-weight:700;
+  padding:4px 14px;
+  border-radius:999px;
+  direction:ltr;
+}
+`;
+
+    const LIGHTBOX_HTML = `
+<!-- FULLSCREEN LIGHTBOX -->
+<div class="gallery-lightbox" id="galleryLightbox" role="dialog" aria-modal="true" aria-label="عرض الصورة ملء الشاشة">
+  <button type="button" class="gallery-lightbox-close" id="lightboxClose" aria-label="إغلاق">✕</button>
+  <button type="button" class="gallery-lightbox-prev" id="lightboxPrev" aria-label="السابق">‹</button>
+  <button type="button" class="gallery-lightbox-next" id="lightboxNext" aria-label="التالي">›</button>
+  <img id="lightboxImg" src="" alt="">
+  <div class="gallery-lightbox-caption" id="lightboxCaption"></div>
+  <div class="gallery-lightbox-count" id="lightboxCount"></div>
+</div>
+`;
+
+    const FULLSCREEN_JS = `// Multi-image gallery + fullscreen lightbox (per-image caption)
+(function () {
+  const lightbox = document.getElementById('galleryLightbox');
+  const lightboxImg = document.getElementById('lightboxImg');
+  const lightboxCaption = document.getElementById('lightboxCaption');
+  const lightboxCount = document.getElementById('lightboxCount');
+  const lightboxClose = document.getElementById('lightboxClose');
+  const lightboxPrev = document.getElementById('lightboxPrev');
+  const lightboxNext = document.getElementById('lightboxNext');
+
+  let activeGallery = null;
+  let activeImgs = [];
+  let activeCaptionEl = null;
+  let activeFallbackCaption = '';
+  let activeIdx = 0;
+
+  function getCaption(img, fallback) {
+    return (img && img.getAttribute('data-caption')) || fallback || (img && img.getAttribute('alt')) || '';
+  }
+
+  function applyMainCaption() {
+    if (activeCaptionEl && activeImgs[activeIdx]) {
+      activeCaptionEl.textContent = getCaption(activeImgs[activeIdx], activeFallbackCaption);
+    }
+  }
+
+  function updateLightbox() {
+    const img = activeImgs[activeIdx];
+    if (!img) return;
+    lightboxImg.src = img.currentSrc || img.src;
+    lightboxImg.alt = img.alt || '';
+    lightboxCaption.textContent = getCaption(img, activeFallbackCaption);
+    lightboxCount.textContent = (activeIdx + 1) + ' / ' + activeImgs.length;
+  }
+
+  function openLightbox(gallery, idx) {
+    activeGallery = gallery;
+    const track = gallery.querySelector('.bee-gallery-track');
+    activeImgs = Array.from(track.querySelectorAll('img'));
+    const wrapEl = gallery.closest('.bee-photo-wrap') || document;
+    activeCaptionEl = wrapEl.querySelector('.bee-photo-caption') || document.querySelector('.bee-photo-caption');
+    activeFallbackCaption = activeCaptionEl ? activeCaptionEl.textContent.trim() : '';
+    activeIdx = Math.max(0, Math.min(activeImgs.length - 1, idx));
+    updateLightbox();
+    lightbox.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeLightbox() {
+    lightbox.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  function stepLightbox(delta) {
+    if (!activeImgs.length) return;
+    activeIdx = (activeIdx + delta + activeImgs.length) % activeImgs.length;
+    updateLightbox();
+    if (activeGallery) {
+      const track = activeGallery.querySelector('.bee-gallery-track');
+      if (track) {
+        track.style.transform = 'translateX(-' + (activeIdx * 100) + '%)';
+        const count = activeGallery.querySelector('.bee-gallery-count');
+        if (count) count.textContent = (activeIdx + 1) + ' / ' + activeImgs.length;
+      }
+      applyMainCaption();
+    }
+  }
+
+  document.querySelectorAll('.bee-gallery').forEach(function (gallery) {
+    if (gallery.dataset.galleryInit === '1') return;
+    gallery.dataset.galleryInit = '1';
+
+    const track = gallery.querySelector('.bee-gallery-track');
+    if (!track) return;
+    const imgs = Array.from(track.querySelectorAll('img'));
+    let idx = 0;
+
+    const wrapEl = gallery.closest('.bee-photo-wrap') || document;
+    const captionEl = wrapEl.querySelector('.bee-photo-caption') || document.querySelector('.bee-photo-caption');
+    const fallbackCaption = captionEl ? captionEl.textContent.trim() : '';
+
+    function applyCaption() {
+      if (captionEl && imgs[idx]) captionEl.textContent = getCaption(imgs[idx], fallbackCaption);
+    }
+
+    if (imgs.length <= 1) {
+      gallery.classList.remove('multi');
+      applyCaption();
+    } else {
+      gallery.classList.add('multi');
+      const prev = gallery.querySelector('.gallery-prev');
+      const next = gallery.querySelector('.gallery-next');
+      const count = gallery.querySelector('.bee-gallery-count');
+
+      function update() {
+        track.style.transform = 'translateX(-' + (idx * 100) + '%)';
+        if (count) count.textContent = (idx + 1) + ' / ' + imgs.length;
+        applyCaption();
+      }
+
+      if (prev) prev.addEventListener('click', () => { idx = (idx - 1 + imgs.length) % imgs.length; update(); });
+      if (next) next.addEventListener('click', () => { idx = (idx + 1) % imgs.length; update(); });
+      update();
+    }
+
+    imgs.forEach((img, i) => {
+      img.style.cursor = 'zoom-in';
+      img.addEventListener('click', () => openLightbox(gallery, i));
+    });
+
+    const fsBtn = gallery.querySelector('.gallery-fullscreen-btn');
+    if (fsBtn) {
+      fsBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        openLightbox(gallery, idx);
+      });
+    }
+  });
+
+  if (lightbox) {
+    lightboxClose.addEventListener('click', closeLightbox);
+    lightboxPrev.addEventListener('click', () => stepLightbox(-1));
+    lightboxNext.addEventListener('click', () => stepLightbox(1));
+    lightbox.addEventListener('click', (e) => {
+      if (e.target === lightbox) closeLightbox();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (!lightbox.classList.contains('open')) return;
+      if (e.key === 'Escape') closeLightbox();
+      if (e.key === 'ArrowLeft') stepLightbox(-1);
+      if (e.key === 'ArrowRight') stepLightbox(1);
+    });
+  }
+})();`;
+
     if(!doc.getElementById('bee-gallery-style')){
       const st = doc.createElement('style');
       st.id = 'bee-gallery-style';
-      st.textContent = `
-        .bee-gallery{position:relative;overflow:hidden;border-radius:12px;}
-        .bee-gallery-track{display:flex;direction:ltr;transition:transform .35s cubic-bezier(.22,.61,.36,1);}
-        .bee-gallery-track .honey-photo{flex:0 0 100%;width:100%;max-height:310px;object-fit:cover;border-radius:12px;border:1px solid var(--line-strong);display:block;background:#fff;margin:0;}
-        .gallery-arrow{display:none;position:absolute;top:50%;transform:translateY(-50%);width:34px;height:34px;border-radius:50%;border:1px solid var(--line-strong);background:rgba(255,255,255,.92);color:var(--ink);font-size:1.25rem;font-weight:700;line-height:1;align-items:center;justify-content:center;cursor:pointer;z-index:3;padding:0;box-shadow:0 4px 10px rgba(0,0,0,.12);}
-        .bee-gallery.multi .gallery-arrow{display:inline-flex;}
-        .gallery-prev{right:8px;}
-        .gallery-next{left:8px;}
-        .gallery-arrow:hover{border-color:var(--gold);background:var(--gold);color:#fff;}
-        .bee-gallery-count{display:none;position:absolute;bottom:10px;right:10px;background:rgba(31,26,20,.75);color:#fff;font-size:.72rem;font-weight:700;padding:2px 9px;border-radius:999px;direction:ltr;z-index:3;}
-        .bee-gallery.multi .bee-gallery-count{display:inline-block;}
-      `;
+      st.textContent = FULLSCREEN_CSS;
       doc.head.appendChild(st);
     }
 
-    if(!doc.getElementById('bee-gallery-script')){
-      const sc = doc.createElement('script');
+    doc.querySelectorAll('.bee-gallery').forEach(function(gallery){
+      if(!gallery.querySelector('.gallery-fullscreen-btn')){
+        const btn = doc.createElement('button');
+        btn.type = 'button';
+        btn.className = 'gallery-fullscreen-btn';
+        btn.id = 'beeFullscreenBtn';
+        btn.setAttribute('aria-label', 'عرض ملء الشاشة');
+        btn.title = 'عرض ملء الشاشة';
+        btn.textContent = '⛶';
+        const prev = gallery.querySelector('.gallery-prev');
+        if(prev) gallery.insertBefore(btn, prev);
+        else gallery.appendChild(btn);
+      }
+    });
+
+    if(!doc.getElementById('galleryLightbox')){
+      const wrap = doc.createElement('div');
+      wrap.innerHTML = LIGHTBOX_HTML;
+      if(wrap.firstElementChild) doc.body.appendChild(wrap.firstElementChild);
+    }
+
+    let sc = doc.getElementById('bee-gallery-script');
+    if(!sc){
+      sc = doc.createElement('script');
       sc.id = 'bee-gallery-script';
-      sc.textContent = `
-        (function(){
-          document.querySelectorAll('.bee-gallery').forEach(function(gallery){
-            var track = gallery.querySelector('.bee-gallery-track');
-            if(!track) return;
-            var imgs = Array.from(track.querySelectorAll('img'));
-            var idx = 0;
-            if(imgs.length <= 1){ gallery.classList.remove('multi'); return; }
-            gallery.classList.add('multi');
-            var prev = gallery.querySelector('.gallery-prev');
-            var next = gallery.querySelector('.gallery-next');
-            var count = gallery.querySelector('.bee-gallery-count');
-            function update(){
-              track.style.transform = 'translateX(-' + (idx * 100) + '%)';
-              if(count) count.textContent = (idx + 1) + ' / ' + imgs.length;
-            }
-            if(prev) prev.addEventListener('click', function(){ idx = (idx - 1 + imgs.length) % imgs.length; update(); });
-            if(next) next.addEventListener('click', function(){ idx = (idx + 1) % imgs.length; update(); });
-            update();
-          });
-        })();
-      `;
       doc.body.appendChild(sc);
     }
+    sc.textContent = FULLSCREEN_JS;
   }
 
   // ---------- Build updated HTML ----------
@@ -744,11 +1054,9 @@ select:focus,input:focus,textarea:focus{border-color:var(--gold);}
 
     normalizeSpecs();
 
-    // Sync hive number from ID
     const idDigits = (state.idText.match(/(\d+)/) || [])[1] || state.num;
     state.hiveNum = idDigits;
 
-    // Update basic fields (ID stays unchanged)
     const idEl = doc.querySelector('#field-id');
     if(idEl) idEl.textContent = state.idText;
 
@@ -758,7 +1066,6 @@ select:focus,input:focus,textarea:focus{border-color:var(--gold);}
     const nameEl = doc.querySelector('#field-name');
     if(nameEl) nameEl.textContent = state.name;
 
-    // Update description block consistently (eyebrow stays "وصف الخلية")
     const oldDesc = doc.querySelector('#field-description');
     if(oldDesc){
       const newDesc = doc.createElement('div');
@@ -774,7 +1081,6 @@ select:focus,input:focus,textarea:focus{border-color:var(--gold);}
       oldDesc.replaceWith(newDesc);
     }
 
-    // Update spec boxes — always the 12 fixed titles
     let specGrid = doc.querySelector('.bee-showcase .spec-grid');
     if(!specGrid){
       specGrid = doc.querySelector('.product-card .spec-grid');
@@ -797,34 +1103,36 @@ select:focus,input:focus,textarea:focus{border-color:var(--gold);}
       }).join('\n        ');
     }
 
-    // Replace gallery
     const photoWrap = doc.querySelector('.bee-photo-wrap');
     if(photoWrap){
       const imgsHtml = state.images.map(img => {
         const src = (useDataUrls && img.previewSrc) ? img.previewSrc : img.src;
-        return `<img src="${escapeAttr(src)}" alt="${escapeAttr(img.alt || '')}" class="honey-photo" onerror="this.style.display='none'">`;
+        const cap = img.caption || '';
+        const altText = cap || img.alt || '';
+        return `<img src="${escapeAttr(src)}" alt="${escapeAttr(altText)}" data-caption="${escapeAttr(cap)}" class="honey-photo" onerror="this.style.display='none'">`;
       }).join('\n            ');
+
+      const firstCaption = (state.images[0] && state.images[0].caption) ? state.images[0].caption : '';
 
       photoWrap.innerHTML = `
         <div class="bee-gallery" id="beeGallery">
           <div class="bee-gallery-track" id="beeGalleryTrack">
             ${imgsHtml}
           </div>
+          <button type="button" class="gallery-fullscreen-btn" id="beeFullscreenBtn" aria-label="عرض ملء الشاشة" title="عرض ملء الشاشة">⛶</button>
           <button type="button" class="gallery-arrow gallery-prev" id="beePrev" aria-label="الصورة السابقة" title="السابق">‹</button>
           <button type="button" class="gallery-arrow gallery-next" id="beeNext" aria-label="الصورة التالية" title="التالي">›</button>
           <span class="bee-gallery-count"></span>
         </div>
-        <div class="bee-photo-caption">${escapeHtml(state.beeCaption || '')}</div>
+        <div class="bee-photo-caption">${escapeHtml(firstCaption)}</div>
       `;
     }
 
-    // Update static QR text if exists
     const qrText = doc.querySelector('.static-qr-box div');
     if(qrText){
       qrText.textContent = `${state.idText} · https://goldenwaxhoney.github.io/Golden-Wax-Honey/honey-${state.num}/honey-${state.num}.html`;
     }
 
-    // Update schedule pages
     const track = doc.getElementById('sliderTrack');
     if(!track) throw new Error('لم يتم العثور على #sliderTrack');
     const templatePage = track.querySelector('.schedule-page');
@@ -903,6 +1211,9 @@ select:focus,input:focus,textarea:focus{border-color:var(--gold);}
       if(!res.ok) throw new Error('HTTP ' + res.status + ' — الملف غير موجود');
       const raw = await res.text();
       extractState(raw, num);
+
+      // Remove images that don't actually exist on disk / GitHub
+      await filterExistingImages(num);
 
       $('#editor').hidden = false;
       $('#savebar').hidden = false;
@@ -1083,14 +1394,12 @@ select:focus,input:focus,textarea:focus{border-color:var(--gold);}
     $('#metaLast').addEventListener('input', e => state.meta.last = e.target.value);
     $('#metaQueenDate').addEventListener('input', e => state.meta.queenDate = e.target.value);
     $('#metaQueenColor').addEventListener('input', e => state.meta.queenColor = e.target.value);
-    $('#beeCaption').addEventListener('input', e => state.beeCaption = e.target.value);
 
     $('#autoNumber').addEventListener('change', e => {
       state.autoNumber = e.target.checked;
       applyAutoNumberUI();
     });
 
-    // Spec boxes — values only (titles fixed)
     $('#specWrap').addEventListener('input', e => {
       const inp = e.target.closest('input[data-spec-field="dd"]');
       if(!inp) return;
@@ -1099,7 +1408,6 @@ select:focus,input:focus,textarea:focus{border-color:var(--gold);}
       state.specs[idx].dd = inp.value;
     });
 
-    // Images
     $('#addImagesBtn').addEventListener('click', () => $('#imageFileInput').click());
     $('#imageFileInput').addEventListener('change', e => {
       const files = Array.from(e.target.files || []);
@@ -1112,12 +1420,14 @@ select:focus,input:focus,textarea:focus{border-color:var(--gold);}
           const dataUrl = reader.result;
           const ext = extFromFile(file, dataUrl);
           const baseName = `gallery-${state.num}-${Date.now()}-${state.images.length + idx}.${ext}`;
+          const fallbackCap = (state.images[0] && state.images[0].caption) ? state.images[0].caption : '';
           state.images.push({
             src: baseName,
             previewSrc: dataUrl,
             file,
             needsUpload: true,
-            alt: (file.name || '').replace(/\.[^.]+$/, '')
+            alt: fallbackCap || (file.name || '').replace(/\.[^.]+$/, ''),
+            caption: fallbackCap
           });
           pending--;
           if(pending === 0){
@@ -1131,10 +1441,11 @@ select:focus,input:focus,textarea:focus{border-color:var(--gold);}
     });
 
     $('#imagesWrap').addEventListener('input', e => {
-      const inp = e.target.closest('input[data-img-field]');
+      const inp = e.target.closest('input[data-img-field="caption"]');
       if(!inp) return;
       const idx = Number(inp.dataset.i);
       if(!Number.isFinite(idx) || !state.images[idx]) return;
+      state.images[idx].caption = inp.value;
       state.images[idx].alt = inp.value;
     });
 
@@ -1157,7 +1468,6 @@ select:focus,input:focus,textarea:focus{border-color:var(--gold);}
       }
     });
 
-    // Schedule pages
     $('#addPageBtn').addEventListener('click', () => {
       state.pages.push({ rows: defaultRows() });
       renderPages();
@@ -1242,6 +1552,40 @@ select:focus,input:focus,textarea:focus{border-color:var(--gold);}
     if(savedToken) setTokenStatus('التوكن محفوظ في هذه الجلسة', 'ok');
 
     bindEvents();
+
+    (function(){
+      const adminLightbox = document.getElementById('adminLightbox');
+      const adminLightboxImg = document.getElementById('adminLightboxImg');
+      const adminLightboxCap = document.getElementById('adminLightboxCap');
+      const adminLightboxClose = document.getElementById('adminLightboxClose');
+      if(!adminLightbox) return;
+
+      const imagesWrap = document.getElementById('imagesWrap');
+      if(imagesWrap){
+        imagesWrap.addEventListener('click', function(e){
+          const imgEl = e.target.closest('.image-item img');
+          if(!imgEl) return;
+          const item = imgEl.closest('.image-item');
+          const idx = Number(item.dataset.i);
+          const imgData = state.images[idx];
+          if(!imgData) return;
+          adminLightboxImg.src = getPreviewUrl(imgData);
+          adminLightboxImg.alt = imgData.alt || '';
+          adminLightboxCap.textContent = imgData.caption || imgData.alt || '';
+          adminLightbox.classList.add('open');
+        });
+      }
+
+      if(adminLightboxClose){
+        adminLightboxClose.addEventListener('click', function(){ adminLightbox.classList.remove('open'); });
+      }
+      adminLightbox.addEventListener('click', function(e){
+        if(e.target === adminLightbox) adminLightbox.classList.remove('open');
+      });
+      document.addEventListener('keydown', function(e){
+        if(e.key === 'Escape') adminLightbox.classList.remove('open');
+      });
+    })();
 
     const params = new URLSearchParams(location.search);
     let initial = (params.get('honey') || '001').replace(/\D/g, '').slice(-3);
