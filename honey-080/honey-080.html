@@ -668,6 +668,137 @@ h1{
   }
 }
 
+
+/* ===== FULL SCREEN GALLERY ===== */
+.bee-gallery-track .honey-photo{
+  flex:0 0 100%;
+  width:100%;
+  height:clamp(360px, 70vh, 780px);
+  max-height:80vh;
+  object-fit:contain;
+  object-position:center;
+  border-radius:12px;
+  border:1px solid var(--line-strong);
+  display:block;
+  background:#fff;
+  margin:0;
+  cursor:zoom-in;
+}
+@media(max-width:640px){
+  .bee-gallery-track .honey-photo{height:300px;}
+}
+.gallery-fullscreen-btn{
+  position:absolute;
+  top:12px;
+  left:12px;
+  z-index:6;
+  width:40px;
+  height:40px;
+  border-radius:10px;
+  border:1px solid var(--line-strong);
+  background:rgba(255,255,255,.95);
+  color:var(--ink);
+  font-size:1.2rem;
+  font-weight:800;
+  line-height:1;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  cursor:pointer;
+  box-shadow:0 4px 12px rgba(0,0,0,.18);
+  padding:0;
+}
+.gallery-fullscreen-btn:hover{
+  background:var(--gold);
+  border-color:var(--gold);
+  color:#fff;
+}
+.gallery-lightbox{
+  position:fixed;
+  inset:0;
+  z-index:9999;
+  background:rgba(15,12,8,.96);
+  display:none;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  padding:24px;
+  direction:rtl;
+}
+.gallery-lightbox.open{display:flex;}
+.gallery-lightbox img{
+  max-width:94vw;
+  max-height:78vh;
+  object-fit:contain;
+  border-radius:12px;
+  background:#111;
+  box-shadow:0 20px 60px rgba(0,0,0,.65);
+}
+.gallery-lightbox-caption{
+  margin-top:14px;
+  color:#fff;
+  font-family:'Cairo',sans-serif;
+  font-size:1.02rem;
+  font-weight:600;
+  text-align:center;
+  max-width:90vw;
+  line-height:1.7;
+}
+.gallery-lightbox-close{
+  position:absolute;
+  top:16px;
+  left:16px;
+  width:44px;
+  height:44px;
+  border-radius:50%;
+  border:1px solid rgba(255,255,255,.32);
+  background:rgba(0,0,0,.55);
+  color:#fff;
+  font-size:1.5rem;
+  line-height:1;
+  cursor:pointer;
+  z-index:5;
+}
+.gallery-lightbox-close:hover{background:var(--gold);border-color:var(--gold);}
+.gallery-lightbox-prev,
+.gallery-lightbox-next{
+  position:absolute;
+  top:50%;
+  transform:translateY(-50%);
+  width:46px;
+  height:46px;
+  border-radius:50%;
+  border:1px solid rgba(255,255,255,.35);
+  background:rgba(0,0,0,.55);
+  color:#fff;
+  font-size:1.5rem;
+  font-weight:700;
+  line-height:1;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  cursor:pointer;
+  z-index:5;
+  padding:0;
+}
+.gallery-lightbox-prev{right:16px;}
+.gallery-lightbox-next{left:16px;}
+.gallery-lightbox-prev:hover,
+.gallery-lightbox-next:hover{background:var(--gold);border-color:var(--gold);}
+.gallery-lightbox-count{
+  position:absolute;
+  bottom:16px;
+  left:50%;
+  transform:translateX(-50%);
+  background:rgba(0,0,0,.6);
+  color:#fff;
+  font-size:.82rem;
+  font-weight:700;
+  padding:4px 14px;
+  border-radius:999px;
+  direction:ltr;
+}
+
 </style>
 </head>
 <body>
@@ -843,7 +974,6 @@ h1{
 </main>
 
 <footer class="site-footer">عسل الشمع الذهبي — عسل الريحان (GWH-080)</footer>
-
 <!-- FULLSCREEN LIGHTBOX -->
 <div class="gallery-lightbox" id="galleryLightbox" role="dialog" aria-modal="true" aria-label="عرض الصورة ملء الشاشة">
   <button type="button" class="gallery-lightbox-close" id="lightboxClose" aria-label="إغلاق">✕</button>
@@ -853,7 +983,6 @@ h1{
   <div class="gallery-lightbox-caption" id="lightboxCaption"></div>
   <div class="gallery-lightbox-count" id="lightboxCount"></div>
 </div>
-
 
 
 <script>
@@ -1073,8 +1202,6 @@ h1{
   goTo(0);
 })();
 
-</script><div class="gallery-lightbox-count" id="lightboxCount"></div>
-</div>
-
+</script>
 </body>
 </html>
