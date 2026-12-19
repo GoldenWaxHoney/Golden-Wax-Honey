@@ -798,19 +798,7 @@ h1{
   direction:ltr;
 }
 
-</style>
-<style id="bee-gallery-style">
-        .bee-gallery{position:relative;overflow:hidden;border-radius:12px;}
-        .bee-gallery-track{display:flex;direction:ltr;transition:transform .35s cubic-bezier(.22,.61,.36,1);}
-        .bee-gallery-track .honey-photo{flex:0 0 100%;width:100%;max-height:310px;object-fit:cover;border-radius:12px;border:1px solid var(--line-strong);display:block;background:#fff;margin:0;}
-        .gallery-arrow{display:none;position:absolute;top:50%;transform:translateY(-50%);width:34px;height:34px;border-radius:50%;border:1px solid var(--line-strong);background:rgba(255,255,255,.92);color:var(--ink);font-size:1.25rem;font-weight:700;line-height:1;align-items:center;justify-content:center;cursor:pointer;z-index:3;padding:0;box-shadow:0 4px 10px rgba(0,0,0,.12);}
-        .bee-gallery.multi .gallery-arrow{display:inline-flex;}
-        .gallery-prev{right:8px;}
-        .gallery-next{left:8px;}
-        .gallery-arrow:hover{border-color:var(--gold);background:var(--gold);color:#fff;}
-        .bee-gallery-count{display:none;position:absolute;bottom:10px;right:10px;background:rgba(31,26,20,.75);color:#fff;font-size:.72rem;font-weight:700;padding:2px 9px;border-radius:999px;direction:ltr;z-index:3;}
-        .bee-gallery.multi .bee-gallery-count{display:inline-block;}
-      </style></head>
+</style></head>
 <body>
 
 <header class="navbar">
@@ -983,6 +971,18 @@ h1{
 
 <footer class="site-footer">عسل الشمع الذهبي — عسل الأكاسيا (GWH-001)</footer>
 
+<!-- FULLSCREEN LIGHTBOX -->
+<div class="gallery-lightbox" id="galleryLightbox" role="dialog" aria-modal="true" aria-label="عرض الصورة ملء الشاشة">
+  <button type="button" class="gallery-lightbox-close" id="lightboxClose" aria-label="إغلاق">✕</button>
+  <button type="button" class="gallery-lightbox-prev" id="lightboxPrev" aria-label="السابق">‹</button>
+  <button type="button" class="gallery-lightbox-next" id="lightboxNext" aria-label="التالي">›</button>
+  <img id="lightboxImg" src="" alt="">
+  <div class="gallery-lightbox-caption" id="lightboxCaption"></div>
+  <div class="gallery-lightbox-count" id="lightboxCount"></div>
+</div>
+
+
+
 <script>
 // Keep hive number 001
 (function () {
@@ -996,15 +996,27 @@ h1{
   }
 })();
 
-// Multi-image gallery + fullscreen lightbox (per-image caption)
+// Multi-image gallery + fullscreen lightbox (works for 1 or multiple images)
 (function () {
-  const lightbox = document.getElementById('galleryLightbox');
-  const lightboxImg = document.getElementById('lightboxImg');
-  const lightboxCaption = document.getElementById('lightboxCaption');
-  const lightboxCount = document.getElementById('lightboxCount');
-  const lightboxClose = document.getElementById('lightboxClose');
-  const lightboxPrev = document.getElementById('lightboxPrev');
-  const lightboxNext = document.getElementById('lightboxNext');
+  function ensureLightbox() {
+    let lb = document.getElementById('galleryLightbox');
+    if (lb) return lb;
+    lb = document.createElement('div');
+    lb.className = 'gallery-lightbox';
+    lb.id = 'galleryLightbox';
+    lb.setAttribute('role', 'dialog');
+    lb.setAttribute('aria-modal', 'true');
+    lb.innerHTML = `
+      <button type="button" class="gallery-lightbox-close" id="lightboxClose" aria-label="إغلاق">✕</button>
+      <button type="button" class="gallery-lightbox-prev" id="lightboxPrev" aria-label="السابق">‹</button>
+      <button type="button" class="gallery-lightbox-next" id="lightboxNext" aria-label="التالي">›</button>
+      <img id="lightboxImg" src="" alt="">
+      <div class="gallery-lightbox-caption" id="lightboxCaption"></div>
+      <div class="gallery-lightbox-count" id="lightboxCount"></div>
+    `;
+    document.body.appendChild(lb);
+    return lb;
+  }
 
   let activeGallery = null;
   let activeImgs = [];
@@ -1023,15 +1035,20 @@ h1{
   }
 
   function updateLightbox() {
+    const lb = ensureLightbox();
     const img = activeImgs[activeIdx];
     if (!img) return;
-    lightboxImg.src = img.currentSrc || img.src;
-    lightboxImg.alt = img.alt || '';
-    lightboxCaption.textContent = getCaption(img, activeFallbackCaption);
-    lightboxCount.textContent = (activeIdx + 1) + ' / ' + activeImgs.length;
+    const lbImg = lb.querySelector('#lightboxImg');
+    const lbCap = lb.querySelector('#lightboxCaption');
+    const lbCount = lb.querySelector('#lightboxCount');
+    lbImg.src = img.currentSrc || img.src;
+    lbImg.alt = img.alt || '';
+    lbCap.textContent = getCaption(img, activeFallbackCaption);
+    lbCount.textContent = activeImgs.length > 1 ? ((activeIdx + 1) + ' / ' + activeImgs.length) : '';
   }
 
   function openLightbox(gallery, idx) {
+    const lb = ensureLightbox();
     activeGallery = gallery;
     const track = gallery.querySelector('.bee-gallery-track');
     activeImgs = Array.from(track.querySelectorAll('img'));
@@ -1040,12 +1057,13 @@ h1{
     activeFallbackCaption = activeCaptionEl ? activeCaptionEl.textContent.trim() : '';
     activeIdx = Math.max(0, Math.min(activeImgs.length - 1, idx));
     updateLightbox();
-    lightbox.classList.add('open');
+    lb.classList.add('open');
     document.body.style.overflow = 'hidden';
   }
 
   function closeLightbox() {
-    lightbox.classList.remove('open');
+    const lb = document.getElementById('galleryLightbox');
+    if (lb) lb.classList.remove('open');
     document.body.style.overflow = '';
   }
 
@@ -1063,6 +1081,26 @@ h1{
       applyMainCaption();
     }
   }
+
+  document.addEventListener('click', function(e) {
+    const lb = document.getElementById('galleryLightbox');
+    if (!lb || !lb.classList.contains('open')) return;
+    if (e.target === lb || e.target.id === 'lightboxClose' || e.target.closest('#lightboxClose')) {
+      closeLightbox();
+    } else if (e.target.id === 'lightboxPrev' || e.target.closest('#lightboxPrev')) {
+      stepLightbox(-1);
+    } else if (e.target.id === 'lightboxNext' || e.target.closest('#lightboxNext')) {
+      stepLightbox(1);
+    }
+  });
+
+  document.addEventListener('keydown', function(e) {
+    const lb = document.getElementById('galleryLightbox');
+    if (!lb || !lb.classList.contains('open')) return;
+    if (e.key === 'Escape') closeLightbox();
+    if (e.key === 'ArrowLeft') stepLightbox(-1);
+    if (e.key === 'ArrowRight') stepLightbox(1);
+  });
 
   document.querySelectorAll('.bee-gallery').forEach(function (gallery) {
     if (gallery.dataset.galleryInit === '1') return;
@@ -1096,11 +1134,12 @@ h1{
         applyCaption();
       }
 
-      if (prev) prev.addEventListener('click', () => { idx = (idx - 1 + imgs.length) % imgs.length; update(); });
-      if (next) next.addEventListener('click', () => { idx = (idx + 1) % imgs.length; update(); });
+      if (prev) prev.addEventListener('click', (ev) => { ev.preventDefault(); ev.stopPropagation(); idx = (idx - 1 + imgs.length) % imgs.length; update(); });
+      if (next) next.addEventListener('click', (ev) => { ev.preventDefault(); ev.stopPropagation(); idx = (idx + 1) % imgs.length; update(); });
       update();
     }
 
+    // Always bind image click + fullscreen button, even when only 1 image
     imgs.forEach((img, i) => {
       img.style.cursor = 'zoom-in';
       img.addEventListener('click', () => openLightbox(gallery, i));
@@ -1109,26 +1148,12 @@ h1{
     const fsBtn = gallery.querySelector('.gallery-fullscreen-btn');
     if (fsBtn) {
       fsBtn.addEventListener('click', (e) => {
+        e.preventDefault();
         e.stopPropagation();
         openLightbox(gallery, idx);
       });
     }
   });
-
-  if (lightbox) {
-    lightboxClose.addEventListener('click', closeLightbox);
-    lightboxPrev.addEventListener('click', () => stepLightbox(-1));
-    lightboxNext.addEventListener('click', () => stepLightbox(1));
-    lightbox.addEventListener('click', (e) => {
-      if (e.target === lightbox) closeLightbox();
-    });
-    document.addEventListener('keydown', (e) => {
-      if (!lightbox.classList.contains('open')) return;
-      if (e.key === 'Escape') closeLightbox();
-      if (e.key === 'ArrowLeft') stepLightbox(-1);
-      if (e.key === 'ArrowRight') stepLightbox(1);
-    });
-  }
 })();
 
 // Arrow slider logic (works with 1 or multiple pages)
@@ -1173,157 +1198,7 @@ h1{
 
   goTo(0);
 })();
-</script>
-
-
-<script id="bee-gallery-script">// Multi-image gallery + fullscreen lightbox (per-image caption)
-(function () {
-  const lightbox = document.getElementById('galleryLightbox');
-  const lightboxImg = document.getElementById('lightboxImg');
-  const lightboxCaption = document.getElementById('lightboxCaption');
-  const lightboxCount = document.getElementById('lightboxCount');
-  const lightboxClose = document.getElementById('lightboxClose');
-  const lightboxPrev = document.getElementById('lightboxPrev');
-  const lightboxNext = document.getElementById('lightboxNext');
-
-  let activeGallery = null;
-  let activeImgs = [];
-  let activeCaptionEl = null;
-  let activeFallbackCaption = '';
-  let activeIdx = 0;
-
-  function getCaption(img, fallback) {
-    return (img && img.getAttribute('data-caption')) || fallback || (img && img.getAttribute('alt')) || '';
-  }
-
-  function applyMainCaption() {
-    if (activeCaptionEl && activeImgs[activeIdx]) {
-      activeCaptionEl.textContent = getCaption(activeImgs[activeIdx], activeFallbackCaption);
-    }
-  }
-
-  function updateLightbox() {
-    const img = activeImgs[activeIdx];
-    if (!img) return;
-    lightboxImg.src = img.currentSrc || img.src;
-    lightboxImg.alt = img.alt || '';
-    lightboxCaption.textContent = getCaption(img, activeFallbackCaption);
-    lightboxCount.textContent = (activeIdx + 1) + ' / ' + activeImgs.length;
-  }
-
-  function openLightbox(gallery, idx) {
-    activeGallery = gallery;
-    const track = gallery.querySelector('.bee-gallery-track');
-    activeImgs = Array.from(track.querySelectorAll('img'));
-    const wrapEl = gallery.closest('.bee-photo-wrap') || document;
-    activeCaptionEl = wrapEl.querySelector('.bee-photo-caption') || document.querySelector('.bee-photo-caption');
-    activeFallbackCaption = activeCaptionEl ? activeCaptionEl.textContent.trim() : '';
-    activeIdx = Math.max(0, Math.min(activeImgs.length - 1, idx));
-    updateLightbox();
-    lightbox.classList.add('open');
-    document.body.style.overflow = 'hidden';
-  }
-
-  function closeLightbox() {
-    lightbox.classList.remove('open');
-    document.body.style.overflow = '';
-  }
-
-  function stepLightbox(delta) {
-    if (!activeImgs.length) return;
-    activeIdx = (activeIdx + delta + activeImgs.length) % activeImgs.length;
-    updateLightbox();
-    if (activeGallery) {
-      const track = activeGallery.querySelector('.bee-gallery-track');
-      if (track) {
-        track.style.transform = 'translateX(-' + (activeIdx * 100) + '%)';
-        const count = activeGallery.querySelector('.bee-gallery-count');
-        if (count) count.textContent = (activeIdx + 1) + ' / ' + activeImgs.length;
-      }
-      applyMainCaption();
-    }
-  }
-
-  document.querySelectorAll('.bee-gallery').forEach(function (gallery) {
-    if (gallery.dataset.galleryInit === '1') return;
-    gallery.dataset.galleryInit = '1';
-
-    const track = gallery.querySelector('.bee-gallery-track');
-    if (!track) return;
-    const imgs = Array.from(track.querySelectorAll('img'));
-    let idx = 0;
-
-    const wrapEl = gallery.closest('.bee-photo-wrap') || document;
-    const captionEl = wrapEl.querySelector('.bee-photo-caption') || document.querySelector('.bee-photo-caption');
-    const fallbackCaption = captionEl ? captionEl.textContent.trim() : '';
-
-    function applyCaption() {
-      if (captionEl && imgs[idx]) captionEl.textContent = getCaption(imgs[idx], fallbackCaption);
-    }
-
-    if (imgs.length <= 1) {
-      gallery.classList.remove('multi');
-      applyCaption();
-    } else {
-      gallery.classList.add('multi');
-      const prev = gallery.querySelector('.gallery-prev');
-      const next = gallery.querySelector('.gallery-next');
-      const count = gallery.querySelector('.bee-gallery-count');
-
-      function update() {
-        track.style.transform = 'translateX(-' + (idx * 100) + '%)';
-        if (count) count.textContent = (idx + 1) + ' / ' + imgs.length;
-        applyCaption();
-      }
-
-      if (prev) prev.addEventListener('click', () => { idx = (idx - 1 + imgs.length) % imgs.length; update(); });
-      if (next) next.addEventListener('click', () => { idx = (idx + 1) % imgs.length; update(); });
-      update();
-    }
-
-    imgs.forEach((img, i) => {
-      img.style.cursor = 'zoom-in';
-      img.addEventListener('click', () => openLightbox(gallery, i));
-    });
-
-    const fsBtn = gallery.querySelector('.gallery-fullscreen-btn');
-    if (fsBtn) {
-      fsBtn.addEventListener('click', (e) => {
-        e.stopPropagation();
-        openLightbox(gallery, idx);
-      });
-    }
-  });
-
-  if (lightbox) {
-    lightboxClose.addEventListener('click', closeLightbox);
-    lightboxPrev.addEventListener('click', () => stepLightbox(-1));
-    lightboxNext.addEventListener('click', () => stepLightbox(1));
-    lightbox.addEventListener('click', (e) => {
-      if (e.target === lightbox) closeLightbox();
-    });
-    document.addEventListener('keydown', (e) => {
-      if (!lightbox.classList.contains('open')) return;
-      if (e.key === 'Escape') closeLightbox();
-      if (e.key === 'ArrowLeft') stepLightbox(-1);
-      if (e.key === 'ArrowRight') stepLightbox(1);
-    });
-  }
-})();</script><script id="single-page-fix">(function(){
-        var total = document.querySelectorAll('.schedule-page').length;
-        var c = document.querySelector('.slider-controls');
-        var p = document.getElementById('pageCounter');
-        if(p) p.textContent = '1 / ' + total;
-        if(c && total <= 1) c.style.display = 'none';
-      })();</script>
-<!-- FULLSCREEN LIGHTBOX -->
-<div class="gallery-lightbox" id="galleryLightbox" role="dialog" aria-modal="true" aria-label="عرض الصورة ملء الشاشة">
-  <button type="button" class="gallery-lightbox-close" id="lightboxClose" aria-label="إغلاق">✕</button>
-  <button type="button" class="gallery-lightbox-prev" id="lightboxPrev" aria-label="السابق">‹</button>
-  <button type="button" class="gallery-lightbox-next" id="lightboxNext" aria-label="التالي">›</button>
-  <img id="lightboxImg" src="" alt="">
-  <div class="gallery-lightbox-caption" id="lightboxCaption"></div>
-  <div class="gallery-lightbox-count" id="lightboxCount"></div>
+</script><div class="gallery-lightbox-count" id="lightboxCount"></div>
 </div>
 
 </body></html>
