@@ -260,12 +260,12 @@ select:focus,input:focus,textarea:focus{border-color:var(--gold);}
     <div class="card">
       <h2>بيانات المنتج الأساسية</h2>
       <div class="grid2">
-        
+
         <div class="field" style="grid-column:1 / -1;">
           <label for="fieldNameInput">اسم العسل / العنوان الرئيسي</label>
           <input type="text" id="fieldNameInput" placeholder="عسل الأكاسيا — ملكة نحل كرنيولي">
         </div>
-
+        
         <div class="field">
           <label for="fieldOriginInput">المنشأ / الموقع</label>
           <input type="text" id="fieldOriginInput" placeholder="الإمارات العربية المتحدة">
@@ -274,14 +274,10 @@ select:focus,input:focus,textarea:focus{border-color:var(--gold);}
       </div>
     </div>
 
-    <!-- Description -->
+    <!-- Description (عنوان الوصف removed; synced automatically from product name) -->
     <div class="card">
       <h2>وصف الخلية</h2>
-      <div class="field">
-        <label for="descTitleInput">عنوان الوصف</label>
-        <input type="text" id="descTitleInput" placeholder="عسل جبلي فاخر">
-      </div>
-      <div class="field" style="margin-top:12px;">
+      <div class="field" style="margin-top:6px;">
         <label for="descLeadInput">نص الوصف الكامل</label>
         <textarea id="descLeadInput"></textarea>
       </div>
@@ -495,14 +491,14 @@ select:focus,input:focus,textarea:focus{border-color:var(--gold);}
     state.hiveNum = (doc.querySelector('.schedule-title .hive-num')?.textContent || idDigits).trim() || idDigits;
 
     const descBlock = doc.querySelector('#field-description');
+    const descLead = (descBlock?.querySelector('.desc-lead')?.textContent || '').replace(/\s+/g,' ').trim()
+      || (descBlock ? (descBlock.textContent || '').replace(/\s+/g,' ').trim() : '');
+
     state.desc = {
       eyebrow: 'وصف الخلية',
-      title: (descBlock?.querySelector('.desc-title')?.textContent || '').trim(),
-      lead: (descBlock?.querySelector('.desc-lead')?.textContent || '').replace(/\s+/g,' ').trim()
+      title: state.name, // synced automatically from product name
+      lead: descLead
     };
-    if(!state.desc.lead && descBlock){
-      state.desc.lead = (descBlock.textContent || '').replace(/\s+/g,' ').trim();
-    }
 
     let specBoxes = $$('.bee-showcase .spec-grid .spec-box', doc);
     if(!specBoxes.length){
@@ -593,7 +589,6 @@ select:focus,input:focus,textarea:focus{border-color:var(--gold);}
     $('#fieldOriginInput').value = state.originText;
     $('#fieldNameInput').value = state.name;
 
-    $('#descTitleInput').value = state.desc.title;
     $('#descLeadInput').value = state.desc.lead;
 
     $('#metaCurrent').value = state.meta.current;
@@ -658,7 +653,7 @@ select:focus,input:focus,textarea:focus{border-color:var(--gold);}
     return `
       <tr data-p="${pi}" data-r="${ri}">
         <td><input class="inp num" data-field="count" value="${escapeAttr(row.count ?? '')}" ${auto ? 'readonly' : ''}></td>
-        <td><input class="inp" data-field="date" value="${escapeAttr(row.date || '')}" placeholder=" : 2025-04-15"></td>
+        <td><input class="inp" data-field="date" value="${escapeAttr(row.date || '')}" placeholder="مثال: 2025-04-15"></td>
         <td><input class="inp" data-field="frames" value="${escapeAttr(row.frames || '')}" placeholder="عدد الإطارات"></td>
         <td><input class="inp" data-field="cond" value="${escapeAttr(row.cond || '')}" placeholder="الحالة"></td>
         <td><input class="inp" data-field="sign" value="${escapeAttr(row.sign || '')}" placeholder="التوقيع"></td>
@@ -1013,12 +1008,13 @@ select:focus,input:focus,textarea:focus{border-color:var(--gold);}
   }
 })();`;
 
-    if(!doc.getElementById('bee-gallery-style')){
-      const st = doc.createElement('style');
+    let st = doc.getElementById('bee-gallery-style');
+    if(!st){
+      st = doc.createElement('style');
       st.id = 'bee-gallery-style';
-      st.textContent = FULLSCREEN_CSS;
       doc.head.appendChild(st);
     }
+    st.textContent = FULLSCREEN_CSS;
 
     doc.querySelectorAll('.bee-gallery').forEach(function(gallery){
       if(!gallery.querySelector('.gallery-fullscreen-btn')){
@@ -1069,6 +1065,9 @@ select:focus,input:focus,textarea:focus{border-color:var(--gold);}
     const nameEl = doc.querySelector('#field-name');
     if(nameEl) nameEl.textContent = state.name;
 
+    // Description title synced with product name
+    state.desc.title = state.name;
+
     const oldDesc = doc.querySelector('#field-description');
     if(oldDesc){
       const newDesc = doc.createElement('div');
@@ -1077,7 +1076,7 @@ select:focus,input:focus,textarea:focus{border-color:var(--gold);}
       newDesc.innerHTML = `
         <div class="desc-header">
           <span class="desc-eyebrow">وصف الخلية</span>
-          <h2 class="desc-title">${escapeHtml(state.desc.title || '')}</h2>
+          <h2 class="desc-title">${escapeHtml(state.name || '')}</h2>
         </div>
         <p class="desc-lead">${escapeHtml(state.desc.lead || '')}</p>
       `;
@@ -1215,7 +1214,6 @@ select:focus,input:focus,textarea:focus{border-color:var(--gold);}
       const raw = await res.text();
       extractState(raw, num);
 
-      // Remove images that don't actually exist on disk / GitHub
       await filterExistingImages(num);
 
       $('#editor').hidden = false;
@@ -1388,9 +1386,10 @@ select:focus,input:focus,textarea:focus{border-color:var(--gold);}
     $('#fieldOriginInput').addEventListener('input', e => state.originText = e.target.value);
     $('#fieldNameInput').addEventListener('input', e => {
       state.name = e.target.value;
+      state.desc.title = e.target.value; // keep description title synced
       $('#honeyTitle').textContent = state.name;
     });
-    $('#descTitleInput').addEventListener('input', e => state.desc.title = e.target.value);
+
     $('#descLeadInput').addEventListener('input', e => state.desc.lead = e.target.value);
 
     $('#metaCurrent').addEventListener('input', e => state.meta.current = e.target.value);
