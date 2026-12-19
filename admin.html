@@ -107,6 +107,37 @@ select:focus,input:focus{border-color:var(--gold);}
 }
 .mini:hover{border-color:var(--gold);background:var(--gold-soft);}
 .mini.danger{color:#b02a2a;}
+
+/* Image manager */
+.images-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(190px,1fr));
+  gap:12px;
+  margin-top:8px;
+}
+.image-item{
+  border:1px solid var(--line);
+  border-radius:12px;
+  background:#fffdf8;
+  padding:8px;
+  display:flex;
+  flex-direction:column;
+  gap:6px;
+}
+.image-item img{
+  width:100%;
+  height:130px;
+  object-fit:cover;
+  border-radius:8px;
+  border:1px solid var(--line);
+  background:#fff;
+}
+.image-meta{
+  display:flex;
+  flex-direction:column;
+  gap:6px;
+}
+
 .savebar{
   position:fixed;bottom:0;left:0;right:0;z-index:30;
   background:rgba(251,248,240,.97);
@@ -170,7 +201,6 @@ select:focus,input:focus{border-color:var(--gold);}
       <label for="honeySelect">رقم العسل:</label>
       <select id="honeySelect"></select>
       <button class="btn" id="loadBtn">تحميل</button>
-      
     </div>
   </section>
 
@@ -196,6 +226,24 @@ select:focus,input:focus{border-color:var(--gold);}
           <label>لون الملكة</label>
           <input type="text" id="metaQueenColor" placeholder="مثال: بني ذهبي / كهرماني">
         </div>
+      </div>
+    </div>
+
+    <!-- Images management -->
+    <div class="card" id="imagesCard">
+      <div class="row" style="margin-bottom:10px;">
+        <h2 style="margin:0;">صور الخلية (متعددة)</h2>
+        <div class="spacer" style="flex:1"></div>
+        <input type="file" id="imageFileInput" accept="image/*" multiple hidden>
+        <button class="btn small outline" id="addImagesBtn" type="button">+ إضافة صور من الجهاز</button>
+      </div>
+      <div class="muted" style="margin-bottom:8px;">
+        عند الحفظ في GitHub تُرفع الصور الجديدة تلقائياً إلى مجلد <code>honey-XXX/</code> ويتم تحديث الصفحة.
+      </div>
+      <div id="imagesWrap"></div>
+      <div class="field" style="margin-top:10px;">
+        <label for="beeCaption">نص تحت الصورة (Caption)</label>
+        <input type="text" id="beeCaption" placeholder="مثال: ملكة نحل العسل (Apis mellifera) — لون كهرماني ذهبي">
       </div>
     </div>
 
@@ -245,12 +293,6 @@ select:focus,input:focus{border-color:var(--gold);}
   }
   function escapeAttr(s){ return escapeHtml(s); }
 
-  function pageCountLabel(n){
-    if(n === 1) return 'صفحة واحدة';
-    if(n === 2) return 'صفحتان';
-    return n + ' صفحات';
-  }
-
   function base64EncodeUtf8(str){
     const bytes = new TextEncoder().encode(str);
     let binary = '';
@@ -261,12 +303,18 @@ select:focus,input:focus{border-color:var(--gold);}
     return btoa(binary);
   }
 
+  function defaultRows(){
+    return Array.from({ length: 12 }, () => ({ count:'', date:'', frames:'', cond:'', sign:'' }));
+  }
+
   const state = {
     num: '001',
     hiveNum: '001',
     idText: '',
     name: '',
     meta: { current:'', last:'', queenDate:'', queenColor:'' },
+    images: [],           // { src, previewSrc, file, needsUpload, alt }
+    beeCaption: '',
     pages: [],
     originalHtml: '',
     autoNumber: true
@@ -301,23 +349,37 @@ select:focus,input:focus{border-color:var(--gold);}
     state.name = (doc.querySelector('#field-name')?.textContent || '').trim();
     state.hiveNum = (doc.querySelector('.schedule-title .hive-num')?.textContent || num).trim() || num;
 
-    const pages = $$('.schedule-page', doc);
-    if(!pages.length) throw new Error('لم يتم العثور على صفحات سجل الفحص (.schedule-page)');
+    // Images
+    let imgs = $$('.bee-gallery-track img', doc);
+    if(!imgs.length){
+      imgs = $$('.bee-photo-wrap img', doc);
+    }
+    state.images = imgs.map(img => ({
+      src: img.getAttribute('src') || '',
+      previewSrc: img.getAttribute('src') || '',
+      file: null,
+      needsUpload: false,
+      alt: img.getAttribute('alt') || ''
+    }));
+    state.beeCaption = (doc.querySelector('.bee-photo-caption')?.textContent || '').trim();
 
-    // meta fields from first page
+    // Schedule pages
+    const pages = $$('.schedule-page', doc);
     const labels = ['الموقع الحالي','آخر موقع تم النقل منه','تاريخ تلقيح الملكة','لون الملكة'];
     const metaVals = ['','','',''];
-    const firstMetaDivs = $$('.schedule-meta > div', pages[0]);
-    firstMetaDivs.forEach((div, i) => {
-      if(i >= labels.length) return;
-      const labelEl = div.querySelector('.label');
-      let val = '';
-      Array.from(div.childNodes).forEach(node => {
-        if(node === labelEl) return;
-        val += (node.textContent || '');
+    if(pages.length){
+      const firstMetaDivs = $$('.schedule-meta > div', pages[0]);
+      firstMetaDivs.forEach((div, i) => {
+        if(i >= labels.length) return;
+        const labelEl = div.querySelector('.label');
+        let val = '';
+        Array.from(div.childNodes).forEach(node => {
+          if(node === labelEl) return;
+          val += (node.textContent || '');
+        });
+        metaVals[i] = val.replace(/\s+/g,' ').trim();
       });
-      metaVals[i] = val.replace(/\s+/g,' ').trim();
-    });
+    }
     state.meta = {
       current: metaVals[0] || '',
       last: metaVals[1] || '',
@@ -325,14 +387,17 @@ select:focus,input:focus{border-color:var(--gold);}
       queenColor: metaVals[3] || ''
     };
 
-    state.pages = pages.map(page => {
-      const rows = $$('tbody tr', page).map(tr => {
+    if(!pages.length){
+      state.pages = [{ rows: defaultRows() }];
+    } else {
+      const first = pages[0];
+      const rows = $$('tbody tr', first).map(tr => {
         const cells = $$('td.body-cell', tr);
         const v = [0,1,2,3,4].map(i => (cells[i]?.textContent || '').trim());
         return { count: v[0], date: v[1], frames: v[2], cond: v[3], sign: v[4] };
       });
-      return { rows };
-    });
+      state.pages = [{ rows: rows.length ? rows : defaultRows() }];
+    }
 
     state.originalHtml = raw;
   }
@@ -346,8 +411,34 @@ select:focus,input:focus{border-color:var(--gold);}
     $('#metaLast').value = state.meta.last;
     $('#metaQueenDate').value = state.meta.queenDate;
     $('#metaQueenColor').value = state.meta.queenColor;
+    $('#beeCaption').value = state.beeCaption;
 
+    renderImages();
     renderPages();
+  }
+
+  function renderImages(){
+    const wrap = $('#imagesWrap');
+    if(!state.images.length){
+      wrap.innerHTML = `<div class="muted">لا توجد صور حالياً. اضغط "إضافة صور من الجهاز".</div>`;
+      return;
+    }
+    wrap.innerHTML = `<div class="images-grid">
+      ${state.images.map((img, idx) => `
+        <div class="image-item" data-i="${idx}">
+          <img src="${escapeAttr(img.previewSrc || img.src)}" alt="${escapeAttr(img.alt)}">
+          <div class="image-meta">
+            <input class="inp" data-img-field="alt" data-i="${idx}" value="${escapeAttr(img.alt)}" placeholder="وصف الصورة">
+            <div class="muted" style="direction:ltr;word-break:break-all;font-size:.72rem;">${escapeHtml(img.src)}</div>
+            <div class="actions">
+              <button class="mini" data-action="img-up" data-i="${idx}" title="أعلى">↑</button>
+              <button class="mini" data-action="img-down" data-i="${idx}" title="أسفل">↓</button>
+              <button class="mini danger" data-action="img-del" data-i="${idx}" title="حذف الصورة">✕</button>
+            </div>
+          </div>
+        </div>
+      `).join('')}
+    </div>`;
   }
 
   function rowHtml(pi, ri, row){
@@ -421,16 +512,87 @@ select:focus,input:focus{border-color:var(--gold);}
     });
   }
 
+  // ---------- Inject gallery CSS & JS into doc if missing ----------
+  function ensureGalleryAssets(doc){
+    if(!doc.getElementById('bee-gallery-style')){
+      const st = doc.createElement('style');
+      st.id = 'bee-gallery-style';
+      st.textContent = `
+        .bee-gallery{position:relative;overflow:hidden;border-radius:12px;}
+        .bee-gallery-track{display:flex;direction:ltr;transition:transform .35s cubic-bezier(.22,.61,.36,1);}
+        .bee-gallery-track .honey-photo{flex:0 0 100%;width:100%;max-height:310px;object-fit:cover;border-radius:12px;border:1px solid var(--line-strong);display:block;background:#fff;margin:0;}
+        .gallery-arrow{display:none;position:absolute;top:50%;transform:translateY(-50%);width:34px;height:34px;border-radius:50%;border:1px solid var(--line-strong);background:rgba(255,255,255,.92);color:var(--ink);font-size:1.25rem;font-weight:700;line-height:1;align-items:center;justify-content:center;cursor:pointer;z-index:3;padding:0;box-shadow:0 4px 10px rgba(0,0,0,.12);}
+        .bee-gallery.multi .gallery-arrow{display:inline-flex;}
+        .gallery-prev{right:8px;}
+        .gallery-next{left:8px;}
+        .gallery-arrow:hover{border-color:var(--gold);background:var(--gold);color:#fff;}
+        .bee-gallery-count{display:none;position:absolute;bottom:10px;right:10px;background:rgba(31,26,20,.75);color:#fff;font-size:.72rem;font-weight:700;padding:2px 9px;border-radius:999px;direction:ltr;z-index:3;}
+        .bee-gallery.multi .bee-gallery-count{display:inline-block;}
+      `;
+      doc.head.appendChild(st);
+    }
+
+    if(!doc.getElementById('bee-gallery-script')){
+      const sc = doc.createElement('script');
+      sc.id = 'bee-gallery-script';
+      sc.textContent = `
+        (function(){
+          document.querySelectorAll('.bee-gallery').forEach(function(gallery){
+            var track = gallery.querySelector('.bee-gallery-track');
+            if(!track) return;
+            var imgs = Array.from(track.querySelectorAll('img'));
+            var idx = 0;
+            if(imgs.length <= 1){ gallery.classList.remove('multi'); return; }
+            gallery.classList.add('multi');
+            var prev = gallery.querySelector('.gallery-prev');
+            var next = gallery.querySelector('.gallery-next');
+            var count = gallery.querySelector('.bee-gallery-count');
+            function update(){
+              track.style.transform = 'translateX(-' + (idx * 100) + '%)';
+              if(count) count.textContent = (idx + 1) + ' / ' + imgs.length;
+            }
+            if(prev) prev.addEventListener('click', function(){ idx = (idx - 1 + imgs.length) % imgs.length; update(); });
+            if(next) next.addEventListener('click', function(){ idx = (idx + 1) % imgs.length; update(); });
+            update();
+          });
+        })();
+      `;
+      doc.body.appendChild(sc);
+    }
+  }
+
   // ---------- Build updated HTML ----------
-  function buildUpdatedHtml(){
+  function buildUpdatedHtml(options = {}){
+    const useDataUrls = !!options.useDataUrls;
     const doc = new DOMParser().parseFromString(state.originalHtml, 'text/html');
+
+    // Replace gallery
+    const photoWrap = doc.querySelector('.bee-photo-wrap');
+    if(photoWrap){
+      const imgsHtml = state.images.map(img => {
+        const src = (useDataUrls && img.previewSrc) ? img.previewSrc : img.src;
+        return `<img src="${escapeAttr(src)}" alt="${escapeAttr(img.alt || '')}" class="honey-photo" onerror="this.style.display='none'">`;
+      }).join('\n            ');
+
+      photoWrap.innerHTML = `
+        <div class="bee-gallery" id="beeGallery">
+          <div class="bee-gallery-track" id="beeGalleryTrack">
+            ${imgsHtml}
+          </div>
+          <button type="button" class="gallery-arrow gallery-prev" id="beePrev" aria-label="الصورة السابقة" title="السابق">‹</button>
+          <button type="button" class="gallery-arrow gallery-next" id="beeNext" aria-label="الصورة التالية" title="التالي">›</button>
+          <span class="bee-gallery-count"></span>
+        </div>
+        <div class="bee-photo-caption">${escapeHtml(state.beeCaption || '')}</div>
+      `;
+    }
+
+    // Update schedule pages
     const track = doc.getElementById('sliderTrack');
     if(!track) throw new Error('لم يتم العثور على #sliderTrack');
-
     const templatePage = track.querySelector('.schedule-page');
     if(!templatePage) throw new Error('لا توجد صفحة جدول لاستخدامها كقالب');
     const tpl = templatePage.cloneNode(true);
-
     track.innerHTML = '';
 
     const labels = ['الموقع الحالي','آخر موقع تم النقل منه','تاريخ تلقيح الملكة','لون الملكة'];
@@ -438,7 +600,6 @@ select:focus,input:focus{border-color:var(--gold);}
 
     state.pages.forEach((page, pi) => {
       const pageEl = tpl.cloneNode(true);
-
       $$('.hive-num', pageEl).forEach(el => { el.textContent = state.hiveNum; });
 
       const metaDivs = $$('.schedule-meta > div', pageEl);
@@ -466,10 +627,30 @@ select:focus,input:focus{border-color:var(--gold);}
       track.appendChild(pageEl);
     });
 
-    $$('.schedule-header .hive-num', doc).forEach(el => { el.textContent = state.hiveNum; });
     const h2 = doc.querySelector('.schedule-header-top h2');
-    if(h2){
-      h2.innerHTML = `سجل فحص الخلية — <span class="hive-num">${escapeHtml(state.hiveNum)}</span> (${pageCountLabel(state.pages.length)})`;
+    if(h2) h2.textContent = 'سجل فحص الخلية';
+
+    const counter = doc.getElementById('pageCounter');
+    if(counter) counter.textContent = `1 / ${state.pages.length}`;
+
+    const controls = doc.querySelector('.slider-controls');
+    if(controls){
+      controls.style.display = state.pages.length <= 1 ? 'none' : 'flex';
+    }
+
+    ensureGalleryAssets(doc);
+
+    if(!doc.getElementById('single-page-fix')){
+      const fix = doc.createElement('script');
+      fix.id = 'single-page-fix';
+      fix.textContent = `(function(){
+        var total = document.querySelectorAll('.schedule-page').length;
+        var c = document.querySelector('.slider-controls');
+        var p = document.getElementById('pageCounter');
+        if(p) p.textContent = '1 / ' + total;
+        if(c && total <= 1) c.style.display = 'none';
+      })();`;
+      doc.body.appendChild(fix);
     }
 
     return '<!DOCTYPE html>\n' + doc.documentElement.outerHTML;
@@ -516,6 +697,75 @@ select:focus,input:focus{border-color:var(--gold);}
     }
   }
 
+  // ---------- GitHub file upload helpers ----------
+  async function getFileSha(path, token){
+    const api = `https://api.github.com/repos/${OWNER}/${REPO}/contents/${path}?ref=${BRANCH}`;
+    const r = await fetch(api, {
+      headers: { 'Authorization': 'Bearer ' + token, 'Accept': 'application/vnd.github+json' }
+    });
+    if(r.status === 404) return null;
+    if(!r.ok) throw new Error('GET sha ' + r.status + ': ' + (await r.text()));
+    const data = await r.json();
+    return data.sha || null;
+  }
+
+  async function putFileToGitHub(path, base64Content, message, token){
+    const api = `https://api.github.com/repos/${OWNER}/${REPO}/contents/${path}`;
+    const headers = {
+      'Authorization': 'Bearer ' + token,
+      'Accept': 'application/vnd.github+json',
+      'Content-Type': 'application/json'
+    };
+    let sha = null;
+    try { sha = await getFileSha(path, token); } catch(e) { /* ignore */ }
+
+    const body = { message, content: base64Content, branch: BRANCH };
+    if(sha) body.sha = sha;
+
+    const r = await fetch(api, { method: 'PUT', headers, body: JSON.stringify(body) });
+    if(!r.ok) throw new Error('PUT ' + r.status + ': ' + (await r.text()));
+    return await r.json();
+  }
+
+  function dataUrlToBase64(dataUrl){
+    const idx = dataUrl.indexOf(',');
+    return idx >= 0 ? dataUrl.slice(idx + 1) : dataUrl;
+  }
+
+  function extFromFile(file, dataUrl){
+    if(file && file.name && file.name.includes('.')){
+      return file.name.split('.').pop().toLowerCase().replace(/[^a-z0-9]/g,'') || 'jpg';
+    }
+    const m = /^data:image\/([a-zA-Z0-9+.-]+);/i.exec(dataUrl || '');
+    if(m) return m[1].toLowerCase() === 'jpeg' ? 'jpg' : m[1].toLowerCase();
+    return 'jpg';
+  }
+
+  async function uploadPendingImages(token){
+    const uploaded = [];
+    for(let i=0; i<state.images.length; i++){
+      const img = state.images[i];
+      if(!img.needsUpload) continue;
+
+      const dataUrl = img.previewSrc || '';
+      if(!dataUrl.startsWith('data:')) continue;
+
+      const base64 = dataUrlToBase64(dataUrl);
+      const ext = extFromFile(img.file, dataUrl);
+      const baseName = `gallery-${state.num}-${Date.now()}-${i}.${ext}`;
+      const targetPath = `honey-${state.num}/${baseName}`;
+      const msg = `إضافة صورة ${i+1} للخلية ${state.num}`;
+
+      setStatus(`جاري رفع الصورة ${i+1} من ${state.images.length}...`, 'info');
+      await putFileToGitHub(targetPath, base64, msg, token);
+
+      img.src = baseName;
+      img.needsUpload = false;
+      uploaded.push(baseName);
+    }
+    return uploaded;
+  }
+
   // ---------- Save to GitHub ----------
   async function saveToGitHub(){
     const token = getToken();
@@ -526,34 +776,17 @@ select:focus,input:focus{border-color:var(--gold);}
     setStatus('جاري الحفظ في GitHub...', 'info');
 
     try {
-      const html = buildUpdatedHtml();
+      // 1) Upload new images
+      await uploadPendingImages(token);
+
+      // 2) Build HTML with relative paths and update
+      const html = buildUpdatedHtml({ useDataUrls: false });
       const path = `honey-${state.num}/honey-${state.num}.html`;
-      const api = `https://api.github.com/repos/${OWNER}/${REPO}/contents/${path}`;
-      const headers = {
-        'Authorization': 'Bearer ' + token,
-        'Accept': 'application/vnd.github+json',
-        'Content-Type': 'application/json'
-      };
-
-      const getRes = await fetch(api + '?ref=' + BRANCH, { headers });
-      if(!getRes.ok){
-        throw new Error('GET ' + getRes.status + ': ' + (await getRes.text()));
-      }
-      const meta = await getRes.json();
-      const sha = meta.sha;
-
       const content = base64EncodeUtf8(html);
-      const message = `تحديث سجل الفحص للخلية ${state.num} (${state.idText})`;
+      const message = `تحديث سجل وصور الخلية ${state.num} (${state.idText})`;
 
-      const putRes = await fetch(api, {
-        method: 'PUT',
-        headers,
-        body: JSON.stringify({ message, content, sha, branch: BRANCH })
-      });
-      if(!putRes.ok){
-        throw new Error('PUT ' + putRes.status + ': ' + (await putRes.text()));
-      }
-      const result = await putRes.json();
+      setStatus('جاري حفظ صفحة HTML في GitHub...', 'info');
+      const result = await putFileToGitHub(path, content, message, token);
 
       state.originalHtml = html;
 
@@ -570,10 +803,10 @@ select:focus,input:focus{border-color:var(--gold);}
   // ---------- Preview & download ----------
   function preview(){
     try {
-      const html = buildUpdatedHtml();
+      const html = buildUpdatedHtml({ useDataUrls: true });
       const baseHref = new URL(`honey-${state.num}/`, location.href).href;
-      const witGWHase = html.replace('<head>', `<head>\n<base href="${baseHref}">`);
-      const blob = new Blob([witGWHase], { type: 'text/html;charset=utf-8' });
+      const withBase = html.replace('<head>', `<head>\n<base href="${baseHref}">`);
+      const blob = new Blob([withBase], { type: 'text/html;charset=utf-8' });
       const url = URL.createObjectURL(blob);
       window.open(url, '_blank');
     } catch(e){
@@ -583,7 +816,7 @@ select:focus,input:focus{border-color:var(--gold);}
 
   function download(){
     try {
-      const html = buildUpdatedHtml();
+      const html = buildUpdatedHtml({ useDataUrls: true });
       const blob = new Blob([html], { type: 'text/html;charset=utf-8' });
       const a = document.createElement('a');
       a.href = URL.createObjectURL(blob);
@@ -600,31 +833,85 @@ select:focus,input:focus{border-color:var(--gold);}
 
   // ---------- Events ----------
   function bindEvents(){
-    // Load
     $('#loadBtn').addEventListener('click', () => loadHoney($('#honeySelect').value));
     $('#honeySelect').addEventListener('change', () => loadHoney($('#honeySelect').value));
 
-    // Meta inputs
     $('#metaCurrent').addEventListener('input', e => state.meta.current = e.target.value);
     $('#metaLast').addEventListener('input', e => state.meta.last = e.target.value);
     $('#metaQueenDate').addEventListener('input', e => state.meta.queenDate = e.target.value);
     $('#metaQueenColor').addEventListener('input', e => state.meta.queenColor = e.target.value);
+    $('#beeCaption').addEventListener('input', e => state.beeCaption = e.target.value);
 
-    // Auto number toggle
     $('#autoNumber').addEventListener('change', e => {
       state.autoNumber = e.target.checked;
       applyAutoNumberUI();
     });
 
+    // Add images from device
+    $('#addImagesBtn').addEventListener('click', () => $('#imageFileInput').click());
+    $('#imageFileInput').addEventListener('change', e => {
+      const files = Array.from(e.target.files || []);
+      if(!files.length) return;
+
+      let pending = files.length;
+      files.forEach((file, idx) => {
+        const reader = new FileReader();
+        reader.onload = () => {
+          const dataUrl = reader.result;
+          const ext = extFromFile(file, dataUrl);
+          const baseName = `gallery-${state.num}-${Date.now()}-${state.images.length + idx}.${ext}`;
+          state.images.push({
+            src: baseName,
+            previewSrc: dataUrl,
+            file,
+            needsUpload: true,
+            alt: (file.name || '').replace(/\.[^.]+$/, '')
+          });
+          pending--;
+          if(pending === 0){
+            renderImages();
+            toast(`تمت إضافة ${files.length} صورة`, 'ok');
+          }
+        };
+        reader.readAsDataURL(file);
+      });
+      e.target.value = '';
+    });
+
+    // Image alt input and actions
+    $('#imagesWrap').addEventListener('input', e => {
+      const inp = e.target.closest('input[data-img-field]');
+      if(!inp) return;
+      const idx = Number(inp.dataset.i);
+      if(!Number.isFinite(idx) || !state.images[idx]) return;
+      state.images[idx].alt = inp.value;
+    });
+
+    $('#imagesWrap').addEventListener('click', e => {
+      const btn = e.target.closest('button[data-action]');
+      if(!btn) return;
+      const action = btn.dataset.action;
+      const idx = Number(btn.dataset.i);
+      if(!Number.isFinite(idx)) return;
+
+      if(action === 'img-up' && idx > 0){
+        [state.images[idx-1], state.images[idx]] = [state.images[idx], state.images[idx-1]];
+        renderImages();
+      } else if(action === 'img-down' && idx < state.images.length - 1){
+        [state.images[idx+1], state.images[idx]] = [state.images[idx], state.images[idx+1]];
+        renderImages();
+      } else if(action === 'img-del'){
+        state.images.splice(idx, 1);
+        renderImages();
+      }
+    });
+
     // Add page
     $('#addPageBtn').addEventListener('click', () => {
-      state.pages.push({
-        rows: Array.from({ length: 12 }, () => ({ count:'', date:'', frames:'', cond:'', sign:'' }))
-      });
+      state.pages.push({ rows: defaultRows() });
       renderPages();
     });
 
-    // Row input changes
     $('#pagesWrap').addEventListener('input', e => {
       const inp = e.target.closest('input');
       if(!inp) return;
@@ -637,7 +924,6 @@ select:focus,input:focus{border-color:var(--gold);}
       state.pages[pi].rows[ri][field] = inp.value;
     });
 
-    // Row/page actions
     $('#pagesWrap').addEventListener('click', e => {
       const btn = e.target.closest('button[data-action]');
       if(!btn) return;
@@ -671,7 +957,6 @@ select:focus,input:focus{border-color:var(--gold);}
       }
     });
 
-    // Token
     $('#tokenInput').addEventListener('input', e => {
       const v = e.target.value.trim();
       if(v) sessionStorage.setItem('gh_token', v);
@@ -685,7 +970,6 @@ select:focus,input:focus{border-color:var(--gold);}
       setTokenStatus('تم مسح التوكن', 'info');
     });
 
-    // Save / preview / download
     $('#saveBtn').addEventListener('click', saveToGitHub);
     $('#previewBtn').addEventListener('click', preview);
     $('#downloadBtn').addEventListener('click', download);
@@ -693,7 +977,6 @@ select:focus,input:focus{border-color:var(--gold);}
 
   // ---------- Init ----------
   document.addEventListener('DOMContentLoaded', () => {
-    // Populate select
     const sel = $('#honeySelect');
     for(let i = 1; i <= 100; i++){
       const num = String(i).padStart(3, '0');
@@ -703,14 +986,12 @@ select:focus,input:focus{border-color:var(--gold);}
       sel.appendChild(opt);
     }
 
-    // Restore token
     const savedToken = sessionStorage.getItem('gh_token') || '';
     $('#tokenInput').value = savedToken;
     if(savedToken) setTokenStatus('التوكن محفوظ في هذه الجلسة', 'ok');
 
     bindEvents();
 
-    // Load initial honey from URL or default 001
     const params = new URLSearchParams(location.search);
     let initial = (params.get('honey') || '001').replace(/\D/g, '').slice(-3);
     if(!initial) initial = '001';

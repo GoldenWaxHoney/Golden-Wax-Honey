@@ -209,7 +209,7 @@ h1{
   line-height:1.9;
 }
 
-/* ===== BEE SHOWCASE & SPECIFICATIONS ===== */
+/* ===== BEE SHOWCASE & MULTI-IMAGE GALLERY ===== */
 .bee-showcase{
   display:grid;
   grid-template-columns:minmax(250px, 320px) 1fr;
@@ -232,7 +232,21 @@ h1{
 @media(max-width:780px){
   .bee-photo-wrap{position:static;}
 }
-.honey-photo{
+
+/* Multi-image gallery */
+.bee-gallery{
+  position:relative;
+  overflow:hidden;
+  border-radius:12px;
+}
+.bee-gallery-track{
+  display:flex;
+  direction:ltr;
+  transition:transform .35s cubic-bezier(.22,.61,.36,1);
+  will-change:transform;
+}
+.bee-gallery-track .honey-photo{
+  flex:0 0 100%;
   width:100%;
   max-height:310px;
   object-fit:cover;
@@ -240,7 +254,49 @@ h1{
   border:1px solid var(--line-strong);
   display:block;
   background:#fff;
+  margin:0;
 }
+.gallery-arrow{
+  display:none;
+  position:absolute;
+  top:50%;
+  transform:translateY(-50%);
+  width:34px;
+  height:34px;
+  border-radius:50%;
+  border:1px solid var(--line-strong);
+  background:rgba(255,255,255,.92);
+  color:var(--ink);
+  font-size:1.25rem;
+  font-weight:700;
+  line-height:1;
+  align-items:center;
+  justify-content:center;
+  cursor:pointer;
+  z-index:3;
+  padding:0;
+  box-shadow:0 4px 10px rgba(0,0,0,.12);
+}
+.bee-gallery.multi .gallery-arrow{display:inline-flex;}
+.gallery-prev{right:8px;}
+.gallery-next{left:8px;}
+.gallery-arrow:hover{border-color:var(--gold);background:var(--gold);color:#fff;}
+.bee-gallery-count{
+  display:none;
+  position:absolute;
+  bottom:10px;
+  right:10px;
+  background:rgba(31,26,20,.75);
+  color:#fff;
+  font-size:.72rem;
+  font-weight:700;
+  padding:2px 9px;
+  border-radius:999px;
+  direction:ltr;
+  z-index:3;
+}
+.bee-gallery.multi .bee-gallery-count{display:inline-block;}
+
 .bee-photo-caption{
   margin-top:10px;
   text-align:center;
@@ -506,11 +562,11 @@ h1{
 }
 
 /* Columns Right-to-Left */
-.schedule-table col.col-count{width:8%;}
-.schedule-table col.col-date{width:18%;}
-.schedule-table col.col-frames{width:18%;}
-.schedule-table col.col-condition{width:28%;}
-.schedule-table col.col-signature{width:28%;}
+.schedule-table col.col-count{width:6%;}
+.schedule-table col.col-date{width:16%;}
+.schedule-table col.col-frames{width:16%;}
+.schedule-table col.col-condition{width:50%;}
+.schedule-table col.col-signature{width:12%;}
 
 .schedule-page-num{
   text-align:center;
@@ -640,10 +696,17 @@ h1{
       </p>
     </div>
 
-    <!-- BEE SHOWCASE & SPECIFICATIONS -->
+    <!-- BEE SHOWCASE & MULTI-IMAGE GALLERY -->
     <div class="bee-showcase">
       <div class="bee-photo-wrap">
-        <img src="honey-001.jpg" alt="ملكة نحل العسل — خلية رقم 001" class="honey-photo" onerror="this.style.display='none'">
+        <div class="bee-gallery" id="beeGallery">
+          <div class="bee-gallery-track" id="beeGalleryTrack">
+            <img src="honey-001.jpg" alt="ملكة نحل العسل — خلية رقم 001" class="honey-photo" onerror="this.style.display='none'">
+          </div>
+          <button type="button" class="gallery-arrow gallery-prev" id="beePrev" aria-label="الصورة السابقة" title="السابق">‹</button>
+          <button type="button" class="gallery-arrow gallery-next" id="beeNext" aria-label="الصورة التالية" title="التالي">›</button>
+          <span class="bee-gallery-count"></span>
+        </div>
         <div class="bee-photo-caption">ملكة نحل العسل (Apis mellifera) — لون كهرماني ذهبي</div>
       </div>
 
@@ -794,6 +857,36 @@ h1{
   }
 })();
 
+// Multi-image gallery logic
+(function () {
+  document.querySelectorAll('.bee-gallery').forEach(function (gallery) {
+    const track = gallery.querySelector('.bee-gallery-track');
+    if (!track) return;
+    const imgs = Array.from(track.querySelectorAll('img'));
+    let idx = 0;
+
+    if (imgs.length <= 1) {
+      gallery.classList.remove('multi');
+      return;
+    }
+    gallery.classList.add('multi');
+
+    const prev = gallery.querySelector('.gallery-prev');
+    const next = gallery.querySelector('.gallery-next');
+    const count = gallery.querySelector('.bee-gallery-count');
+
+    function update() {
+      track.style.transform = 'translateX(-' + (idx * 100) + '%)';
+      if (count) count.textContent = (idx + 1) + ' / ' + imgs.length;
+    }
+
+    if (prev) prev.addEventListener('click', () => { idx = (idx - 1 + imgs.length) % imgs.length; update(); });
+    if (next) next.addEventListener('click', () => { idx = (idx + 1) % imgs.length; update(); });
+
+    update();
+  });
+})();
+
 // Arrow slider logic (works with 1 or multiple pages)
 (function () {
   const track = document.getElementById('sliderTrack');
@@ -804,7 +897,6 @@ h1{
   const total = document.querySelectorAll('.schedule-page').length;
   let current = 0;
 
-  // Hide arrows if only 1 page, keep them if more pages are added later
   if (total <= 1 && controls) {
     controls.style.display = 'none';
   }
