@@ -1,12 +1,11 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
-<head>
+<html lang="ar" dir="rtl"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>عسل الأكاسيا (GWH-001) — عسل الشمع الذهبي | Golden Wax Honey</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800&family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800&amp;family=Cormorant+Garamond:wght@600;700&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
 <style>
 :root{
   --gold:#b8922e;
@@ -661,7 +660,18 @@ h1{
   }
 }
 </style>
-</head>
+<style id="bee-gallery-style">
+        .bee-gallery{position:relative;overflow:hidden;border-radius:12px;}
+        .bee-gallery-track{display:flex;direction:ltr;transition:transform .35s cubic-bezier(.22,.61,.36,1);}
+        .bee-gallery-track .honey-photo{flex:0 0 100%;width:100%;max-height:310px;object-fit:cover;border-radius:12px;border:1px solid var(--line-strong);display:block;background:#fff;margin:0;}
+        .gallery-arrow{display:none;position:absolute;top:50%;transform:translateY(-50%);width:34px;height:34px;border-radius:50%;border:1px solid var(--line-strong);background:rgba(255,255,255,.92);color:var(--ink);font-size:1.25rem;font-weight:700;line-height:1;align-items:center;justify-content:center;cursor:pointer;z-index:3;padding:0;box-shadow:0 4px 10px rgba(0,0,0,.12);}
+        .bee-gallery.multi .gallery-arrow{display:inline-flex;}
+        .gallery-prev{right:8px;}
+        .gallery-next{left:8px;}
+        .gallery-arrow:hover{border-color:var(--gold);background:var(--gold);color:#fff;}
+        .bee-gallery-count{display:none;position:absolute;bottom:10px;right:10px;background:rgba(31,26,20,.75);color:#fff;font-size:.72rem;font-weight:700;padding:2px 9px;border-radius:999px;direction:ltr;z-index:3;}
+        .bee-gallery.multi .bee-gallery-count{display:inline-block;}
+      </style></head>
 <body>
 
 <header class="navbar">
@@ -691,17 +701,12 @@ h1{
 
     <!-- PROFESSIONAL DESCRIPTION FIRST -->
     <div class="description-block" id="field-description">
-      <div class="desc-header">
-        <span class="desc-eyebrow">وصف الخلية</span>
-        <h2 class="desc-title">عسل جبلي فاخر</h2>
+        <div class="desc-header">
+          <span class="desc-eyebrow">وصف الخلية</span>
+          <h2 class="desc-title">عسل جبلي فاخر</h2>
+        </div>
+        <p class="desc-lead">عسل أكاسيا فاخر يُستخرج من أزهار الأكاسيا الجبلية النقية في بيئة خالية من المبيدات. تتميز خلية رقم 001 بملكة كرنيولي ذات لون كهرماني ذهبي وعمر سنة واحدة، تم تلقيحها في 15 أبريل 2025، وتُنتج عسلاً فاتح اللون عالي النقاء بطعم زهري ناعم ومتوازن.</p>
       </div>
-
-      <p class="desc-lead">
-        عسل أكاسيا فاخر يُستخرج من أزهار الأكاسيا الجبلية النقية في بيئة خالية من المبيدات.
-        تتميز خلية رقم 001 بملكة كرنيولي ذات لون كهرماني ذهبي وعمر سنة واحدة، تم تلقيحها في 15 أبريل 2025،
-        وتُنتج عسلاً فاتح اللون عالي النقاء بطعم زهري ناعم ومتوازن.
-      </p>
-    </div>
 
     <!-- BEE SHOWCASE & MULTI-IMAGE GALLERY -->
     <div class="bee-showcase">
@@ -709,6 +714,7 @@ h1{
         <div class="bee-gallery" id="beeGallery">
           <div class="bee-gallery-track" id="beeGalleryTrack">
             <img src="honey-001.jpg" alt="ملكة نحل العسل — خلية رقم 001" class="honey-photo" onerror="this.style.display='none'">
+            <img src="gallery-001-1797688433875-1.png" alt="Screenshot 2026-10-07 at 3.30.00 PM" class="honey-photo" onerror="this.style.display='none'">
           </div>
           <button type="button" class="gallery-arrow gallery-prev" id="beePrev" aria-label="الصورة السابقة" title="السابق">‹</button>
           <button type="button" class="gallery-arrow gallery-next" id="beeNext" aria-label="الصورة التالية" title="التالي">›</button>
@@ -717,8 +723,7 @@ h1{
         <div class="bee-photo-caption">ملكة نحل العسل (Apis mellifera) — لون كهرماني ذهبي</div>
       </div>
 
-      <div class="spec-grid">
-        <div class="spec-box">
+      <div class="spec-grid"><div class="spec-box">
           <dt>نوع السلالة</dt>
           <dd>نحل العسل الأوروبي (Apis mellifera) — سلالة كرنيولي / إيطالي</dd>
         </div>
@@ -765,16 +770,13 @@ h1{
         <div class="spec-box">
           <dt>الإنتاج</dt>
           <dd>دفعة خام غير مبسترة ومصفاة بدرجة خفيفة</dd>
-        </div>
-      </div>
+        </div></div>
     </div>
 
     <!-- STATIC_QR_START -->
     <div class="static-qr-box">
       <img src="qr.png" alt="QR Code GWH-001">
-      <div>
-        GWH-001 · https://goldenwaxhoney.github.io/Golden-Wax-Honey/honey-001/honey-001.html
-      </div>
+      <div>GWH-001 · https://goldenwaxhoney.github.io/Golden-Wax-Honey/honey-001/honey-001.html</div>
     </div>
     <!-- STATIC_QR_END -->
 
@@ -786,25 +788,22 @@ h1{
       <h2>سجل فحص الخلية</h2>
       <button class="schedule-print-btn" onclick="window.print()">طباعة السجل</button>
     </div>
-    <div class="slider-controls">
+    <div class="slider-controls" style="display: none;">
       <button class="arrow-btn" id="nextBtn" aria-label="الصفحة التالية" title="التالي">→</button>
       <span class="page-counter" id="pageCounter">1 / 1</span>
-      <button class="arrow-btn" id="prevBtn" aria-label="الصفحة السابقة" title="السابق" disabled>←</button>
+      <button class="arrow-btn" id="prevBtn" aria-label="الصفحة السابقة" title="السابق" disabled="">←</button>
     </div>
   </div>
 
   <!-- SLIDER VIEWPORT -->
   <div class="slider-viewport">
-    <div class="slider-track" id="sliderTrack">
-
-      <!-- PAGE 1 (default single page) -->
-      <section class="schedule-page">
+    <div class="slider-track" id="sliderTrack"><section class="schedule-page">
         <h2 class="schedule-title">خلية رقم <span class="hive-num">001</span></h2>
         <div class="schedule-meta">
-          <div><span class="label">الموقع الحالي:</span><span>منحل حقل الأكاسيا — الإمارات العربية المتحدة</span></div>
-          <div><span class="label">آخر موقع تم النقل منه:</span><span>منحل الوادي الشمالي</span></div>
-          <div><span class="label">تاريخ تلقيح الملكة:</span><span>15 أبريل 2025</span></div>
-          <div><span class="label">لون الملكة:</span><span>بني ذهبي / كهرماني</span></div>
+          <div><span class="label">الموقع الحالي:</span><span class="dots">منحل حقل الأكاسيا — الإمارات العربية المتحدة</span></div>
+          <div><span class="label">آخر موقع تم النقل منه:</span><span class="dots">منحل الوادي الشمالي</span></div>
+          <div><span class="label">تاريخ تلقيح الملكة:</span><span class="dots">15 أبريل 2025</span></div>
+          <div><span class="label">لون الملكة:</span><span class="dots">بني ذهبي / كهرماني</span></div>
         </div>
         <div class="schedule-table-wrap">
           <table class="schedule-table">
@@ -824,26 +823,22 @@ h1{
                 <th>توقيع النحال</th>
               </tr>
             </thead>
-            <tbody>
-              <tr><td class="body-cell"></td><td class="body-cell"></td><td class="body-cell"></td><td class="body-cell"></td><td class="body-cell"></td></tr>
-              <tr><td class="body-cell"></td><td class="body-cell"></td><td class="body-cell"></td><td class="body-cell"></td><td class="body-cell"></td></tr>
-              <tr><td class="body-cell"></td><td class="body-cell"></td><td class="body-cell"></td><td class="body-cell"></td><td class="body-cell"></td></tr>
-              <tr><td class="body-cell"></td><td class="body-cell"></td><td class="body-cell"></td><td class="body-cell"></td><td class="body-cell"></td></tr>
-              <tr><td class="body-cell"></td><td class="body-cell"></td><td class="body-cell"></td><td class="body-cell"></td><td class="body-cell"></td></tr>
-              <tr><td class="body-cell"></td><td class="body-cell"></td><td class="body-cell"></td><td class="body-cell"></td><td class="body-cell"></td></tr>
-              <tr><td class="body-cell"></td><td class="body-cell"></td><td class="body-cell"></td><td class="body-cell"></td><td class="body-cell"></td></tr>
-              <tr><td class="body-cell"></td><td class="body-cell"></td><td class="body-cell"></td><td class="body-cell"></td><td class="body-cell"></td></tr>
-              <tr><td class="body-cell"></td><td class="body-cell"></td><td class="body-cell"></td><td class="body-cell"></td><td class="body-cell"></td></tr>
-              <tr><td class="body-cell"></td><td class="body-cell"></td><td class="body-cell"></td><td class="body-cell"></td><td class="body-cell"></td></tr>
-              <tr><td class="body-cell"></td><td class="body-cell"></td><td class="body-cell"></td><td class="body-cell"></td><td class="body-cell"></td></tr>
-              <tr><td class="body-cell"></td><td class="body-cell"></td><td class="body-cell"></td><td class="body-cell"></td><td class="body-cell"></td></tr>
-            </tbody>
+            <tbody><tr><td class="body-cell count-cell">1</td><td class="body-cell"></td><td class="body-cell"></td><td class="body-cell"></td><td class="body-cell"></td></tr>
+              <tr><td class="body-cell count-cell">2</td><td class="body-cell"></td><td class="body-cell"></td><td class="body-cell"></td><td class="body-cell"></td></tr>
+              <tr><td class="body-cell count-cell">3</td><td class="body-cell"></td><td class="body-cell"></td><td class="body-cell"></td><td class="body-cell"></td></tr>
+              <tr><td class="body-cell count-cell">4</td><td class="body-cell"></td><td class="body-cell"></td><td class="body-cell"></td><td class="body-cell"></td></tr>
+              <tr><td class="body-cell count-cell">5</td><td class="body-cell"></td><td class="body-cell"></td><td class="body-cell"></td><td class="body-cell"></td></tr>
+              <tr><td class="body-cell count-cell">6</td><td class="body-cell"></td><td class="body-cell"></td><td class="body-cell"></td><td class="body-cell"></td></tr>
+              <tr><td class="body-cell count-cell">7</td><td class="body-cell"></td><td class="body-cell"></td><td class="body-cell"></td><td class="body-cell"></td></tr>
+              <tr><td class="body-cell count-cell">8</td><td class="body-cell"></td><td class="body-cell"></td><td class="body-cell"></td><td class="body-cell"></td></tr>
+              <tr><td class="body-cell count-cell">9</td><td class="body-cell"></td><td class="body-cell"></td><td class="body-cell"></td><td class="body-cell"></td></tr>
+              <tr><td class="body-cell count-cell">10</td><td class="body-cell"></td><td class="body-cell"></td><td class="body-cell"></td><td class="body-cell"></td></tr>
+              <tr><td class="body-cell count-cell">11</td><td class="body-cell"></td><td class="body-cell"></td><td class="body-cell"></td><td class="body-cell"></td></tr>
+              <tr><td class="body-cell count-cell">12</td><td class="body-cell"></td><td class="body-cell"></td><td class="body-cell"></td><td class="body-cell"></td></tr></tbody>
           </table>
         </div>
         <div class="schedule-page-num">صفحة رقم 1</div>
-      </section>
-
-    </div>
+      </section></div>
   </div>
 </main>
 
@@ -938,5 +933,32 @@ h1{
 })();
 </script>
 
-</body>
-</html>
+
+<script id="bee-gallery-script">
+        (function(){
+          document.querySelectorAll('.bee-gallery').forEach(function(gallery){
+            var track = gallery.querySelector('.bee-gallery-track');
+            if(!track) return;
+            var imgs = Array.from(track.querySelectorAll('img'));
+            var idx = 0;
+            if(imgs.length <= 1){ gallery.classList.remove('multi'); return; }
+            gallery.classList.add('multi');
+            var prev = gallery.querySelector('.gallery-prev');
+            var next = gallery.querySelector('.gallery-next');
+            var count = gallery.querySelector('.bee-gallery-count');
+            function update(){
+              track.style.transform = 'translateX(-' + (idx * 100) + '%)';
+              if(count) count.textContent = (idx + 1) + ' / ' + imgs.length;
+            }
+            if(prev) prev.addEventListener('click', function(){ idx = (idx - 1 + imgs.length) % imgs.length; update(); });
+            if(next) next.addEventListener('click', function(){ idx = (idx + 1) % imgs.length; update(); });
+            update();
+          });
+        })();
+      </script><script id="single-page-fix">(function(){
+        var total = document.querySelectorAll('.schedule-page').length;
+        var c = document.querySelector('.slider-controls');
+        var p = document.getElementById('pageCounter');
+        if(p) p.textContent = '1 / ' + total;
+        if(c && total <= 1) c.style.display = 'none';
+      })();</script></body></html>
