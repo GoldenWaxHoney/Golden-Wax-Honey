@@ -53,7 +53,7 @@ body{
 .muted{color:var(--muted);font-size:.82rem;}
 .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;}
 label{font-size:.85rem;font-weight:600;}
-select,input[type=text],input[type=password]{
+select,input[type=text],input[type=password],textarea{
   font-family:inherit;font-size:.9rem;
   padding:8px 10px;
   border:1px solid var(--line);
@@ -62,7 +62,8 @@ select,input[type=text],input[type=password]{
   color:var(--ink);
   outline:none;
 }
-select:focus,input:focus{border-color:var(--gold);}
+textarea{width:100%;min-height:96px;resize:vertical;line-height:1.7;}
+select:focus,input:focus,textarea:focus{border-color:var(--gold);}
 .btn{
   font-family:inherit;font-weight:700;font-size:.85rem;
   border:1px solid var(--gold);
@@ -80,7 +81,7 @@ select:focus,input:focus{border-color:var(--gold);}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px 18px;}
 @media(max-width:700px){.grid2{grid-template-columns:1fr;}}
 .field label{display:block;margin-bottom:4px;color:var(--muted);font-size:.8rem;}
-.field input{width:100%;}
+.field input,.field textarea{width:100%;}
 .page-card{
   border:1px solid var(--line);
   border-radius:14px;
@@ -107,6 +108,36 @@ select:focus,input:focus{border-color:var(--gold);}
 }
 .mini:hover{border-color:var(--gold);background:var(--gold-soft);}
 .mini.danger{color:#b02a2a;}
+
+/* Spec boxes manager — titles are fixed/permanent */
+.spec-edit-list{display:flex;flex-direction:column;gap:8px;margin-top:8px;}
+.spec-edit-row{
+  display:grid;
+  grid-template-columns:minmax(150px, 0.8fr) 2fr;
+  gap:8px;
+  align-items:center;
+  background:#fffdf8;
+  border:1px solid var(--line);
+  border-radius:10px;
+  padding:8px;
+}
+@media(max-width:700px){
+  .spec-edit-row{grid-template-columns:1fr;}
+}
+.spec-title-fixed{
+  font-weight:800;
+  font-size:.86rem;
+  color:var(--gold-dark);
+  background:var(--gold-soft);
+  border:1px solid var(--line);
+  border-radius:8px;
+  padding:6px 10px;
+  text-align:center;
+  white-space:nowrap;
+}
+@media(max-width:700px){
+  .spec-title-fixed{text-align:right;}
+}
 
 /* Image manager */
 .images-grid{
@@ -183,15 +214,11 @@ select:focus,input:focus{border-color:var(--gold);}
   <section class="card" id="tokenCard">
     <h2>1) GitHub Token (للحفظ المباشر في المستودع)</h2>
     <div class="row">
-      <input type="password" id="tokenInput" placeholder="github_pat_..." style="min-width:280px;flex:1" autocomplete="off">
+      <input type="password" id="tokenInput" placeholder="" style="min-width:280px;flex:1" autocomplete="off">
       <button class="btn small" id="testTokenBtn">اختبار التوكن</button>
       <button class="btn small outline" id="clearTokenBtn">مسح</button>
     </div>
-    <div id="tokenStatus" class="muted" style="margin-top:6px;">
-      التوكن يُحفظ في جلسة المتصفح فقط ولا يُرفع للمستودع.
-      أنشئ Fine-grained token بصلاحية <strong>Contents: Read and write</strong> لمستودع
-      <code>GoldenWaxHoney/Golden-Wax-Honey</code>.
-    </div>
+    <div id="tokenStatus" class="muted" style="margin-top:6px;"></div>
   </section>
 
   <!-- 2. Load honey -->
@@ -207,6 +234,63 @@ select:focus,input:focus{border-color:var(--gold);}
   <!-- 3. Editor -->
   <section id="editor" hidden>
 
+    <!-- Basic product info (Product ID removed from editing) -->
+    <div class="card">
+      <h2>بيانات المنتج الأساسية</h2>
+      <div class="grid2">
+        <div class="field">
+          <label for="fieldOriginInput">المنشأ / الموقع</label>
+          <input type="text" id="fieldOriginInput" placeholder="الإمارات العربية المتحدة">
+        </div>
+        <div class="field" style="grid-column:1 / -1;">
+          <label for="fieldNameInput">اسم العسل / العنوان الرئيسي</label>
+          <input type="text" id="fieldNameInput" placeholder="عسل الأكاسيا — ملكة نحل كرنيولي">
+        </div>
+      </div>
+    </div>
+
+    <!-- Description (Eyebrow removed from editing) -->
+    <div class="card">
+      <h2>وصف الخلية</h2>
+      <div class="field">
+        <label for="descTitleInput">عنوان الوصف</label>
+        <input type="text" id="descTitleInput" placeholder="عسل جبلي فاخر">
+      </div>
+      <div class="field" style="margin-top:12px;">
+        <label for="descLeadInput">نص الوصف الكامل</label>
+        <textarea id="descLeadInput"></textarea>
+      </div>
+    </div>
+
+    <!-- Spec boxes: fixed titles, editable values only -->
+    <div class="card">
+      <div class="row" style="margin-bottom:10px;">
+        <h2 style="margin:0;">مواصفات المنتج </h2>
+        <div class="spacer" style="flex:1"></div>
+        <span class="muted">عناوين المواصفات ثابتة ودائمة — يمكن تعديل القيم فقط</span>
+      </div>
+      <div id="specWrap"></div>
+    </div>
+
+    <!-- Images management -->
+    <div class="card" id="imagesCard">
+      <div class="row" style="margin-bottom:10px;">
+        <h2 style="margin:0;">صور الخلية (متعددة)</h2>
+        <div class="spacer" style="flex:1"></div>
+        <input type="file" id="imageFileInput" accept="image/*" multiple hidden>
+        <button class="btn small outline" id="addImagesBtn" type="button">+ إضافة صور من الجهاز</button>
+      </div>
+      <div class="muted" style="margin-bottom:8px;">
+        عند الحفظ في GitHub تُرفع الصور الجديدة تلقائياً إلى مجلد <code>honey-XXX/</code> ويتم تحديث الصفحة.
+      </div>
+      <div id="imagesWrap"></div>
+      <div class="field" style="margin-top:10px;">
+        <label for="beeCaption">نص تحت الصورة (Caption)</label>
+        <input type="text" id="beeCaption" placeholder="مثال: ملكة نحل العسل (Apis mellifera) — لون كهرماني ذهبي">
+      </div>
+    </div>
+
+    <!-- Schedule -->
     <div class="card">
       <h2>البيانات العامة للخلية</h2>
       <div class="grid2">
@@ -226,24 +310,6 @@ select:focus,input:focus{border-color:var(--gold);}
           <label>لون الملكة</label>
           <input type="text" id="metaQueenColor" placeholder="مثال: بني ذهبي / كهرماني">
         </div>
-      </div>
-    </div>
-
-    <!-- Images management -->
-    <div class="card" id="imagesCard">
-      <div class="row" style="margin-bottom:10px;">
-        <h2 style="margin:0;">صور الخلية (متعددة)</h2>
-        <div class="spacer" style="flex:1"></div>
-        <input type="file" id="imageFileInput" accept="image/*" multiple hidden>
-        <button class="btn small outline" id="addImagesBtn" type="button">+ إضافة صور من الجهاز</button>
-      </div>
-      <div class="muted" style="margin-bottom:8px;">
-        عند الحفظ في GitHub تُرفع الصور الجديدة تلقائياً إلى مجلد <code>honey-XXX/</code> ويتم تحديث الصفحة.
-      </div>
-      <div id="imagesWrap"></div>
-      <div class="field" style="margin-top:10px;">
-        <label for="beeCaption">نص تحت الصورة (Caption)</label>
-        <input type="text" id="beeCaption" placeholder="مثال: ملكة نحل العسل (Apis mellifera) — لون كهرماني ذهبي">
       </div>
     </div>
 
@@ -283,6 +349,22 @@ select:focus,input:focus{border-color:var(--gold);}
   const REPO  = 'Golden-Wax-Honey';
   const BRANCH = 'main';
 
+  // Permanent / constant spec-box titles (cannot be changed or removed)
+  const SPEC_TITLES = [
+    'نوع السلالة',
+    'عمر الملكة',
+    'لون الملكة',
+    'تاريخ تلقيح الملكة',
+    'حالة التلقيح',
+    'الموقع الحالي',
+    'آخر موقع تم النقل منه',
+    'مصدر الرحيق',
+    'نوع العسل',
+    'الوزن',
+    'اللون',
+    'الإنتاج'
+  ];
+
   const $ = (sel) => document.querySelector(sel);
   const $$ = (sel, root=document) => Array.from(root.querySelectorAll(sel));
 
@@ -302,18 +384,39 @@ select:focus,input:focus{border-color:var(--gold);}
     }
     return btoa(binary);
   }
+  function getPreviewUrl(img){
+  const p = (img && (img.previewSrc || img.src)) || '';
+  if(!p) return '';
+  if(
+    p.startsWith('data:') ||
+    p.startsWith('http://') ||
+    p.startsWith('https://') ||
+    p.startsWith('/') ||
+    p.startsWith('../')
+  ) return p;
+
+  if(p.startsWith(`honey-${state.num}/`)) return p;
+  return `honey-${state.num}/${p}`;
+}
 
   function defaultRows(){
     return Array.from({ length: 12 }, () => ({ count:'', date:'', frames:'', cond:'', sign:'' }));
   }
 
+  function defaultSpecs(){
+    return SPEC_TITLES.map(title => ({ dt: title, dd: '' }));
+  }
+
   const state = {
     num: '001',
     hiveNum: '001',
-    idText: '',
+    idText: 'GWH-001',
+    originText: '',
     name: '',
+    desc: { eyebrow: 'وصف الخلية', title: '', lead: '' },
+    specs: defaultSpecs(),   // always 12 fixed dt entries
     meta: { current:'', last:'', queenDate:'', queenColor:'' },
-    images: [],           // { src, previewSrc, file, needsUpload, alt }
+    images: [],              // { src, previewSrc, file, needsUpload, alt }
     beeCaption: '',
     pages: [],
     originalHtml: '',
@@ -346,21 +449,64 @@ select:focus,input:focus{border-color:var(--gold);}
 
     state.num = num;
     state.idText = (doc.querySelector('#field-id')?.textContent || ('GWH-' + num)).trim();
+    state.originText = (doc.querySelector('#field-origin')?.textContent || '').trim();
     state.name = (doc.querySelector('#field-name')?.textContent || '').trim();
-    state.hiveNum = (doc.querySelector('.schedule-title .hive-num')?.textContent || num).trim() || num;
+
+    const idDigits = (state.idText.match(/(\d+)/) || [])[1] || num;
+    state.hiveNum = (doc.querySelector('.schedule-title .hive-num')?.textContent || idDigits).trim() || idDigits;
+
+    // Description (eyebrow stays permanent: وصف الخلية)
+    const descBlock = doc.querySelector('#field-description');
+    state.desc = {
+      eyebrow: 'وصف الخلية',
+      title: (descBlock?.querySelector('.desc-title')?.textContent || '').trim(),
+      lead: (descBlock?.querySelector('.desc-lead')?.textContent || '').replace(/\s+/g,' ').trim()
+    };
+    if(!state.desc.lead && descBlock){
+      state.desc.lead = (descBlock.textContent || '').replace(/\s+/g,' ').trim();
+    }
+
+    // Spec boxes — map existing values to the 12 fixed titles
+    let specBoxes = $$('.bee-showcase .spec-grid .spec-box', doc);
+    if(!specBoxes.length){
+      const firstGrid = doc.querySelector('.product-card .spec-grid');
+      if(firstGrid) specBoxes = $$('.spec-box', firstGrid);
+    }
+
+    const existingByTitle = {};
+    specBoxes.forEach(box => {
+      const dt = (box.querySelector('dt')?.textContent || '').trim();
+      const dd = (box.querySelector('dd')?.textContent || '').trim();
+      if(dt) existingByTitle[dt] = dd;
+    });
+
+    state.specs = SPEC_TITLES.map((title, idx) => {
+      let dd = '';
+      if(Object.prototype.hasOwnProperty.call(existingByTitle, title)){
+        dd = existingByTitle[title];
+      } else if(specBoxes[idx]){
+        dd = (specBoxes[idx].querySelector('dd')?.textContent || '').trim();
+      }
+      return { dt: title, dd };
+    });
 
     // Images
     let imgs = $$('.bee-gallery-track img', doc);
     if(!imgs.length){
       imgs = $$('.bee-photo-wrap img', doc);
     }
-    state.images = imgs.map(img => ({
-      src: img.getAttribute('src') || '',
-      previewSrc: img.getAttribute('src') || '',
-      file: null,
-      needsUpload: false,
-      alt: img.getAttribute('alt') || ''
-    }));
+    state.images = imgs.map(img => {
+      let src = img.getAttribute('src') || '';
+      const prefix = `honey-${num}/`;
+      if(src.startsWith(prefix)) src = src.slice(prefix.length);
+      return {
+        src,
+        previewSrc: src,
+        file: null,
+        needsUpload: false,
+        alt: img.getAttribute('alt') || ''
+      };
+    });
     state.beeCaption = (doc.querySelector('.bee-photo-caption')?.textContent || '').trim();
 
     // Schedule pages
@@ -407,14 +553,44 @@ select:focus,input:focus{border-color:var(--gold);}
     $('#honeyBadge').textContent = state.idText;
     $('#honeyTitle').textContent = state.name;
 
+    $('#fieldOriginInput').value = state.originText;
+    $('#fieldNameInput').value = state.name;
+
+    $('#descTitleInput').value = state.desc.title;
+    $('#descLeadInput').value = state.desc.lead;
+
     $('#metaCurrent').value = state.meta.current;
     $('#metaLast').value = state.meta.last;
     $('#metaQueenDate').value = state.meta.queenDate;
     $('#metaQueenColor').value = state.meta.queenColor;
     $('#beeCaption').value = state.beeCaption;
 
+    renderSpecs();
     renderImages();
     renderPages();
+  }
+
+  function normalizeSpecs(){
+    state.specs = SPEC_TITLES.map((title, idx) => {
+      const current = state.specs[idx];
+      return {
+        dt: title,
+        dd: current ? (current.dd || '') : ''
+      };
+    });
+  }
+
+  function renderSpecs(){
+    normalizeSpecs();
+    const wrap = $('#specWrap');
+    wrap.innerHTML = `<div class="spec-edit-list">
+      ${state.specs.map((spec, idx) => `
+        <div class="spec-edit-row" data-s="${idx}">
+          <div class="spec-title-fixed" title="عنوان ثابت">${escapeHtml(spec.dt)}</div>
+          <input class="inp" data-spec-field="dd" data-s="${idx}" value="${escapeAttr(spec.dd)}" placeholder="قيمة ${escapeAttr(spec.dt)}">
+        </div>
+      `).join('')}
+    </div>`;
   }
 
   function renderImages(){
@@ -426,7 +602,7 @@ select:focus,input:focus{border-color:var(--gold);}
     wrap.innerHTML = `<div class="images-grid">
       ${state.images.map((img, idx) => `
         <div class="image-item" data-i="${idx}">
-          <img src="${escapeAttr(img.previewSrc || img.src)}" alt="${escapeAttr(img.alt)}">
+          <img src="${escapeAttr(getPreviewUrl(img))}" alt="${escapeAttr(img.alt)}">
           <div class="image-meta">
             <input class="inp" data-img-field="alt" data-i="${idx}" value="${escapeAttr(img.alt)}" placeholder="وصف الصورة">
             <div class="muted" style="direction:ltr;word-break:break-all;font-size:.72rem;">${escapeHtml(img.src)}</div>
@@ -566,6 +742,61 @@ select:focus,input:focus{border-color:var(--gold);}
     const useDataUrls = !!options.useDataUrls;
     const doc = new DOMParser().parseFromString(state.originalHtml, 'text/html');
 
+    normalizeSpecs();
+
+    // Sync hive number from ID
+    const idDigits = (state.idText.match(/(\d+)/) || [])[1] || state.num;
+    state.hiveNum = idDigits;
+
+    // Update basic fields (ID stays unchanged)
+    const idEl = doc.querySelector('#field-id');
+    if(idEl) idEl.textContent = state.idText;
+
+    const originEl = doc.querySelector('#field-origin');
+    if(originEl) originEl.textContent = state.originText;
+
+    const nameEl = doc.querySelector('#field-name');
+    if(nameEl) nameEl.textContent = state.name;
+
+    // Update description block consistently (eyebrow stays "وصف الخلية")
+    const oldDesc = doc.querySelector('#field-description');
+    if(oldDesc){
+      const newDesc = doc.createElement('div');
+      newDesc.className = 'description-block';
+      newDesc.id = 'field-description';
+      newDesc.innerHTML = `
+        <div class="desc-header">
+          <span class="desc-eyebrow">وصف الخلية</span>
+          <h2 class="desc-title">${escapeHtml(state.desc.title || '')}</h2>
+        </div>
+        <p class="desc-lead">${escapeHtml(state.desc.lead || '')}</p>
+      `;
+      oldDesc.replaceWith(newDesc);
+    }
+
+    // Update spec boxes — always the 12 fixed titles
+    let specGrid = doc.querySelector('.bee-showcase .spec-grid');
+    if(!specGrid){
+      specGrid = doc.querySelector('.product-card .spec-grid');
+    }
+    if(!specGrid){
+      const beeShowcase = doc.querySelector('.bee-showcase');
+      if(beeShowcase){
+        specGrid = doc.createElement('div');
+        specGrid.className = 'spec-grid';
+        beeShowcase.appendChild(specGrid);
+      }
+    }
+    if(specGrid){
+      specGrid.innerHTML = SPEC_TITLES.map((title, idx) => {
+        const dd = (state.specs[idx] && state.specs[idx].dd) ? state.specs[idx].dd : '';
+        return `<div class="spec-box">
+          <dt>${escapeHtml(title)}</dt>
+          <dd>${escapeHtml(dd)}</dd>
+        </div>`;
+      }).join('\n        ');
+    }
+
     // Replace gallery
     const photoWrap = doc.querySelector('.bee-photo-wrap');
     if(photoWrap){
@@ -585,6 +816,12 @@ select:focus,input:focus{border-color:var(--gold);}
         </div>
         <div class="bee-photo-caption">${escapeHtml(state.beeCaption || '')}</div>
       `;
+    }
+
+    // Update static QR text if exists
+    const qrText = doc.querySelector('.static-qr-box div');
+    if(qrText){
+      qrText.textContent = `${state.idText} · https://goldenwaxhoney.github.io/Golden-Wax-Honey/honey-${state.num}/honey-${state.num}.html`;
     }
 
     // Update schedule pages
@@ -776,14 +1013,12 @@ select:focus,input:focus{border-color:var(--gold);}
     setStatus('جاري الحفظ في GitHub...', 'info');
 
     try {
-      // 1) Upload new images
       await uploadPendingImages(token);
 
-      // 2) Build HTML with relative paths and update
       const html = buildUpdatedHtml({ useDataUrls: false });
       const path = `honey-${state.num}/honey-${state.num}.html`;
       const content = base64EncodeUtf8(html);
-      const message = `تحديث سجل وصور الخلية ${state.num} (${state.idText})`;
+      const message = `تحديث بيانات ومواصفات وصور الخلية ${state.num} (${state.idText})`;
 
       setStatus('جاري حفظ صفحة HTML في GitHub...', 'info');
       const result = await putFileToGitHub(path, content, message, token);
@@ -836,6 +1071,14 @@ select:focus,input:focus{border-color:var(--gold);}
     $('#loadBtn').addEventListener('click', () => loadHoney($('#honeySelect').value));
     $('#honeySelect').addEventListener('change', () => loadHoney($('#honeySelect').value));
 
+    $('#fieldOriginInput').addEventListener('input', e => state.originText = e.target.value);
+    $('#fieldNameInput').addEventListener('input', e => {
+      state.name = e.target.value;
+      $('#honeyTitle').textContent = state.name;
+    });
+    $('#descTitleInput').addEventListener('input', e => state.desc.title = e.target.value);
+    $('#descLeadInput').addEventListener('input', e => state.desc.lead = e.target.value);
+
     $('#metaCurrent').addEventListener('input', e => state.meta.current = e.target.value);
     $('#metaLast').addEventListener('input', e => state.meta.last = e.target.value);
     $('#metaQueenDate').addEventListener('input', e => state.meta.queenDate = e.target.value);
@@ -847,7 +1090,16 @@ select:focus,input:focus{border-color:var(--gold);}
       applyAutoNumberUI();
     });
 
-    // Add images from device
+    // Spec boxes — values only (titles fixed)
+    $('#specWrap').addEventListener('input', e => {
+      const inp = e.target.closest('input[data-spec-field="dd"]');
+      if(!inp) return;
+      const idx = Number(inp.dataset.s);
+      if(!Number.isFinite(idx) || !state.specs[idx]) return;
+      state.specs[idx].dd = inp.value;
+    });
+
+    // Images
     $('#addImagesBtn').addEventListener('click', () => $('#imageFileInput').click());
     $('#imageFileInput').addEventListener('change', e => {
       const files = Array.from(e.target.files || []);
@@ -878,7 +1130,6 @@ select:focus,input:focus{border-color:var(--gold);}
       e.target.value = '';
     });
 
-    // Image alt input and actions
     $('#imagesWrap').addEventListener('input', e => {
       const inp = e.target.closest('input[data-img-field]');
       if(!inp) return;
@@ -906,7 +1157,7 @@ select:focus,input:focus{border-color:var(--gold);}
       }
     });
 
-    // Add page
+    // Schedule pages
     $('#addPageBtn').addEventListener('click', () => {
       state.pages.push({ rows: defaultRows() });
       renderPages();
