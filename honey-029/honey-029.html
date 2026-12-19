@@ -1,39 +1,45 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Oregano Honey (GWH-029) — Golden Wax Honey | عسل الشمع الذهبي</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700&family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800&family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
   --gold:#b8922e;
   --gold-dark:#8f6f1d;
+  --gold-light:#d6b45a;
   --gold-soft:#f3e6c3;
   --ivory:#fbf8f0;
+  --paper:#fffdf8;
   --surface:#ffffff;
   --ink:#1f1a14;
   --muted:#6e6252;
   --line:#e7dcc0;
+  --line-strong:#d4c39a;
   --shadow:0 14px 36px rgba(31,26,20,.08);
+  --shadow-sm:0 4px 16px rgba(31,26,20,.05);
 }
 *{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
 body{
   margin:0;
-  font-family:'Inter',system-ui,-apple-system,sans-serif;
+  font-family:'Cairo','Inter',system-ui,-apple-system,sans-serif;
   background:
-    radial-gradient(circle at 85% 0%, rgba(184,146,46,.10), transparent 35%),
+    radial-gradient(circle at 88% 0%, rgba(184,146,46,.12), transparent 36%),
+    radial-gradient(circle at 8% 100%, rgba(184,146,46,.07), transparent 38%),
     var(--ivory);
   color:var(--ink);
-  line-height:1.65;
+  line-height:1.7;
 }
 a{color:inherit;text-decoration:none;}
 
-/* NAVBAR */
+/* ===== NAVBAR ===== */
 .navbar{
-  background:rgba(251,248,240,.92);
+  background:rgba(251,248,240,.94);
   backdrop-filter:blur(12px);
   border-bottom:1px solid var(--line);
   position:sticky;
@@ -41,7 +47,7 @@ a{color:inherit;text-decoration:none;}
   z-index:50;
 }
 .nav-inner{
-  max-width:960px;
+  max-width:1040px;
   margin:0 auto;
   padding:12px 20px;
   display:flex;
@@ -50,141 +56,327 @@ a{color:inherit;text-decoration:none;}
   gap:16px;
 }
 .brand{display:flex;align-items:center;gap:10px;}
-.brand img{width:40px;height:40px;object-fit:contain;border-radius:6px;}
+.brand img{
+  width:42px;
+  height:42px;
+  object-fit:contain;
+  border-radius:8px;
+  border:1px solid var(--line);
+  background:#fff;
+  padding:2px;
+}
 .brand strong{
   font-family:'Cairo',sans-serif;
   font-size:1.05rem;
   display:block;
-  line-height:1.1;
+  line-height:1.15;
+  color:var(--ink);
 }
 .brand span{
   font-family:'Cormorant Garamond',serif;
   font-size:.72rem;
   color:var(--gold-dark);
   font-weight:700;
-  letter-spacing:.06em;
+  letter-spacing:.08em;
+  display:block;
 }
 .back-link{
-  font-size:.86rem;
-  font-weight:600;
+  font-size:.85rem;
+  font-weight:700;
   color:var(--gold-dark);
   border:1px solid var(--gold);
-  padding:7px 14px;
+  background:var(--surface);
+  padding:7px 15px;
   border-radius:999px;
-  transition:.2s;
+  transition:.2s ease;
 }
-.back-link:hover{background:var(--gold-soft);}
+.back-link:hover{
+  background:var(--gold);
+  color:#fff;
+}
 
-main{max-width:960px;margin:0 auto;padding:36px 20px 64px;}
+/* ===== MAIN ===== */
+main{max-width:1040px;margin:0 auto;padding:32px 20px 68px;}
 .breadcrumb{
   font-size:.82rem;
   color:var(--muted);
   margin-bottom:16px;
+  letter-spacing:.01em;
 }
 
-/* PRODUCT INFO */
+/* ===== PRODUCT CARD ===== */
 .product-card{
+  position:relative;
   background:var(--surface);
   border:1px solid var(--line);
-  border-radius:22px;
-  padding:34px;
+  border-radius:24px;
+  padding:36px;
   box-shadow:var(--shadow);
   margin-bottom:28px;
+  overflow:hidden;
+}
+.product-card::before{
+  content:"";
+  position:absolute;
+  top:0;
+  right:0;
+  left:0;
+  height:4px;
+  background:linear-gradient(90deg, var(--gold-dark), var(--gold-light), var(--gold-dark));
+}
+@media(max-width:640px){
+  .product-card{padding:24px 18px;}
 }
 .header-row{
   display:flex;
   align-items:center;
-  gap:12px;
+  gap:10px;
   flex-wrap:wrap;
-  margin-bottom:8px;
+  margin-bottom:10px;
 }
 .id{
-  font-size:.75rem;
-  letter-spacing:.1em;
-  color:var(--gold-dark);
-  font-weight:700;
-  background:var(--gold-soft);
-  padding:4px 12px;
+  font-size:.78rem;
+  letter-spacing:.08em;
+  color:#fff;
+  font-weight:800;
+  background:linear-gradient(135deg, var(--gold), var(--gold-dark));
+  padding:4px 13px;
   border-radius:999px;
+  direction:ltr;
+  box-shadow:0 4px 12px rgba(184,146,46,.22);
 }
 .origin-badge{
   font-size:.82rem;
-  color:var(--muted);
-  border:1px solid var(--line);
-  padding:4px 12px;
+  font-weight:600;
+  color:var(--gold-dark);
+  background:var(--ivory);
+  border:1px solid var(--line-strong);
+  padding:4px 13px;
   border-radius:999px;
 }
 h1{
-  font-family:'Cormorant Garamond',serif;
-  font-size:clamp(2rem,4vw,2.8rem);
-  line-height:1.1;
-  margin:6px 0 18px;
+  font-family:'Cairo',sans-serif;
+  font-weight:800;
+  font-size:clamp(1.75rem,3.8vw,2.5rem);
+  line-height:1.25;
+  margin:6px 0 22px;
+  color:var(--ink);
 }
 
-.honey-photo{
-  width:100%;
-  max-height:340px;
-  object-fit:cover;
-  border-radius:14px;
-  margin:10px 0 18px;
+/* ===== PROFESSIONAL DESCRIPTION FIRST ===== */
+.description-block{
+  position:relative;
+  margin:0 0 26px;
+  padding:22px 24px 22px 22px;
+  background:linear-gradient(135deg, #fffdf8 0%, #f7efdc 100%);
   border:1px solid var(--line);
+  border-right:4px solid var(--gold);
+  border-radius:16px;
+  box-shadow:var(--shadow-sm);
+}
+.desc-header{
+  display:flex;
+  flex-direction:column;
+  gap:6px;
+  margin-bottom:10px;
+}
+.desc-eyebrow{
+  display:inline-flex;
+  align-self:flex-start;
+  align-items:center;
+  gap:6px;
+  font-size:.76rem;
+  font-weight:800;
+  letter-spacing:.06em;
+  color:var(--gold-dark);
+  background:var(--gold-soft);
+  border:1px solid rgba(184,146,46,.28);
+  padding:3px 12px;
+  border-radius:999px;
+}
+.desc-title{
+  margin:0;
+  font-family:'Cairo',sans-serif;
+  font-size:1.35rem;
+  font-weight:800;
+  line-height:1.35;
+  color:var(--ink);
+}
+.desc-lead{
+  margin:0;
+  font-size:.98rem;
+  color:#3d352c;
+  line-height:1.9;
+}
+
+/* ===== BEE SHOWCASE & MULTI-IMAGE GALLERY ===== */
+.bee-showcase{
+  display:grid;
+  grid-template-columns:1fr;
+  gap:22px;
+  align-items:start;
+  margin:8px 0 24px;
+}
+@media(max-width:780px){
+  .bee-showcase{grid-template-columns:1fr;}
+}
+.bee-photo-wrap{
+  background:var(--ivory);
+  border:1px solid var(--line);
+  border-radius:18px;
+  padding:14px;
+  box-shadow:var(--shadow-sm);
+  width:100%;
+  position:static;
+}
+@media(max-width:780px){
+  .bee-photo-wrap{position:static;}
+}
+
+/* Multi-image gallery */
+.bee-gallery{
+  position:relative;
+  overflow:hidden;
+  border-radius:12px;
+}
+.bee-gallery-track{
+  display:flex;
+  direction:ltr;
+  transition:transform .35s cubic-bezier(.22,.61,.36,1);
+  will-change:transform;
+}
+.bee-gallery-track .honey-photo{
+  flex:0 0 100%;
+  width:100%;
+  height:440px;
+  max-height:60vh;
+  object-fit:cover;
+  object-position:center;
+  border-radius:12px;
+  border:1px solid var(--line-strong);
   display:block;
+  background:#fff;
+  margin:0;
+}
+@media(max-width:640px){
+  .bee-gallery-track .honey-photo{
+    height:280px;
+  }
+}
+.gallery-arrow{
+  display:none;
+  position:absolute;
+  top:50%;
+  transform:translateY(-50%);
+  width:34px;
+  height:34px;
+  border-radius:50%;
+  border:1px solid var(--line-strong);
+  background:rgba(255,255,255,.92);
+  color:var(--ink);
+  font-size:1.25rem;
+  font-weight:700;
+  line-height:1;
+  align-items:center;
+  justify-content:center;
+  cursor:pointer;
+  z-index:3;
+  padding:0;
+  box-shadow:0 4px 10px rgba(0,0,0,.12);
+}
+.bee-gallery.multi .gallery-arrow{display:inline-flex;}
+.gallery-prev{right:8px;}
+.gallery-next{left:8px;}
+.gallery-arrow:hover{border-color:var(--gold);background:var(--gold);color:#fff;}
+.bee-gallery-count{
+  display:none;
+  position:absolute;
+  bottom:10px;
+  right:10px;
+  background:rgba(31,26,20,.75);
+  color:#fff;
+  font-size:.72rem;
+  font-weight:700;
+  padding:2px 9px;
+  border-radius:999px;
+  direction:ltr;
+  z-index:3;
+}
+.bee-gallery.multi .bee-gallery-count{display:inline-block;}
+
+.bee-photo-caption{
+  margin-top:10px;
+  text-align:center;
+  font-size:.8rem;
+  font-weight:600;
+  color:var(--muted);
 }
 
 .spec-grid{
   display:grid;
-  grid-template-columns:repeat(2,1fr);
-  gap:16px;
-  margin:24px 0;
+  grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+  gap:12px;
+  margin:0;
 }
-@media(max-width:640px){.spec-grid{grid-template-columns:1fr;}}
+@media(max-width:520px){
+  .spec-grid{grid-template-columns:1fr;}
+}
 .spec-box{
-  background:var(--ivory);
+  background:var(--paper);
   border:1px solid var(--line);
-  border-radius:14px;
-  padding:14px 16px;
+  border-radius:13px;
+  padding:12px 14px;
+  transition:transform .18s ease, border-color .18s ease, box-shadow .18s ease;
+}
+.spec-box:hover{
+  transform:translateY(-2px);
+  border-color:var(--gold);
+  box-shadow:0 8px 18px rgba(31,26,20,.06);
 }
 .spec-box dt{
-  font-size:.72rem;
-  text-transform:uppercase;
-  letter-spacing:.1em;
-  color:var(--muted);
+  font-size:.74rem;
+  font-weight:700;
+  letter-spacing:.03em;
+  color:var(--gold-dark);
   margin-bottom:4px;
 }
 .spec-box dd{
   margin:0;
   font-weight:600;
-  font-size:1rem;
+  font-size:.93rem;
+  color:var(--ink);
+  line-height:1.6;
 }
-.price-row{
+
+/* ===== STATIC QR BOX ===== */
+.static-qr-box{
+  margin-top:24px !important;
+  padding:20px !important;
+  border:1px dashed var(--line-strong) !important;
+  border-radius:18px !important;
+  background:linear-gradient(180deg, #fffdf8, #f7f1e1) !important;
+  text-align:center;
   display:flex;
-  align-items:baseline;
-  justify-content:space-between;
-  flex-wrap:wrap;
-  gap:12px;
-  padding:20px 0;
-  border-top:1px solid var(--line);
-  border-bottom:1px solid var(--line);
-  margin:20px 0;
+  flex-direction:column;
+  align-items:center;
+  gap:10px;
+  box-shadow:var(--shadow-sm);
 }
-.price{
-  font-family:'Cormorant Garamond',serif;
-  font-size:2rem;
-  font-weight:700;
-  color:var(--gold-dark);
+.static-qr-box img{
+  width:180px !important;
+  height:180px !important;
+  background:#fff !important;
+  padding:8px !important;
+  border-radius:12px !important;
+  border:1px solid var(--line-strong) !important;
+  box-shadow:0 6px 16px rgba(31,26,20,.08);
 }
-.description{
-  font-size:1rem;
-  color:#3d352c;
-  margin-top:14px;
-}
-.qr-note{
-  margin-top:26px;
-  padding:14px 18px;
-  background:var(--gold-soft);
-  border-radius:12px;
-  font-size:.85rem;
-  color:var(--gold-dark);
+.static-qr-box div{
+  font-family:'Inter',monospace,sans-serif;
+  font-size:.78rem !important;
+  color:var(--muted) !important;
+  letter-spacing:.01em;
+  word-break:break-all;
 }
 
 /* ===== SCHEDULE HEADER / ARROWS ===== */
@@ -193,7 +385,7 @@ h1{
   border:1px solid var(--line);
   border-radius:18px;
   padding:14px 18px;
-  box-shadow:0 4px 16px rgba(31,26,20,.04);
+  box-shadow:var(--shadow-sm);
   margin-bottom:18px;
   display:flex;
   flex-direction:column;
@@ -210,23 +402,26 @@ h1{
 }
 .schedule-header-top h2{
   margin:0;
-  font-size:1.05rem;
-  font-weight:700;
+  font-size:1.08rem;
+  font-weight:800;
   color:var(--ink);
 }
 .schedule-print-btn{
   border:1px solid var(--gold);
   color:#fff;
-  background:var(--gold);
-  padding:8px 16px;
+  background:linear-gradient(135deg, var(--gold), var(--gold-dark));
+  padding:8px 18px;
   border-radius:999px;
   font-family:'Cairo',sans-serif;
   font-size:.82rem;
   font-weight:700;
   cursor:pointer;
-  transition:.2s;
+  transition:.2s ease;
+  box-shadow:0 4px 12px rgba(184,146,46,.22);
 }
-.schedule-print-btn:hover{background:var(--gold-dark);border-color:var(--gold-dark);}
+.schedule-print-btn:hover{
+  filter:brightness(.95);
+}
 
 .slider-controls{
   display:flex;
@@ -238,7 +433,7 @@ h1{
   width:42px;
   height:42px;
   border-radius:50%;
-  border:1px solid var(--line);
+  border:1px solid var(--line-strong);
   background:var(--surface);
   color:var(--ink);
   font-size:1.15rem;
@@ -248,24 +443,28 @@ h1{
   align-items:center;
   justify-content:center;
   cursor:pointer;
-  transition:.2s;
+  transition:.2s ease;
   padding:0;
 }
 .arrow-btn:hover:not(:disabled){
   border-color:var(--gold);
-  color:var(--gold-dark);
-  background:var(--gold-soft);
+  color:#fff;
+  background:var(--gold);
 }
 .arrow-btn:disabled{
-  opacity:.3;
+  opacity:.32;
   cursor:not-allowed;
 }
 .page-counter{
-  font-size:.9rem;
+  font-size:.88rem;
   font-weight:700;
-  color:var(--muted);
-  min-width:74px;
+  color:var(--gold-dark);
+  background:var(--gold-soft);
+  padding:5px 14px;
+  border-radius:999px;
+  min-width:76px;
   text-align:center;
+  direction:ltr;
 }
 
 /* ===== SLIDER VIEWPORT ===== */
@@ -298,19 +497,22 @@ h1{
 .schedule-title{
   text-align:center;
   font-size:1.75rem;
-  font-weight:700;
+  font-weight:800;
   margin:0 0 16px;
   color:var(--ink);
+  letter-spacing:.01em;
 }
 .schedule-meta{
   display:grid;
   grid-template-columns:1fr 1fr;
   gap:10px 26px;
   margin-bottom:16px;
-  font-size:.95rem;
+  font-size:.94rem;
   color:var(--ink);
 }
-@media(max-width:640px){.schedule-meta{grid-template-columns:1fr;}}
+@media(max-width:640px){
+  .schedule-meta{grid-template-columns:1fr;}
+}
 .schedule-meta div{
   display:flex;
   align-items:baseline;
@@ -348,14 +550,16 @@ h1{
   padding:10px 8px;
   text-align:center;
   vertical-align:middle;
-  font-weight:700;
+  font-weight:800;
   font-size:.95rem;
   background:#faf7ef;
+  color:var(--ink);
 }
-
-/* Multiple empty entries fill the sheet evenly */
 .schedule-table tbody{height:calc(100% - 46px);}
 .schedule-table tbody tr{height:auto;}
+.schedule-table tbody tr:nth-child(even) td.body-cell{
+  background:#fcfaf4;
+}
 .schedule-table td.body-cell{
   border:1px solid #333;
   height:auto;
@@ -365,21 +569,22 @@ h1{
 }
 
 /* Columns Right-to-Left */
-.schedule-table col.col-count{width:8%;}
-.schedule-table col.col-date{width:18%;}
-.schedule-table col.col-frames{width:18%;}
-.schedule-table col.col-condition{width:28%;}
-.schedule-table col.col-signature{width:28%;}
+.schedule-table col.col-count{width:6%;}
+.schedule-table col.col-date{width:16%;}
+.schedule-table col.col-frames{width:16%;}
+.schedule-table col.col-condition{width:50%;}
+.schedule-table col.col-signature{width:12%;}
 
 .schedule-page-num{
   text-align:center;
   margin-top:12px;
   font-size:.95rem;
-  font-weight:600;
+  font-weight:700;
   color:var(--muted);
   flex-shrink:0;
 }
 
+/* ===== FOOTER ===== */
 .site-footer{
   text-align:center;
   padding:24px 20px;
@@ -389,7 +594,7 @@ h1{
   margin-top:48px;
 }
 
-/* ===== PRINT EXACT A4 — ALL 3 PAGES ===== */
+/* ===== PRINT EXACT A4 ===== */
 @page{
   size: A4 portrait;
   margin: 0;
@@ -456,33 +661,6 @@ h1{
   }
 }
 </style>
-<style id="schedule-rows-override">
-.schedule-table tbody{height:calc(100% - 46px);}
-.schedule-table tbody tr{height:auto;}
-.schedule-table td.body-cell{
-  border:1px solid #333;
-  height:auto;
-  vertical-align:top;
-  padding:6px 8px;
-  font-size:.85rem;
-}
-</style>
-<style id="schedule-split-override">
-.schedule-table col.col-count{width:8%;}
-.schedule-table col.col-date{width:18%;}
-.schedule-table col.col-frames{width:18%;}
-.schedule-table col.col-condition{width:28%;}
-.schedule-table col.col-signature{width:28%;}
-.schedule-table tbody{height:calc(100% - 46px);}
-.schedule-table tbody tr{height:auto;}
-.schedule-table td.body-cell{
-  border:1px solid #333;
-  height:auto;
-  vertical-align:top;
-  padding:6px 8px;
-  font-size:.85rem;
-}
-</style>
 </head>
 <body>
 
@@ -495,14 +673,13 @@ h1{
         <span>GOLDEN WAX HONEY</span>
       </div>
     </a>
-    <a class="back-link" href="../index.html">← All Honeys</a>
+    <a class="back-link" href="../index.html">← كل الأنواع</a>
   </div>
 </header>
 
 <main>
   <div class="breadcrumb">Catalogue / GWH-029 — Oregano Honey</div>
 
-  <!-- PRODUCT INFORMATION -->
   <article class="product-card">
     <div class="header-row">
       <span class="id" id="field-id">GWH-029</span>
@@ -511,72 +688,112 @@ h1{
 
     <h1 id="field-name">Oregano Honey</h1>
 
-    <!-- Drop a photo.jpg inside honey-XXX/ to show it here automatically -->
-    <img src="photo.jpg" alt="Oregano Honey" class="honey-photo" onerror="this.style.display='none'">
+    <div class="description-block" id="field-description">
+      <div class="desc-header">
+        <span class="desc-eyebrow">وصف الخلية</span>
+        <h2 class="desc-title">Oregano Honey</h2>
+      </div>
+      <p class="desc-lead">A single-origin raw honey harvested in Greece. Naturally crystallized over time with a rich aroma and clean finish. Replace this text with your exact batch notes, harvest season, and tasting notes.</p>
+    </div>
 
-    <div class="spec-grid">
-      <div class="spec-box">
-        <dt>Nectar Source</dt>
-        <dd id="field-nectar">Oregano blossoms</dd>
+    <div class="bee-showcase">
+      <div class="bee-photo-wrap">
+        <div class="bee-gallery" id="beeGallery">
+          <div class="bee-gallery-track" id="beeGalleryTrack">
+            <img src="photo.jpg" alt="Oregano Honey" class="honey-photo" onerror="this.style.display='none'">
+          </div>
+          <button type="button" class="gallery-arrow gallery-prev" id="beePrev" aria-label="الصورة السابقة" title="السابق">‹</button>
+          <button type="button" class="gallery-arrow gallery-next" id="beeNext" aria-label="الصورة التالية" title="التالي">›</button>
+          <span class="bee-gallery-count"></span>
+        </div>
+        <div class="bee-photo-caption">ملكة نحل العسل (Apis mellifera) — لون كهرماني ذهبي</div>
       </div>
-      <div class="spec-box">
-        <dt>Flavor Profile</dt>
-        <dd id="field-flavor">Floral, balanced sweetness (edit to customize)</dd>
-      </div>
-      <div class="spec-box">
-        <dt>Net Weight</dt>
-        <dd id="field-weight">500 g glass jar</dd>
-      </div>
-      <div class="spec-box">
-        <dt>Origin</dt>
-        <dd>Greece</dd>
+
+      <div class="spec-grid">
+        <div class="spec-box">
+          <dt>نوع السلالة</dt>
+          <dd>Greece</dd>
+        </div>
+        <div class="spec-box">
+          <dt>عمر الملكة</dt>
+          <dd></dd>
+        </div>
+        <div class="spec-box">
+          <dt>لون الملكة</dt>
+          <dd></dd>
+        </div>
+        <div class="spec-box">
+          <dt>تاريخ تلقيح الملكة</dt>
+          <dd></dd>
+        </div>
+        <div class="spec-box">
+          <dt>حالة التلقيح</dt>
+          <dd></dd>
+        </div>
+        <div class="spec-box">
+          <dt>الموقع الحالي</dt>
+          <dd></dd>
+        </div>
+        <div class="spec-box">
+          <dt>آخر موقع تم النقل منه</dt>
+          <dd></dd>
+        </div>
+        <div class="spec-box">
+          <dt>مصدر الرحيق</dt>
+          <dd></dd>
+        </div>
+        <div class="spec-box">
+          <dt>نوع العسل</dt>
+          <dd></dd>
+        </div>
+        <div class="spec-box">
+          <dt>الوزن</dt>
+          <dd></dd>
+        </div>
+        <div class="spec-box">
+          <dt>اللون</dt>
+          <dd></dd>
+        </div>
+        <div class="spec-box">
+          <dt>الإنتاج</dt>
+          <dd></dd>
+        </div>
       </div>
     </div>
 
-    <div class="price-row">
-      <span class="price" id="field-price">$15.00</span>
-      <span style="color:var(--muted);font-size:.88rem;">Raw · Unpasteurized · Traceable</span>
-    </div>
-
-    <p class="description" id="field-description">A single-origin raw honey harvested in Greece. Naturally crystallized over time with a rich aroma and clean finish. Replace this text with your exact batch notes, harvest season, and tasting notes.</p>
-
-        <!-- STATIC_QR_START -->
-    <div class="static-qr-box" style="margin-top:22px;padding:16px;border:1px dashed var(--line);border-radius:14px;text-align:center;background:var(--ivory);">
-      <img src="qr.png" alt="QR Code GWH-029" style="width:190px;height:190px;background:#fff;padding:8px;border-radius:10px;border:1px solid var(--line);">
-      <div style="margin-top:8px;font-size:.78rem;color:var(--muted);direction:ltr;word-break:break-all;">
+    <!-- STATIC_QR_START -->
+    <div class="static-qr-box">
+      <img src="qr.png" alt="QR Code GWH-029">
+      <div>
         GWH-029 · https://goldenwaxhoney.github.io/Golden-Wax-Honey/honey-029/honey-029.html
       </div>
     </div>
     <!-- STATIC_QR_END -->
 
-     
   </article>
 
-  <!-- SCHEDULE HEADER / ARROW SWITCH -->
   <div class="schedule-header">
     <div class="schedule-header-top">
-      <h2>سجل فحص الخلية  </h2>
+      <h2>سجل فحص الخلية</h2>
       <button class="schedule-print-btn" onclick="window.print()">طباعة السجل</button>
     </div>
     <div class="slider-controls">
       <button class="arrow-btn" id="nextBtn" aria-label="الصفحة التالية" title="التالي">→</button>
-      <span class="page-counter" id="pageCounter">1 / 3</span>
+      <span class="page-counter" id="pageCounter">1 / 1</span>
       <button class="arrow-btn" id="prevBtn" aria-label="الصفحة السابقة" title="السابق" disabled>←</button>
     </div>
   </div>
 
-  <!-- SLIDER VIEWPORT -->
   <div class="slider-viewport">
     <div class="slider-track" id="sliderTrack">
-
       <!-- PAGE 1 -->
       <section class="schedule-page">
         <h2 class="schedule-title">خلية رقم <span class="hive-num">001</span></h2>
         <div class="schedule-meta">
-          <div><span class="label">الموقع الحالي:</span><span class="dots"></span></div>
-          <div><span class="label">آخر موقع تم النقل منه:</span><span class="dots"></span></div>
-          <div><span class="label">تاريخ تلقيح الملكة:</span><span class="dots"></span></div>
-          <div><span class="label">لون الملكة:</span><span class="dots"></span></div>
+          <div><span class="label">الموقع الحالي:</span><span></span></div>
+          <div><span class="label">آخر موقع تم النقل منه:</span><span></span></div>
+          <div><span class="label">تاريخ تلقيح الملكة:</span><span></span></div>
+          <div><span class="label">لون الملكة:</span><span></span></div>
         </div>
         <div class="schedule-table-wrap">
           <table class="schedule-table">
@@ -597,116 +814,23 @@ h1{
               </tr>
             </thead>
             <tbody>
-              <tr><td class="body-cell"></td><td class="body-cell"></td><td class="body-cell"></td><td class="body-cell"></td><td class="body-cell"></td></tr>
-              <tr><td class="body-cell"></td><td class="body-cell"></td><td class="body-cell"></td><td class="body-cell"></td><td class="body-cell"></td></tr>
-              <tr><td class="body-cell"></td><td class="body-cell"></td><td class="body-cell"></td><td class="body-cell"></td><td class="body-cell"></td></tr>
-              <tr><td class="body-cell"></td><td class="body-cell"></td><td class="body-cell"></td><td class="body-cell"></td><td class="body-cell"></td></tr>
-              <tr><td class="body-cell"></td><td class="body-cell"></td><td class="body-cell"></td><td class="body-cell"></td><td class="body-cell"></td></tr>
-              <tr><td class="body-cell"></td><td class="body-cell"></td><td class="body-cell"></td><td class="body-cell"></td><td class="body-cell"></td></tr>
-              <tr><td class="body-cell"></td><td class="body-cell"></td><td class="body-cell"></td><td class="body-cell"></td><td class="body-cell"></td></tr>
-              <tr><td class="body-cell"></td><td class="body-cell"></td><td class="body-cell"></td><td class="body-cell"></td><td class="body-cell"></td></tr>
-              <tr><td class="body-cell"></td><td class="body-cell"></td><td class="body-cell"></td><td class="body-cell"></td><td class="body-cell"></td></tr>
-              <tr><td class="body-cell"></td><td class="body-cell"></td><td class="body-cell"></td><td class="body-cell"></td><td class="body-cell"></td></tr>
-              <tr><td class="body-cell"></td><td class="body-cell"></td><td class="body-cell"></td><td class="body-cell"></td><td class="body-cell"></td></tr>
-              <tr><td class="body-cell"></td><td class="body-cell"></td><td class="body-cell"></td><td class="body-cell"></td><td class="body-cell"></td></tr>
+              <tr><td class="body-cell count-cell"></td><td class="body-cell"></td><td class="body-cell"></td><td class="body-cell"></td><td class="body-cell"></td></tr>
+              <tr><td class="body-cell count-cell"></td><td class="body-cell"></td><td class="body-cell"></td><td class="body-cell"></td><td class="body-cell"></td></tr>
+              <tr><td class="body-cell count-cell"></td><td class="body-cell"></td><td class="body-cell"></td><td class="body-cell"></td><td class="body-cell"></td></tr>
+              <tr><td class="body-cell count-cell"></td><td class="body-cell"></td><td class="body-cell"></td><td class="body-cell"></td><td class="body-cell"></td></tr>
+              <tr><td class="body-cell count-cell"></td><td class="body-cell"></td><td class="body-cell"></td><td class="body-cell"></td><td class="body-cell"></td></tr>
+              <tr><td class="body-cell count-cell"></td><td class="body-cell"></td><td class="body-cell"></td><td class="body-cell"></td><td class="body-cell"></td></tr>
+              <tr><td class="body-cell count-cell"></td><td class="body-cell"></td><td class="body-cell"></td><td class="body-cell"></td><td class="body-cell"></td></tr>
+              <tr><td class="body-cell count-cell"></td><td class="body-cell"></td><td class="body-cell"></td><td class="body-cell"></td><td class="body-cell"></td></tr>
+              <tr><td class="body-cell count-cell"></td><td class="body-cell"></td><td class="body-cell"></td><td class="body-cell"></td><td class="body-cell"></td></tr>
+              <tr><td class="body-cell count-cell"></td><td class="body-cell"></td><td class="body-cell"></td><td class="body-cell"></td><td class="body-cell"></td></tr>
+              <tr><td class="body-cell count-cell"></td><td class="body-cell"></td><td class="body-cell"></td><td class="body-cell"></td><td class="body-cell"></td></tr>
+              <tr><td class="body-cell count-cell"></td><td class="body-cell"></td><td class="body-cell"></td><td class="body-cell"></td><td class="body-cell"></td></tr>
             </tbody>
           </table>
         </div>
         <div class="schedule-page-num">صفحة رقم 1</div>
       </section>
-
-      <!-- PAGE 2 -->
-      <section class="schedule-page">
-        <h2 class="schedule-title">خلية رقم <span class="hive-num">001</span></h2>
-        <div class="schedule-meta">
-          <div><span class="label">الموقع الحالي:</span><span class="dots"></span></div>
-          <div><span class="label">آخر موقع تم النقل منه:</span><span class="dots"></span></div>
-          <div><span class="label">تاريخ تلقيح الملكة:</span><span class="dots"></span></div>
-          <div><span class="label">لون الملكة:</span><span class="dots"></span></div>
-        </div>
-        <div class="schedule-table-wrap">
-          <table class="schedule-table">
-            <colgroup>
-              <col class="col-count">
-              <col class="col-date">
-              <col class="col-frames">
-              <col class="col-condition">
-              <col class="col-signature">
-            </colgroup>
-            <thead>
-              <tr>
-                <th>العدد</th>
-                <th>تاريخ الفحص</th>
-                <th>عدد الإطارات</th>
-                <th>الحالة</th>
-                <th>توقيع النحال</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr><td class="body-cell"></td><td class="body-cell"></td><td class="body-cell"></td><td class="body-cell"></td><td class="body-cell"></td></tr>
-              <tr><td class="body-cell"></td><td class="body-cell"></td><td class="body-cell"></td><td class="body-cell"></td><td class="body-cell"></td></tr>
-              <tr><td class="body-cell"></td><td class="body-cell"></td><td class="body-cell"></td><td class="body-cell"></td><td class="body-cell"></td></tr>
-              <tr><td class="body-cell"></td><td class="body-cell"></td><td class="body-cell"></td><td class="body-cell"></td><td class="body-cell"></td></tr>
-              <tr><td class="body-cell"></td><td class="body-cell"></td><td class="body-cell"></td><td class="body-cell"></td><td class="body-cell"></td></tr>
-              <tr><td class="body-cell"></td><td class="body-cell"></td><td class="body-cell"></td><td class="body-cell"></td><td class="body-cell"></td></tr>
-              <tr><td class="body-cell"></td><td class="body-cell"></td><td class="body-cell"></td><td class="body-cell"></td><td class="body-cell"></td></tr>
-              <tr><td class="body-cell"></td><td class="body-cell"></td><td class="body-cell"></td><td class="body-cell"></td><td class="body-cell"></td></tr>
-              <tr><td class="body-cell"></td><td class="body-cell"></td><td class="body-cell"></td><td class="body-cell"></td><td class="body-cell"></td></tr>
-              <tr><td class="body-cell"></td><td class="body-cell"></td><td class="body-cell"></td><td class="body-cell"></td><td class="body-cell"></td></tr>
-              <tr><td class="body-cell"></td><td class="body-cell"></td><td class="body-cell"></td><td class="body-cell"></td><td class="body-cell"></td></tr>
-              <tr><td class="body-cell"></td><td class="body-cell"></td><td class="body-cell"></td><td class="body-cell"></td><td class="body-cell"></td></tr>
-            </tbody>
-          </table>
-        </div>
-        <div class="schedule-page-num">صفحة رقم 2</div>
-      </section>
-
-      <!-- PAGE 3 -->
-      <section class="schedule-page">
-        <h2 class="schedule-title">خلية رقم <span class="hive-num">001</span></h2>
-        <div class="schedule-meta">
-          <div><span class="label">الموقع الحالي:</span><span class="dots"></span></div>
-          <div><span class="label">آخر موقع تم النقل منه:</span><span class="dots"></span></div>
-          <div><span class="label">تاريخ تلقيح الملكة:</span><span class="dots"></span></div>
-          <div><span class="label">لون الملكة:</span><span class="dots"></span></div>
-        </div>
-        <div class="schedule-table-wrap">
-          <table class="schedule-table">
-            <colgroup>
-              <col class="col-count">
-              <col class="col-date">
-              <col class="col-frames">
-              <col class="col-condition">
-              <col class="col-signature">
-            </colgroup>
-            <thead>
-              <tr>
-                <th>العدد</th>
-                <th>تاريخ الفحص</th>
-                <th>عدد الإطارات</th>
-                <th>الحالة</th>
-                <th>توقيع النحال</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr><td class="body-cell"></td><td class="body-cell"></td><td class="body-cell"></td><td class="body-cell"></td><td class="body-cell"></td></tr>
-              <tr><td class="body-cell"></td><td class="body-cell"></td><td class="body-cell"></td><td class="body-cell"></td><td class="body-cell"></td></tr>
-              <tr><td class="body-cell"></td><td class="body-cell"></td><td class="body-cell"></td><td class="body-cell"></td><td class="body-cell"></td></tr>
-              <tr><td class="body-cell"></td><td class="body-cell"></td><td class="body-cell"></td><td class="body-cell"></td><td class="body-cell"></td></tr>
-              <tr><td class="body-cell"></td><td class="body-cell"></td><td class="body-cell"></td><td class="body-cell"></td><td class="body-cell"></td></tr>
-              <tr><td class="body-cell"></td><td class="body-cell"></td><td class="body-cell"></td><td class="body-cell"></td><td class="body-cell"></td></tr>
-              <tr><td class="body-cell"></td><td class="body-cell"></td><td class="body-cell"></td><td class="body-cell"></td><td class="body-cell"></td></tr>
-              <tr><td class="body-cell"></td><td class="body-cell"></td><td class="body-cell"></td><td class="body-cell"></td><td class="body-cell"></td></tr>
-              <tr><td class="body-cell"></td><td class="body-cell"></td><td class="body-cell"></td><td class="body-cell"></td><td class="body-cell"></td></tr>
-              <tr><td class="body-cell"></td><td class="body-cell"></td><td class="body-cell"></td><td class="body-cell"></td><td class="body-cell"></td></tr>
-              <tr><td class="body-cell"></td><td class="body-cell"></td><td class="body-cell"></td><td class="body-cell"></td><td class="body-cell"></td></tr>
-              <tr><td class="body-cell"></td><td class="body-cell"></td><td class="body-cell"></td><td class="body-cell"></td><td class="body-cell"></td></tr>
-            </tbody>
-          </table>
-        </div>
-        <div class="schedule-page-num">صفحة رقم 3</div>
-      </section>
-
     </div>
   </div>
 </main>
@@ -716,7 +840,8 @@ h1{
 </footer>
 
 <script>
-// 1. Convert GWH-001 → 001
+
+// Keep hive number 001
 (function () {
   const idEl = document.getElementById('field-id');
   if (!idEl) return;
@@ -728,14 +853,49 @@ h1{
   }
 })();
 
-// 2. Arrow slider logic
+// Multi-image gallery logic
+(function () {
+  document.querySelectorAll('.bee-gallery').forEach(function (gallery) {
+    const track = gallery.querySelector('.bee-gallery-track');
+    if (!track) return;
+    const imgs = Array.from(track.querySelectorAll('img'));
+    let idx = 0;
+
+    if (imgs.length <= 1) {
+      gallery.classList.remove('multi');
+      return;
+    }
+    gallery.classList.add('multi');
+
+    const prev = gallery.querySelector('.gallery-prev');
+    const next = gallery.querySelector('.gallery-next');
+    const count = gallery.querySelector('.bee-gallery-count');
+
+    function update() {
+      track.style.transform = 'translateX(-' + (idx * 100) + '%)';
+      if (count) count.textContent = (idx + 1) + ' / ' + imgs.length;
+    }
+
+    if (prev) prev.addEventListener('click', () => { idx = (idx - 1 + imgs.length) % imgs.length; update(); });
+    if (next) next.addEventListener('click', () => { idx = (idx + 1) % imgs.length; update(); });
+
+    update();
+  });
+})();
+
+// Arrow slider logic (works with 1 or multiple pages)
 (function () {
   const track = document.getElementById('sliderTrack');
   const prevBtn = document.getElementById('prevBtn');
   const nextBtn = document.getElementById('nextBtn');
   const counter = document.getElementById('pageCounter');
+  const controls = document.querySelector('.slider-controls');
   const total = document.querySelectorAll('.schedule-page').length;
   let current = 0;
+
+  if (total <= 1 && controls) {
+    controls.style.display = 'none';
+  }
 
   function goTo(index) {
     current = Math.max(0, Math.min(total - 1, index));
@@ -745,11 +905,9 @@ h1{
     nextBtn.disabled = current === total - 1;
   }
 
-  // RTL: right arrow → next, left arrow → previous
   nextBtn.addEventListener('click', () => goTo(current + 1));
   prevBtn.addEventListener('click', () => goTo(current - 1));
 
-  // Mobile swipe support
   let startX = null;
   const viewport = document.querySelector('.slider-viewport');
   viewport.addEventListener('touchstart', e => {
@@ -767,6 +925,7 @@ h1{
 
   goTo(0);
 })();
+
 </script>
 
 </body>
