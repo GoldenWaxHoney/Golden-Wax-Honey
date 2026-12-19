@@ -844,7 +844,7 @@ h1{
           <span class="desc-eyebrow">وصف الخلية</span>
           <h2 class="desc-title">عسل الأكاسيا</h2>
         </div>
-        <p class="desc-lead">عسل أكاسيا فاخر يُستخرج من أزهار الأكاسيا الجبلية النقية في بيئة خالية من المبيدات. تتميز خلية رقم 001 بملكة كرنيولي ذات لون كهرماني ذهبي وعمر سنة واحدة، تم تلقيحها في  ، وتُنتج عسلاً فاتح اللون عالي النقاء بطعم زهري ناعم ومتوازن.</p>
+        <p class="desc-lead">عسل أكاسيا فاخر يُستخرج من أزهار الأكاسيا الجبلية النقية في بيئة خالية من المبيدات. تتميز خلية رقم 001 بملكة كرنيولي ذات لون كهرماني ذهبي وعمر سنة واحدة، تم تلقيحها في ، وتُنتج عسلاً فاتح اللون عالي النقاء بطعم زهري ناعم ومتوازن.</p>
       </div>
 
     <!-- BEE SHOWCASE & MULTI-IMAGE GALLERY -->
@@ -852,9 +852,9 @@ h1{
       <div class="bee-photo-wrap">
         <div class="bee-gallery" id="beeGallery">
           <div class="bee-gallery-track" id="beeGalleryTrack">
-            <img src="honey-001.jpg" alt="ملكة نحل العسل — خلية رقم 001" class="honey-photo" onerror="this.style.display='none'" data-caption="صورة توضيحية للخلية">
-            <img src="gallery-001-1797688433875-1.png" alt="عسل الأكاسيا — خلية رقم 001" class="honey-photo" onerror="this.style.display='none'" data-caption="صورة توضيحية للخلية">
+            <img src="honey-001.jpg" alt="صورة توضيحية للخلية" data-caption="صورة توضيحية للخلية" class="honey-photo" onerror="this.style.display='none'">
           </div>
+          <button type="button" class="gallery-fullscreen-btn" id="beeFullscreenBtn" aria-label="عرض ملء الشاشة" title="عرض ملء الشاشة">⛶</button>
           <button type="button" class="gallery-arrow gallery-prev" id="beePrev" aria-label="الصورة السابقة" title="السابق">‹</button>
           <button type="button" class="gallery-arrow gallery-next" id="beeNext" aria-label="الصورة التالية" title="التالي">›</button>
           <span class="bee-gallery-count"></span>
@@ -872,11 +872,11 @@ h1{
         </div>
         <div class="spec-box">
           <dt>لون الملكة</dt>
-          <dd>  (كهرماني ذهبي)</dd>
+          <dd>(كهرماني ذهبي)</dd>
         </div>
         <div class="spec-box">
           <dt>تاريخ تلقيح الملكة</dt>
-          <dd> </dd>
+          <dd></dd>
         </div>
         <div class="spec-box">
           <dt>حالة التلقيح</dt>
@@ -941,8 +941,8 @@ h1{
         <div class="schedule-meta">
           <div><span class="label">الموقع الحالي:</span><span class="dots">منحل حقل الأكاسيا — الإمارات العربية المتحدة</span></div>
           <div><span class="label">آخر موقع تم النقل منه:</span><span class="dots">منحل الوادي الشمالي</span></div>
-          <div><span class="label">تاريخ تلقيح الملكة:</span><span class="dots"> </span></div>
-          <div><span class="label">لون الملكة:</span><span class="dots"> </span></div>
+          <div><span class="label">تاريخ تلقيح الملكة:</span><span class="dots"></span></div>
+          <div><span class="label">لون الملكة:</span><span class="dots"></span></div>
         </div>
         <div class="schedule-table-wrap">
           <table class="schedule-table">
@@ -1176,28 +1176,140 @@ h1{
 </script>
 
 
-<script id="bee-gallery-script">
-        (function(){
-          document.querySelectorAll('.bee-gallery').forEach(function(gallery){
-            var track = gallery.querySelector('.bee-gallery-track');
-            if(!track) return;
-            var imgs = Array.from(track.querySelectorAll('img'));
-            var idx = 0;
-            if(imgs.length <= 1){ gallery.classList.remove('multi'); return; }
-            gallery.classList.add('multi');
-            var prev = gallery.querySelector('.gallery-prev');
-            var next = gallery.querySelector('.gallery-next');
-            var count = gallery.querySelector('.bee-gallery-count');
-            function update(){
-              track.style.transform = 'translateX(-' + (idx * 100) + '%)';
-              if(count) count.textContent = (idx + 1) + ' / ' + imgs.length;
-            }
-            if(prev) prev.addEventListener('click', function(){ idx = (idx - 1 + imgs.length) % imgs.length; update(); });
-            if(next) next.addEventListener('click', function(){ idx = (idx + 1) % imgs.length; update(); });
-            update();
-          });
-        })();
-      </script><script id="single-page-fix">(function(){
+<script id="bee-gallery-script">// Multi-image gallery + fullscreen lightbox (per-image caption)
+(function () {
+  const lightbox = document.getElementById('galleryLightbox');
+  const lightboxImg = document.getElementById('lightboxImg');
+  const lightboxCaption = document.getElementById('lightboxCaption');
+  const lightboxCount = document.getElementById('lightboxCount');
+  const lightboxClose = document.getElementById('lightboxClose');
+  const lightboxPrev = document.getElementById('lightboxPrev');
+  const lightboxNext = document.getElementById('lightboxNext');
+
+  let activeGallery = null;
+  let activeImgs = [];
+  let activeCaptionEl = null;
+  let activeFallbackCaption = '';
+  let activeIdx = 0;
+
+  function getCaption(img, fallback) {
+    return (img && img.getAttribute('data-caption')) || fallback || (img && img.getAttribute('alt')) || '';
+  }
+
+  function applyMainCaption() {
+    if (activeCaptionEl && activeImgs[activeIdx]) {
+      activeCaptionEl.textContent = getCaption(activeImgs[activeIdx], activeFallbackCaption);
+    }
+  }
+
+  function updateLightbox() {
+    const img = activeImgs[activeIdx];
+    if (!img) return;
+    lightboxImg.src = img.currentSrc || img.src;
+    lightboxImg.alt = img.alt || '';
+    lightboxCaption.textContent = getCaption(img, activeFallbackCaption);
+    lightboxCount.textContent = (activeIdx + 1) + ' / ' + activeImgs.length;
+  }
+
+  function openLightbox(gallery, idx) {
+    activeGallery = gallery;
+    const track = gallery.querySelector('.bee-gallery-track');
+    activeImgs = Array.from(track.querySelectorAll('img'));
+    const wrapEl = gallery.closest('.bee-photo-wrap') || document;
+    activeCaptionEl = wrapEl.querySelector('.bee-photo-caption') || document.querySelector('.bee-photo-caption');
+    activeFallbackCaption = activeCaptionEl ? activeCaptionEl.textContent.trim() : '';
+    activeIdx = Math.max(0, Math.min(activeImgs.length - 1, idx));
+    updateLightbox();
+    lightbox.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeLightbox() {
+    lightbox.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  function stepLightbox(delta) {
+    if (!activeImgs.length) return;
+    activeIdx = (activeIdx + delta + activeImgs.length) % activeImgs.length;
+    updateLightbox();
+    if (activeGallery) {
+      const track = activeGallery.querySelector('.bee-gallery-track');
+      if (track) {
+        track.style.transform = 'translateX(-' + (activeIdx * 100) + '%)';
+        const count = activeGallery.querySelector('.bee-gallery-count');
+        if (count) count.textContent = (activeIdx + 1) + ' / ' + activeImgs.length;
+      }
+      applyMainCaption();
+    }
+  }
+
+  document.querySelectorAll('.bee-gallery').forEach(function (gallery) {
+    if (gallery.dataset.galleryInit === '1') return;
+    gallery.dataset.galleryInit = '1';
+
+    const track = gallery.querySelector('.bee-gallery-track');
+    if (!track) return;
+    const imgs = Array.from(track.querySelectorAll('img'));
+    let idx = 0;
+
+    const wrapEl = gallery.closest('.bee-photo-wrap') || document;
+    const captionEl = wrapEl.querySelector('.bee-photo-caption') || document.querySelector('.bee-photo-caption');
+    const fallbackCaption = captionEl ? captionEl.textContent.trim() : '';
+
+    function applyCaption() {
+      if (captionEl && imgs[idx]) captionEl.textContent = getCaption(imgs[idx], fallbackCaption);
+    }
+
+    if (imgs.length <= 1) {
+      gallery.classList.remove('multi');
+      applyCaption();
+    } else {
+      gallery.classList.add('multi');
+      const prev = gallery.querySelector('.gallery-prev');
+      const next = gallery.querySelector('.gallery-next');
+      const count = gallery.querySelector('.bee-gallery-count');
+
+      function update() {
+        track.style.transform = 'translateX(-' + (idx * 100) + '%)';
+        if (count) count.textContent = (idx + 1) + ' / ' + imgs.length;
+        applyCaption();
+      }
+
+      if (prev) prev.addEventListener('click', () => { idx = (idx - 1 + imgs.length) % imgs.length; update(); });
+      if (next) next.addEventListener('click', () => { idx = (idx + 1) % imgs.length; update(); });
+      update();
+    }
+
+    imgs.forEach((img, i) => {
+      img.style.cursor = 'zoom-in';
+      img.addEventListener('click', () => openLightbox(gallery, i));
+    });
+
+    const fsBtn = gallery.querySelector('.gallery-fullscreen-btn');
+    if (fsBtn) {
+      fsBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        openLightbox(gallery, idx);
+      });
+    }
+  });
+
+  if (lightbox) {
+    lightboxClose.addEventListener('click', closeLightbox);
+    lightboxPrev.addEventListener('click', () => stepLightbox(-1));
+    lightboxNext.addEventListener('click', () => stepLightbox(1));
+    lightbox.addEventListener('click', (e) => {
+      if (e.target === lightbox) closeLightbox();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (!lightbox.classList.contains('open')) return;
+      if (e.key === 'Escape') closeLightbox();
+      if (e.key === 'ArrowLeft') stepLightbox(-1);
+      if (e.key === 'ArrowRight') stepLightbox(1);
+    });
+  }
+})();</script><script id="single-page-fix">(function(){
         var total = document.querySelectorAll('.schedule-page').length;
         var c = document.querySelector('.slider-controls');
         var p = document.getElementById('pageCounter');
