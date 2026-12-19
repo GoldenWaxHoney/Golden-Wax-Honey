@@ -531,7 +531,7 @@ h1{
   margin-top:48px;
 }
 
-/* ===== PRINT EXACT A4 — ALL 3 PAGES ===== */
+/* ===== PRINT EXACT A4 ===== */
 @page{
   size: A4 portrait;
   margin: 0;
@@ -718,7 +718,7 @@ h1{
     </div>
     <div class="slider-controls">
       <button class="arrow-btn" id="nextBtn" aria-label="الصفحة التالية" title="التالي">→</button>
-      <span class="page-counter" id="pageCounter">1 / 3</span>
+      <span class="page-counter" id="pageCounter">1 / 1</span>
       <button class="arrow-btn" id="prevBtn" aria-label="الصفحة السابقة" title="السابق" disabled>←</button>
     </div>
   </div>
@@ -727,7 +727,7 @@ h1{
   <div class="slider-viewport">
     <div class="slider-track" id="sliderTrack">
 
-      <!-- PAGE 1 -->
+      <!-- PAGE 1 (default single page) -->
       <section class="schedule-page">
         <h2 class="schedule-title">خلية رقم <span class="hive-num">001</span></h2>
         <div class="schedule-meta">
@@ -773,98 +773,6 @@ h1{
         <div class="schedule-page-num">صفحة رقم 1</div>
       </section>
 
-      <!-- PAGE 2 -->
-      <section class="schedule-page">
-        <h2 class="schedule-title">خلية رقم <span class="hive-num">001</span></h2>
-        <div class="schedule-meta">
-          <div><span class="label">الموقع الحالي:</span><span>منحل حقل الأكاسيا — الإمارات العربية المتحدة</span></div>
-          <div><span class="label">آخر موقع تم النقل منه:</span><span>منحل الوادي الشمالي</span></div>
-          <div><span class="label">تاريخ تلقيح الملكة:</span><span>15 أبريل 2025</span></div>
-          <div><span class="label">لون الملكة:</span><span>بني ذهبي / كهرماني</span></div>
-        </div>
-        <div class="schedule-table-wrap">
-          <table class="schedule-table">
-            <colgroup>
-              <col class="col-count">
-              <col class="col-date">
-              <col class="col-frames">
-              <col class="col-condition">
-              <col class="col-signature">
-            </colgroup>
-            <thead>
-              <tr>
-                <th>العدد</th>
-                <th>تاريخ الفحص</th>
-                <th>عدد الإطارات</th>
-                <th>الحالة</th>
-                <th>توقيع النحال</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr><td class="body-cell"></td><td class="body-cell"></td><td class="body-cell"></td><td class="body-cell"></td><td class="body-cell"></td></tr>
-              <tr><td class="body-cell"></td><td class="body-cell"></td><td class="body-cell"></td><td class="body-cell"></td><td class="body-cell"></td></tr>
-              <tr><td class="body-cell"></td><td class="body-cell"></td><td class="body-cell"></td><td class="body-cell"></td><td class="body-cell"></td></tr>
-              <tr><td class="body-cell"></td><td class="body-cell"></td><td class="body-cell"></td><td class="body-cell"></td><td class="body-cell"></td></tr>
-              <tr><td class="body-cell"></td><td class="body-cell"></td><td class="body-cell"></td><td class="body-cell"></td><td class="body-cell"></td></tr>
-              <tr><td class="body-cell"></td><td class="body-cell"></td><td class="body-cell"></td><td class="body-cell"></td><td class="body-cell"></td></tr>
-              <tr><td class="body-cell"></td><td class="body-cell"></td><td class="body-cell"></td><td class="body-cell"></td><td class="body-cell"></td></tr>
-              <tr><td class="body-cell"></td><td class="body-cell"></td><td class="body-cell"></td><td class="body-cell"></td><td class="body-cell"></td></tr>
-              <tr><td class="body-cell"></td><td class="body-cell"></td><td class="body-cell"></td><td class="body-cell"></td><td class="body-cell"></td></tr>
-              <tr><td class="body-cell"></td><td class="body-cell"></td><td class="body-cell"></td><td class="body-cell"></td><td class="body-cell"></td></tr>
-              <tr><td class="body-cell"></td><td class="body-cell"></td><td class="body-cell"></td><td class="body-cell"></td><td class="body-cell"></td></tr>
-              <tr><td class="body-cell"></td><td class="body-cell"></td><td class="body-cell"></td><td class="body-cell"></td><td class="body-cell"></td></tr>
-            </tbody>
-          </table>
-        </div>
-        <div class="schedule-page-num">صفحة رقم 2</div>
-      </section>
-
-      <!-- PAGE 3 -->
-      <section class="schedule-page">
-        <h2 class="schedule-title">خلية رقم <span class="hive-num">001</span></h2>
-        <div class="schedule-meta">
-          <div><span class="label">الموقع الحالي:</span><span>منحل حقل الأكاسيا — الإمارات العربية المتحدة</span></div>
-          <div><span class="label">آخر موقع تم النقل منه:</span><span>منحل الوادي الشمالي</span></div>
-          <div><span class="label">تاريخ تلقيح الملكة:</span><span>15 أبريل 2025</span></div>
-          <div><span class="label">لون الملكة:</span><span>بني ذهبي / كهرماني</span></div>
-        </div>
-        <div class="schedule-table-wrap">
-          <table class="schedule-table">
-            <colgroup>
-              <col class="col-count">
-              <col class="col-date">
-              <col class="col-frames">
-              <col class="col-condition">
-              <col class="col-signature">
-            </colgroup>
-            <thead>
-              <tr>
-                <th>العدد</th>
-                <th>تاريخ الفحص</th>
-                <th>عدد الإطارات</th>
-                <th>الحالة</th>
-                <th>توقيع النحال</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr><td class="body-cell"></td><td class="body-cell"></td><td class="body-cell"></td><td class="body-cell"></td><td class="body-cell"></td></tr>
-              <tr><td class="body-cell"></td><td class="body-cell"></td><td class="body-cell"></td><td class="body-cell"></td><td class="body-cell"></td></tr>
-              <tr><td class="body-cell"></td><td class="body-cell"></td><td class="body-cell"></td><td class="body-cell"></td><td class="body-cell"></td></tr>
-              <tr><td class="body-cell"></td><td class="body-cell"></td><td class="body-cell"></td><td class="body-cell"></td><td class="body-cell"></td></tr>
-              <tr><td class="body-cell"></td><td class="body-cell"></td><td class="body-cell"></td><td class="body-cell"></td><td class="body-cell"></td></tr>
-              <tr><td class="body-cell"></td><td class="body-cell"></td><td class="body-cell"></td><td class="body-cell"></td><td class="body-cell"></td></tr>
-              <tr><td class="body-cell"></td><td class="body-cell"></td><td class="body-cell"></td><td class="body-cell"></td><td class="body-cell"></td></tr>
-              <tr><td class="body-cell"></td><td class="body-cell"></td><td class="body-cell"></td><td class="body-cell"></td><td class="body-cell"></td></tr>
-              <tr><td class="body-cell"></td><td class="body-cell"></td><td class="body-cell"></td><td class="body-cell"></td><td class="body-cell"></td></tr>
-              <tr><td class="body-cell"></td><td class="body-cell"></td><td class="body-cell"></td><td class="body-cell"></td><td class="body-cell"></td></tr>
-              <tr><td class="body-cell"></td><td class="body-cell"></td><td class="body-cell"></td><td class="body-cell"></td><td class="body-cell"></td></tr>
-              <tr><td class="body-cell"></td><td class="body-cell"></td><td class="body-cell"></td><td class="body-cell"></td><td class="body-cell"></td></tr>
-            </tbody>
-          </table>
-        </div>
-        <div class="schedule-page-num">صفحة رقم 3</div>
-      </section>
-
     </div>
   </div>
 </main>
@@ -886,14 +794,20 @@ h1{
   }
 })();
 
-// Arrow slider logic
+// Arrow slider logic (works with 1 or multiple pages)
 (function () {
   const track = document.getElementById('sliderTrack');
   const prevBtn = document.getElementById('prevBtn');
   const nextBtn = document.getElementById('nextBtn');
   const counter = document.getElementById('pageCounter');
+  const controls = document.querySelector('.slider-controls');
   const total = document.querySelectorAll('.schedule-page').length;
   let current = 0;
+
+  // Hide arrows if only 1 page, keep them if more pages are added later
+  if (total <= 1 && controls) {
+    controls.style.display = 'none';
+  }
 
   function goTo(index) {
     current = Math.max(0, Math.min(total - 1, index));
